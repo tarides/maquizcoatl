@@ -34,8 +34,8 @@ From the maintainer's answer of 2026-11-19
   whose compiled code stays inside experiment #9's opcode subset.
 - **B. Ratios only.** The verdict is taken at the stack decision,
   against experiment #11's reference points: the switch-dispatch build
-  (primary, since the design uses `switch`) and the direct-threaded build
-  (second). Reference values are read from
+  and the direct-threaded build. Decision L sets which column is
+  primary. Reference values are read from
   experiment #11's latest notebook entry, not hard-coded.
 - **C. Native routes:** superseded by E-H.
 - **D. Bench host**, pinned to a free and idle cache complex, with the
@@ -67,6 +67,22 @@ From the maintainer, 2026-11-28 (after the final review):
 - **K. Limits:** one retry limit of 10,000,000 for every call, PHP's
   included; PHP's recorded limits are not replayed, and its limit cases
   are listed.
+
+From the maintainer, 2026-11-28 (after milestone 1):
+
+- **L. Primary reference:** `onig_search_with_param` on
+  `onig-noopt-switch`, the switch build without the optimiser.
+  Milestone 1 measured the per-position `onig_match_with_param` columns
+  as dominated by about 116 ns of per-call setup: about 9.6 MB/s on large
+  subjects, against 76-78 MB/s for the no-optimiser search
+  (`lab/results/2026-11-28-exp-10-m1-c-reference.md`). The VMs loop over
+  start positions without that setup, so the per-position columns would
+  flatter them. All four columns are still reported.
+- **M. `ONIG_OPTION_FIND_NOT_EMPTY`:** triples compiled with this option
+  are excluded from both tiers and listed. The option changes matching
+  without changing the bytecode, and experiment #9's VM does not model
+  it. Milestone 1 found two such jq patterns in the translated tier, and
+  its coverage figures include them.
 
 ## Where things live
 
@@ -173,6 +189,9 @@ print absolute paths, hostnames or addresses.
    - *translated*: every opcode is in the subset, or is
      `OP_PUSH_OR_JUMP_EXACT1` or `OP_PUSH_IF_PEEK_NEXT` (decision A′);
    - *out*: anything else, with the first offending opcode logged.
+
+   A triple compiled with `ONIG_OPTION_FIND_NOT_EMPTY` is out of both
+   tiers whatever its opcodes, and is listed (decision M).
 
    Only the public API and the debug output are used: no internal
    symbol and no `regint.h` structure (DEV-005, from experiment #4). The
@@ -477,8 +496,8 @@ For each one:
 - coverage per tier;
 - time per match and throughput (median, min/max and IQR over at least
   10 runs; the done-criterion's minimum is 5);
-- ratios to the four C reference columns, the switch build first, and
-  to experiment #11's baselines;
+- ratios to the four C reference columns, the no-optimiser switch search
+  first (decision L), and to experiment #11's baselines;
 - agreement, dispatch findings, brittleness and readability findings.
 
 It is recorded in the lab notebook and posted on issue #8 after the
