@@ -59,6 +59,15 @@ From the maintainer, 2026-11-27 (stack decision and re-scope):
   experiment #12's `onig-noopt` recipe, threaded and switch) are driven
   through `onig_search` as extra reference columns.
 
+From the maintainer, 2026-11-28 (after the final review):
+
+- **I. Pilot cap:** 6 hours of session wall-clock per pilot.
+- **J. Choice of the stack A tool:** less total session wall-clock
+  first; within 10%, fewer failed checks, then fewer trusted lines.
+- **K. Limits:** one retry limit of 10,000,000 for every call, PHP's
+  included; PHP's recorded limits are not replayed, and its limit cases
+  are listed.
+
 ## Where things live
 
 - **Workstation.** `<workdir>` is the work directory outside the
@@ -370,21 +379,24 @@ checks, failing invocations, proof lines and automatic share) in
 records trusted lines, using experiment #5's `TRUSTED` convention, and
 whether `switch` was provable as written.
 
-**Cap:** each pilot gets at most N hours of session wall-clock, summed
-over its `effort.tsv` `session` rows, with N = 6 (two 3-hour runs). The
+**Cap** (decision I): each pilot gets at most 6 hours of session
+wall-clock (two 3-hour runs), summed over its `effort.tsv` `session`
+rows. The
 report's one third of 2-4 weeks is the scale, not the unit. A pilot
-whose sessions reach N without closing the slice counts as failed, and
+whose sessions reach 6 hours without closing the slice counts as failed, and
 what remains open is recorded.
 
 Both pilots prove the frozen `vm.c` of P0. They run one after the other,
 VST first, so that each session's figures are its own; the order is
 recorded as a possible bias.
 
-**P3. Choice of the stack A tool.** The tool whose pilot closed with
-fewer failed checks finishes; if those are equal, the shorter total
-session time wins, and then the fewer trusted lines. (This rule is under
-review: a failed check measures how often the prover is run as well as
-how hard the proof is, so a slow checker scores better on it.) If both pilots
+**P3. Choice of the stack A tool** (decision J). The tool whose pilot
+closed in less total session wall-clock finishes. If the two totals are
+within 10% of each other, the tool with fewer failed checks finishes,
+and then the one with fewer trusted lines. Wall-clock comes first
+because it is the unit of the budget and of the cap, and because it
+counts the time spent waiting on a slow checker, which a count of
+failed checks does not. If both pilots
 fail, Bedrock2 proves the same slice under the same cap. Its language
 has no `switch`, so it dispatches with an if-chain, and that is
 recorded. If Bedrock2 fails too, stack A has no C VM, and that is the
