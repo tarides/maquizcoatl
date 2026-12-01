@@ -1,0 +1,41 @@
+== versions
+The Rocq Prover, version 9.2
+The CompCert CompCert AST generator, version 3.17
+VST 2.17
+== rocq compile -R . S Syntax.v
+   [399 ms, status 0]
+== rocq compile -R . S Vm.v
+   [419 ms, status 0]
+== clightgen -normalize vm.c
+   [55 ms, status 0]
+== rocq compile -R . S vm.v
+File "./vm.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+   [1028 ms, status 0]
+== clightgen -normalize probe.c
+   [54 ms, status 0]
+== rocq compile -R . S probe.v
+File "./probe.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+   [979 ms, status 0]
+== rocq compile -R . S verif_probe.v
+File "./verif_probe.v", line 3, characters 0-35:
+Warning: Hint Db norm already exists and is discriminated.
+[mismatched-hint-db,automation,default]
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+prop_ext : ClassicalFacts.prop_extensionality
+functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Ensembles.Extensionality_Ensembles :
+  forall (U : Type) (A B : Ensembles.Ensemble U),
+  Ensembles.Same_set A B -> A = B
+   [8994 ms, status 0]

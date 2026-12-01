@@ -1,0 +1,188 @@
+pid	syntax	options	ncaptures	tier	strict_reason	translated_reason
+0	1	12	0	strict		
+1	1	13	0	out	cclass-mix	cclass-mix
+2	1	13	0	out	anychar-ml	anychar-ml
+3	1	12	0	out	anychar-ml	anychar-ml
+4	1	13	0	strict		
+5	1	12	0	strict		
+6	1	12	0	out	begin-buf	begin-buf
+7	1	12	0	out	cclass-mix	cclass-mix
+8	1	12	0	out	word	word
+9	1	12	0	out	semi-end-buf	semi-end-buf
+10	1	12	1	strict		
+11	1	12	0	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+12	1	12	0	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+13	1	12	2	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+14	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+15	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+16	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+17	1	0	3	out	cclass	cclass
+18	1	0	4	out	cclass-mb	cclass-mb
+19	1	12	0	strict		
+20	1	12	0	strict		
+21	1	13	0	strict		
+22	1	12	1	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+23	1	12	0	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+24	1	12	2	out	str_mb3n	str_mb3n
+25	1	12	0	out	str_mb3n	str_mb3n
+26	1	12	2	out	word	word
+27	1	12	0	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+28	1	12	0	strict		
+29	1	1	1	out	str_mb3n	str_mb3n
+30	1	12	2	out	cclass-mix	cclass-mix
+31	1	12	1	out	cclass-mix	cclass-mix
+32	1	12	0	strict		
+33	1	12	0	out	begin-buf	begin-buf
+34	1	12	0	strict		
+35	1	12	3	out	cclass	cclass
+36	1	12	1	out	pop	pop
+37	1	12	2	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+38	1	12	0	out	begin-buf	begin-buf
+39	1	12	0	strict		
+40	1	0	0	strict		
+41	1	0	1	out	cclass	cclass
+42	1	12	1	out	anychar-ml*-peek-next	anychar-ml*-peek-next
+43	1	12	1	out	cclass-mix-not	cclass-mix-not
+44	1	12	2	out	word	word
+45	1	12	1	out	cclass-mix	cclass-mix
+46	1	12	2	strict		
+47	1	0	3	out	cclass-mix	cclass-mix
+48	1	0	1	out	cclass	cclass
+49	1	0	11	out	mem-end-push	mem-end-push
+50	1	0	0	strict		
+51	1	0	1	out	mem-end-push	mem-end-push
+52	1	0	1	out	word	word
+53	1	0	1	out	word	word
+54	1	0	0	strict		
+55	1	0	0	strict		
+56	1	0	0	strict		
+57	1	0	0	strict		
+58	1	0	0	out	anychar	anychar
+59	1	0	0	out	anychar	anychar
+60	1	0	0	strict		
+61	1	0	0	out	anychar	anychar
+62	1	0	0	out	anychar	anychar
+63	1	0	0	strict		
+64	1	0	0	strict		
+65	1	12	0	out	cclass-mix	cclass-mix
+66	1	12	3	out	cclass-mix	cclass-mix
+67	8	12	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+68	1	12	0	out	str_mb2-n2	str_mb2-n2
+69	9	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+70	1	12	1	strict		
+71	1	13	1	out	cclass	cclass
+72	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+73	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+74	8	2	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+75	8	2	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+76	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+77	8	2	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+78	1	0	1	out	str_mb3n	str_mb3n
+79	1	0	1	out	cclass	cclass
+80	1	2	1	out	str_mb3n	str_mb3n
+81	1	2	1	out	cclass	cclass
+82	1	12	0	out	cclass-mix	cclass-mix
+83	1	12	0	out	cclass-mix	cclass-mix
+84	1	12	0	out	cclass	cclass
+85	1	12	0	out	cclass-mix	cclass-mix
+86	1	12	0	out	cclass-mix	cclass-mix
+87	1	12	0	out	cclass-mix	cclass-mix
+88	1	12	0	out	cclass-mix	cclass-mix
+89	1	12	0	out	cclass-mix	cclass-mix
+90	1	12	0	out	cclass-mix	cclass-mix
+91	1	12	0	out	cclass-mix	cclass-mix
+92	1	12	0	out	cclass-mix	cclass-mix
+93	1	12	0	out	cclass	cclass
+94	1	12	0	out	cclass-mix	cclass-mix
+95	1	12	0	out	begin-buf	begin-buf
+96	1	12	0	out	not-word	not-word
+97	1	12	0	out	cclass-mix	cclass-mix
+98	1	12	0	out	cclass-mix-not	cclass-mix-not
+99	1	12	0	out	cclass-mix	cclass-mix
+100	1	12	0	out	cclass-mix-not	cclass-mix-not
+101	1	12	0	out	word-boundary	word-boundary
+102	1	12	0	out	not-word-boundary	not-word-boundary
+103	1	12	4	out	cclass	cclass
+104	1	12	4	out	cclass-mb	cclass-mb
+105	1	13	0	out	cclass	cclass
+106	1	13	0	out	cclass	cclass
+107	1	13	0	out	cclass-mb	cclass-mb
+108	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+109	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+110	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+111	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+112	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+113	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+114	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+115	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+116	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+117	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+118	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+119	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+120	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+121	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+122	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+123	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+124	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+125	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+126	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+127	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+128	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+129	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+130	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+131	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+132	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+133	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+134	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+135	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+136	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+137	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+138	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+139	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+140	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+141	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+142	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+143	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+144	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+145	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+146	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+147	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+148	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+149	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+150	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+151	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+152	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+153	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+154	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+155	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+156	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+157	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+158	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+159	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+160	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+161	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+162	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+163	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+164	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+165	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+166	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+167	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+168	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+169	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+170	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+171	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+172	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+173	8	13	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+174	1	4	0	out	begin-line	begin-line
+175	1	2	0	strict		
+176	1	0	0	strict		
+177	1	12	0	out	cclass-mix	cclass-mix
+178	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+179	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+180	8	0	0	out	unsupported syntax or encoding	unsupported syntax or encoding
+181	1	12	0	out	begin-buf	begin-buf
+182	1	12	0	out	anychar-ml*	anychar-ml*
+183	1	12	0	out	semi-end-buf	semi-end-buf
+184	1	12	0	out	push-or-jump-e1	semi-end-buf
+185	1	12	1	translated	push-or-jump-e1	
+186	1	12	1	translated	push-or-jump-e1	

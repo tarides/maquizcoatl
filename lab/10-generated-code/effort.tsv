@@ -1,0 +1,8 @@
+run	date	item	kind	attempts	note
+m2	2026-12-01	session P0-P1	wall-clock	-	start 2026-12-01T10:19:47Z, end 2026-12-01T10:28:13Z (design, Spec.v, Spec.fst, vm.c, vmcheck, P1 checks)
+m2	2026-12-01	vm/rocq/Spec.v	definition	2	first check: `is` is a keyword in Rocq 9 (pattern variable renamed `rest`)
+m2	2026-12-01	vm/fstar/Spec.fst	definition	1	same rename applied for parity, rechecked
+m2	2026-12-01	vm/vm.c	design	1	agrees with onig-threaded on 80,293 slice calls first time; frozen sha256 50c1f3cc4ed43e09b11dc03d167936a4dfe09bbf1ed206d58055718ca31927a9 (vm.h bd26ccb3c7c61e69d8bd94147ad0a5f46f59e810bbdc13542a155f26d0699742)
+m2	2026-12-01	driver/vmcheck.c	script	2	first run read an uninitialised buffer on an empty subject (one false difference, PHP cid 7); fixed as cref.c does
+m2	2026-12-01	vm/p1/verif_probe.v	P1 probe	4	VST switch probe: goal shapes read, then closed; standard VST axioms only
+m2	2026-12-01	vm/p1/probe_rc.c	P1 probe	3	RefinedC switch probe: theory stanza coq.theory -> rocq.theory, then (theories Stdlib); proof checked first time
