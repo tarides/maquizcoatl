@@ -19,7 +19,8 @@ Tiers (plan step 3, decisions A and A'):
   translated  every opcode is in the subset or is one of the two push
               variants, rewritten to OP_PUSH with the same target
   out         anything else; the first offending opcode is the reason
-A pattern in the strict tier is also in the translated tier.
+A pattern in the strict tier is also in the translated tier. A triple
+compiled with ONIG_OPTION_FIND_NOT_EMPTY is out of both tiers (decision M).
 
 VM bytecode (.code), one block per pattern:
   K pid nops ngroups
@@ -200,6 +201,7 @@ SUBSET = {"str_1", "str_2", "str_3", "str_4", "str_5", "str_n", "push", "jump",
           "fail", "mem-start", "mem-start-push", "mem-end", "empty-check-start",
           "empty-check-end", "end"}
 PUSH_VARIANTS = {"push-or-jump-e1", "push-if-peek-next"}
+FIND_NOT_EMPTY = 32  # ONIG_OPTION_FIND_NOT_EMPTY, upstream/src/oniguruma.h:382
 OPC = {"IStr": 0, "IPush": 1, "IJump": 2, "IFail": 3, "IMemStart": 4,
        "IMemStartPush": 5, "IMemEnd": 6, "IEmptyStart": 7, "IEmptyEnd": 8, "IEnd": 9}
 
@@ -285,6 +287,10 @@ def classify_family(wd, fam):
         why = {"strict": "", "translated": ""}
         if err == "unsupported":
             why = dict.fromkeys(why, "unsupported syntax or encoding")
+        elif opt & FIND_NOT_EMPTY:
+            # decision M: the option changes matching at OP_END without
+            # changing the bytecode, and experiment #9's VM does not model it
+            why = dict.fromkeys(why, "ONIG_OPTION_FIND_NOT_EMPTY (decision M)")
         elif err != "0":
             why = dict.fromkeys(why, f"compile error {err}")
         else:
