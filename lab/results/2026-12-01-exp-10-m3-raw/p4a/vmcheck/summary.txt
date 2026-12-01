@@ -1,0 +1,8 @@
+strict jq cases=62 run_cases=62 run_patterns=10 of 10 vm_lines=62 ref_lines=62 differ=0
+strict php cases=72 run_cases=72 run_patterns=24 of 24 vm_lines=72 ref_lines=72 differ=0
+strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 vm_lines=91869 ref_lines=91869 differ=0
+strict longphp cases=10 run_cases=10 run_patterns=1 of 1 vm_lines=10 ref_lines=10 differ=0
+translated jq cases=128 run_cases=128 run_patterns=14 of 14 vm_lines=128 ref_lines=128 differ=0
+translated php cases=74 run_cases=74 run_patterns=26 of 26 vm_lines=74 ref_lines=74 differ=0
+translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 vm_lines=92290 ref_lines=92290 differ=0
+translated longphp cases=10 run_cases=10 run_patterns=1 of 1 vm_lines=10 ref_lines=10 differ=0

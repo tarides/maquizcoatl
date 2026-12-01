@@ -1,0 +1,62 @@
+pid	syntax	options	ncaptures	tier	strict_reason	translated_reason
+0	0	0	0	out	pop	pop
+1	0	0	0	out	pop	pop
+2	0	0	0	translated	push-if-peek-next	
+3	0	0	0	translated	push-if-peek-next	
+4	0	0	0	out	pop	pop
+5	0	0	1	out	pop	pop
+6	0	0	0	translated	push-if-peek-next	
+7	0	0	0	out	push-if-peek-next	pop
+8	0	0	0	strict		
+9	0	0	0	strict		
+10	0	0	0	translated	push-or-jump-e1	
+11	0	0	0	translated	push-or-jump-e1	
+12	0	0	1	translated	push-if-peek-next	
+13	0	0	1	strict		
+14	0	0	1	strict		
+15	0	0	3	translated	push-or-jump-e1	
+16	0	0	2	translated	push-or-jump-e1	
+17	0	0	2	strict		
+18	0	0	2	strict		
+19	0	0	2	strict		
+20	0	0	1	strict		
+21	0	0	2	strict		
+22	0	0	2	out	pop	pop
+23	0	0	1	translated	push-or-jump-e1	
+24	0	0	1	translated	push-or-jump-e1	
+25	0	0	3	translated	push-if-peek-next	
+26	0	0	2	strict		
+27	0	0	3	strict		
+28	0	0	1	out	str_mb2-n1	str_mb2-n1
+29	0	0	1	out	str_mb2-n1	str_mb2-n1
+30	0	0	0	out	str_mb2-n1	str_mb2-n1
+31	2	256	0	out	pop	pop
+32	2	256	0	out	pop	pop
+33	2	256	0	translated	push-if-peek-next	
+34	2	256	0	translated	push-if-peek-next	
+35	2	256	0	out	pop	pop
+36	2	256	1	out	pop	pop
+37	2	256	0	translated	push-if-peek-next	
+38	2	256	0	out	push-if-peek-next	pop
+39	2	256	0	strict		
+40	2	256	0	strict		
+41	2	256	0	translated	push-or-jump-e1	
+42	2	256	0	translated	push-or-jump-e1	
+43	2	256	1	translated	push-if-peek-next	
+44	2	256	1	strict		
+45	2	256	1	strict		
+46	2	256	3	translated	push-or-jump-e1	
+47	2	256	2	translated	push-or-jump-e1	
+48	2	256	2	strict		
+49	2	256	2	strict		
+50	2	256	2	strict		
+51	2	256	1	strict		
+52	2	256	2	strict		
+53	2	256	2	out	pop	pop
+54	2	256	1	translated	push-or-jump-e1	
+55	2	256	1	translated	push-or-jump-e1	
+56	2	256	3	translated	push-if-peek-next	
+57	2	256	2	strict		
+58	2	256	3	strict		
+59	0	0	2	strict		
+60	0	0	0	strict		

@@ -31,3 +31,11 @@ m2	refinedc	2026-12-01T13:18:12Z	rocq compile (refinedc switch)	vm_rc.c prelude 
 m2	refinedc	2026-12-01T13:31:17Z	refinedc check vm_rc.c	routes/refinedc/vm_rc.c	d7eb8dec7eaab6e515b4687dce796043e28acdde8b2be8a1c8eace8e59f95c06	0	File "vm_rc.c" successfully checked.
 m2	refinedc	2026-12-01T13:31:48Z	routes/refinedc/build.sh (clean)	routes/refinedc/vm_rc.c	d7eb8dec7eaab6e515b4687dce796043e28acdde8b2be8a1c8eace8e59f95c06	1	build-script error: project directory "rc-clean" is not a valid Rocq path member; no check ran
 m2	refinedc	2026-12-01T13:45:17Z	routes/refinedc/build.sh (clean)	routes/refinedc/vm_rc.c	d7eb8dec7eaab6e515b4687dce796043e28acdde8b2be8a1c8eace8e59f95c06	0	clean check 787.3 s; strip check and escape scan pass; Print Assumptions type_vm_match: closed under the global context
+m3	p4a	2026-12-01T16:22:03Z	gcc -fsyntax-only (local) vmcheck_full.c vm_full.c	vm/vm_full.c	4c883bc239cbbf27310f9bd73269647c9ee2c3851a0aa7a54f75a71bafd76792	0	compiles; -Wextra: nstrs unused, as in vm.c
+m3	p4a	2026-12-01T16:22:42Z	p4a.sh build + check	vm/vm_full.c	4c883bc239cbbf27310f9bd73269647c9ee2c3851a0aa7a54f75a71bafd76792	0	184,515 of 184,515 equal
+m3	p4a	2026-12-01T16:24:45Z	p4a.sh build + probes	vm/vm_full.c	4c883bc239cbbf27310f9bd73269647c9ee2c3851a0aa7a54f75a71bafd76792	0	6,810 of 6,810 equal; capacities 1-8: unlimited or -15 only
+m3	p4a	2026-12-01T16:25:00Z	gcc --coverage + workloads + probes (gcov)	vm/vm_full.c	4c883bc239cbbf27310f9bd73269647c9ee2c3851a0aa7a54f75a71bafd76792	0	129/134 lines; approximate time
+m3	p4a	2026-12-01T16:25:23Z	p4a.sh clightgen	vm/vm_full.c	4c883bc239cbbf27310f9bd73269647c9ee2c3851a0aa7a54f75a71bafd76792	1	script error: vst switch not found (bench cache env.sh not sourced)
+m3	p4a	2026-12-01T16:25:45Z	p4a.sh clightgen	vm/vm_full.c	4c883bc239cbbf27310f9bd73269647c9ee2c3851a0aa7a54f75a71bafd76792	0	clightgen -normalize, rocq compile vm_full.v
+m3	p4a	2026-12-01T16:26:06Z	p4a.sh build + check + probes + clightgen	vm/vm_full.c	6f1fe45288f9d42fd93d92c40586c3e0804a9ede302670cdd2456b8d4c29f6e4	0	frozen version; all as above
+m3	p4a	2026-12-01T16:26:40Z	gcc --coverage + workloads + probes (gcov)	vm/vm_full.c	6f1fe45288f9d42fd93d92c40586c3e0804a9ede302670cdd2456b8d4c29f6e4	0	131/136 lines; approximate time

@@ -123,3 +123,111 @@ tagged stack entry, and the `regs` writes.
   timing adapter);
 - the adapter's capture-array conventions (unset is -1, group 0 is
   `[start, start + r)`).
+
+## 6. The full design (P4)
+
+`vm/vm_full.c` and `vm/vm_full.h` are the design the finishing routes
+prove: VST for stack A (decision J with decision N), Pulse for stack C.
+They keep section 1's interface and return codes and section 2's
+bytecode and `decode`, and run all ten operations. `vm/vm.c` and
+`vm/vm.h` stay the frozen pilot slice. `vm_full.h` replaces `vm.h` for
+the full design (same `struct vm_op`, a wider `struct vm_entry`); the two
+headers are not included together.
+
+### 6.1 State
+
+- `pc`, `pos`, `retries`, as in the slice.
+- The captures live in the caller's `regs` while the VM runs: for group
+  `k` in `1..nregs`, `regs[2k-2]` is its start and `regs[2k-1]` its end,
+  `-1` for unset. They represent #9's `mcaps` through `mget`: for every
+  such `k`, `mget k m = (start, end)` with `-1` read as `None`. The VM
+  first sets every entry to `-1` (#9's empty `mcaps`).
+- The backtrack stack holds `sp` entries above the `EFinish` sentinel,
+  which is implicit (`sp = 0`). An entry is
+  `struct vm_entry { int tag; int a; int b; int c; }`:
+
+  | tag | entry (#9's `Vm.entry`) | a | b | c |
+  |---:|---|---|---|---|
+  | 0 | `EAlt pc pos` | pc | pos | 0 |
+  | 1 | `EMemStart k (s, e)` | k | saved start, `-1` for `None` | saved end, `-1` for `None` |
+  | 2 | `EEmptyStart id pos` | id | pos | 0 |
+
+  Every push writes all four fields.
+
+### 6.2 Operations
+
+Each case follows #9's `Vm.step` (`lab/09-representative-proof/rocq/Vm.v`):
+
+| opcode | #9 | C |
+|---:|---|---|
+| 0 `STR` | `IStr l` | as in the slice |
+| 1 `PUSH a` | `IPush a` | push `(0, a, pos, 0)`; `-15` when `sp = stack_cap` |
+| 2 `JUMP a` | `IJump a` | `pc := a` |
+| 3 `FAIL` | `IFail` | fail |
+| 4 `MEM_START k` | `IMemStart k` | `regs[2k-2] := pos`, end kept |
+| 5 `MEM_START_PUSH k` | `IMemStartPush k` | push `(1, k, regs[2k-2], regs[2k-1])`, then start `:= pos`, end `:= -1`; `-15` when full |
+| 6 `MEM_END k` | `IMemEnd k` | `regs[2k-1] := pos`, start kept |
+| 7 `EMPTY_START id` | `IEmptyStart id` | push `(2, id, pos, 0)`; `-15` when full |
+| 8 `EMPTY_END id` | `IEmptyEnd id` | scan the stack from the top for the first tag-2 entry with this id (#9's `empty_start`); found at `pos`: `pc := pc + 2` (skip the loop's jump), otherwise `pc := pc + 1` |
+| 9 `END` | `IEnd` | unset both halves of every group whose start or end is `-1` (#9's `region`: a group is reported only when both are set), then return `pos - start` |
+
+Failing (`FAIL`, a mismatching `STR`, `pc` outside the code): count the
+retry and return `-17` when `retries >= retry_limit`, as in the slice;
+then pop entries until a tag-0 one, which gives `pc` and `pos`. A tag-1
+entry restores its group's start and end into `regs`; a tag-2 entry is
+dropped. Reaching `sp = 0` returns `-1`. This is #9's `Vm.pop` and
+`Vm.fail`.
+
+### 6.3 Preconditions added to section 1's
+
+`decode` accepts any group operand in `0..INT_MAX`; the C VM also needs:
+
+- every group operand of `MEM_START`, `MEM_START_PUSH` and `MEM_END` is
+  in `1..nregs` (Oniguruma numbers groups from 1; the translator's
+  `ngroups` is `nregs`);
+- `ncode < INT_MAX`, so that `pc + 2` does not overflow;
+- `0 <= nregs` and `2 * nregs <= INT_MAX`; `regs` holds `2 * nregs` ints.
+
+The driver (`driver/vmcheck_full.c`) checks the first two per pattern;
+no pattern of either tier or of the probes breaks them.
+
+### 6.4 Statement
+
+`vm_post` (section 3), with `regs'` the spans read back from `regs` for
+groups `1..nregs` (unset when `-1`), for all ten operations. No
+hypothesis restricts the instructions, unlike `vm_post_slice`. On `-1`,
+`-15` and `-17`, `regs` holds unspecified values (the caller gets the
+array back).
+
+### 6.5 Check against Oniguruma
+
+`vm/p4a.sh` (bench host): `check` runs `vm_full.c` through
+`driver/vmcheck_full.c` on every case of both tiers of the four
+workloads, against milestone 1's `onig-threaded` per-position
+`onig_match_with_param` column, comparing result, match span and every
+capture. The workloads contain no `EMPTY_START`, `EMPTY_END` or `FAIL`
+and no limit case, so `probes` adds `vm/p4a_probes.py`'s triples (empty
+loops, captures restored by backtracking, the catastrophic analogues at
+the retry limit, UTF-8 subjects), compiled and classified like any
+pattern, compared the same way, and run again with stack capacities 1,
+2, 4 and 8, where every result must be the unlimited one or `-15`.
+`clightgen` runs on the `vst` switch, and the generated Clight compiles.
+Results: `lab/results/2026-12-01-exp-10-m3-full-design.md`.
+
+### 6.6 #9 against Oniguruma on captures and empty checks
+
+The design follows #9. Where #9 and upstream's `match_at` differ, the
+difference cannot be reached by bytecode that `onig_new` emits in the
+tiers:
+
+- `EMPTY_END` with no open `EMPTY_START` of its id: #9 continues with
+  `pc + 1`; upstream's `STACK_EMPTY_CHECK` (`regexec.c:2437-2441`)
+  assumes one exists. The compiler always emits the pair.
+- A group with an end but no start at `END`: #9 reports it unset;
+  upstream reports it set when its end is valid and reads its start
+  regardless (`regexec.c:3349-3356`). `MEM_END k` always follows
+  `MEM_START k` or `MEM_START_PUSH k` on the same path.
+- `EMPTY_END`'s skip: upstream's Release build skips the next operation
+  unconditionally, as #9 does; the check that it is a jump or push is
+  only compiled with `ONIG_DEBUG` and switch dispatch
+  (`regexec.c:4239-4253`).
