@@ -1,0 +1,33 @@
+== versions (0 s, 17:08:35Z)
+F* 2026.11.15
+commit=b92b0f87ce325a6ed0fd78086390fbaf2fc629a1
+KaRaMeL version: 3384ecaf654baca53b109c2e2665112eaa6d7f00
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Z3 version 5.3.0 - 64 bit
+e8597152a05770060fd8c58dd744e55797bf31811bfb1b871e130f15baefd156  Syntax.fst
+e1b0bbdbe077762f9aa600389e0c72b7f28d3038587a0a079ee0326b6e1e8f0c  Vm.fst
+fc55301edede0e15b79c5dd8b1e7077634979af420760583374d2c441d809fb8  Spec.fst
+cdda621921c969432762c47944ae7b3e8b49910c68804abf25c5b38822704df8  VmTypes.fst
+b82a6161762ec4dcbe0127d6ed0205d96e645172540584d9adcfc563a07e13ae  VmRel.fst
+5732e7b90ebcf92e2b06b3636aa46833e3028b14b226a3d9e8f0b649302628d6  VmPulse.fst
+== 1. proof escapes (VmTypes, VmRel, VmPulse) (0 s, 17:08:35Z)
+proof escapes: none
+== 2. F* check, Z3 5.3.0, default seed, rlimits as written, --admit_smt_queries false (0 s, 17:08:35Z)
+Syntax: 1 verified, 1 s
+Vm: 1 verified, 0 s
+Spec: 1 verified, 1 s
+VmTypes: 1 verified, 0 s
+VmRel: 1 verified, 24 s
+VmPulse: 1 verified, 82 s
+== 3. extraction, KaRaMeL (--codegen KrmlC, krml -no-prefix) (108 s, 17:10:23Z)
+✔ [Monomorphization] ⏱️ 8ms
+✔ [Inlining] ⏱️ 12ms
+✔ [Pattern matches compilation] ⏱️ 27ms
+✔ [Structs + Simplify 2] ⏱️ 43ms
+✔ [Drop] ⏱️ <1ms
+ETernary in stmt position?: (@13 ? () : ())
+
+Error in: VmPulse_vm_match
+Fatal failure in VmPulse.vm_match: Krml.Warn.Fatal("Unrecoverable error")
+
+Fatal error: exception Krml.Warn.Fatal("Unrecoverable error")

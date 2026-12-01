@@ -1,0 +1,72 @@
+== versions (0 s, 17:11:55Z)
+F* 2026.11.15
+commit=b92b0f87ce325a6ed0fd78086390fbaf2fc629a1
+KaRaMeL version: 3384ecaf654baca53b109c2e2665112eaa6d7f00
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Z3 version 5.3.0 - 64 bit
+e8597152a05770060fd8c58dd744e55797bf31811bfb1b871e130f15baefd156  Syntax.fst
+e1b0bbdbe077762f9aa600389e0c72b7f28d3038587a0a079ee0326b6e1e8f0c  Vm.fst
+fc55301edede0e15b79c5dd8b1e7077634979af420760583374d2c441d809fb8  Spec.fst
+cdda621921c969432762c47944ae7b3e8b49910c68804abf25c5b38822704df8  VmTypes.fst
+b82a6161762ec4dcbe0127d6ed0205d96e645172540584d9adcfc563a07e13ae  VmRel.fst
+31fb904d2b104d231032b21f40ae0e084fb3879d367055d7020a57a31bf59970  VmPulse.fst
+== 1. proof escapes (VmTypes, VmRel, VmPulse) (0 s, 17:11:55Z)
+proof escapes: none
+== 2. F* check, Z3 5.3.0, default seed, rlimits as written, --admit_smt_queries false (0 s, 17:11:55Z)
+Syntax: 1 verified, 1 s
+Vm: 1 verified, 0 s
+Spec: 1 verified, 1 s
+VmTypes: 1 verified, 0 s
+VmRel: 1 verified, 22 s
+VmPulse: 1 verified, 74 s
+== 3. extraction, KaRaMeL (--codegen KrmlC, krml -no-prefix) (98 s, 17:13:33Z)
+krml: no warning
+== 4. extraction, direct C back end (--codegen C) (99 s, 17:13:34Z)
+* Warning 274:
+generated kc/Custard.c: 326 lines, sha256 c2ebe49408bc89ef901a5b01d606baa849879d1bd300be321ec3b5a17548874d
+generated kc/Custard.h: 48 lines, sha256 975738eef6ef3fb8f83ed0fc305a06e76ed1f74f73a25e774fbaaf3569ea705c
+generated dc/Custard.c: 252 lines, sha256 9ef1b7eee41803183bf7d080e9d0ab8ae5e2fdefa852a7eae657cb3d02aa8b98
+generated dc/Custard.h: 36 lines, sha256 eb86dcf112d6d8d85b2cf523ba0afeb755eedbe2e45e206749abfd91f1c1d7d3
+== 5. interface check against vm_full.h (-Werror), then -O3 -DNDEBUG builds (101 s, 17:13:36Z)
+kc: interface and layouts as vm_full.h
+kc: vmcheck_pulse_kc built
+dc: interface and layouts as vm_full.h
+dc: vmcheck_pulse_dc built
+== 6. agreement on both tiers (against onig-threaded and vm_full.c) (101 s, 17:13:36Z)
+kc strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full=same
+kc strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full=same
+kc strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full=same
+kc strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full=same
+kc strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full=same
+kc strict probe cap=1 vs_vm_full=same
+kc strict probe cap=2 vs_vm_full=same
+kc strict probe cap=4 vs_vm_full=same
+kc strict probe cap=8 vs_vm_full=same
+kc translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full=same
+kc translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full=same
+kc translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full=same
+kc translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full=same
+kc translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full=same
+kc translated probe cap=1 vs_vm_full=same
+kc translated probe cap=2 vs_vm_full=same
+kc translated probe cap=4 vs_vm_full=same
+kc translated probe cap=8 vs_vm_full=same
+dc strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full=same
+dc strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full=same
+dc strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full=same
+dc strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full=same
+dc strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full=same
+dc strict probe cap=1 vs_vm_full=same
+dc strict probe cap=2 vs_vm_full=same
+dc strict probe cap=4 vs_vm_full=same
+dc strict probe cap=8 vs_vm_full=same
+dc translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full=same
+dc translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full=same
+dc translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full=same
+dc translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full=same
+dc translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full=same
+dc translated probe cap=1 vs_vm_full=same
+dc translated probe cap=2 vs_vm_full=same
+dc translated probe cap=4 vs_vm_full=same
+dc translated probe cap=8 vs_vm_full=same
+== done (104 s, 17:13:39Z)
