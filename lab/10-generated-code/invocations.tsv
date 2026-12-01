@@ -1,1 +1,2 @@
 run	pilot	time_utc	command	input	input_sha256	status	note
+m2	vst	2026-12-01T12:19:51Z	routes/vst/build.sh (clean)	verif_vm.v	06fd9bd9bdddfdcfd14bb5871765d8f7a38c5c6492d389ef94509b1b89bb89df	0	clean check, assumptions VST standard only
