@@ -1,0 +1,13 @@
+# Experiment #5's TRUSTED convention: the lines a reader must trust that the
+# proof does not check. The function's own specification (the rc::
+# attributes of vm_match: vm_post_slice through vm_post with region n [])
+# and the shared design items of vm/DESIGN.md section 5 (decode, the
+# translator, the outer loop) are not counted here, as for VST.
+# The refinement types of the C structs (vm_rc.h; RefinedC checks them
+# against the layouts, and build.sh checks the copy against vm/vm.h):
+vm_rc.h:13-16   vm_op: opcode, a, b refined by (c, a, b) (4 lines)
+vm_rc.h:20-22   vm_entry: pc, pos refined by (epc, epos) (3 lines)
+# Not counted: the toolchain (RefinedC's frontend on Cerberus, Lithium,
+# Iris, Caesium's C semantics, Rocq), as in experiment #5. The rc::tactics
+# and the inlined prelude of vm_rc.c (Lithium simplification instances,
+# vm_solve) are checked by Rocq: every instance carries its proof.

@@ -1,0 +1,15 @@
+== 1. strip check
+vm/vm.c: OK
+vm_rc.c is vm/vm.c plus annotations; vm_rc.h is vm/vm.h plus annotations
+== 2. escape scan
+none
+== 3. refinedc check
+d057583-dirty
+The Rocq Prover, version 9.1.0
+Entering directory '<bench-workdir>/exp/10-generated-code/m2work/rcclean/vm_rc'
+Leaving directory '<bench-workdir>/exp/10-generated-code/m2work/rcclean/vm_rc'
+File "vm_rc.c" successfully checked.
+refinedc check status 0 787342 ms
+== 4. assumptions
+Closed under the global context
+assumptions: standard axioms only
