@@ -84,6 +84,15 @@ From the maintainer, 2026-11-28 (after milestone 1):
   it. Milestone 1 found two such jq patterns in the translated tier, and
   its coverage figures include them.
 
+From the maintainer, 2026-12-01 (after milestone 2's pilots):
+
+- **N. Session wall-clock for decision J:** time lost to a tooling
+  failure that belongs to neither tool is excluded (the VST pilot's hung
+  remote command, 34:12-34:49), and a session ends at the end of its
+  clean check, which produces the axiom and escape report a closed pilot
+  needs. Under this reading VST finishes; RefinedC wins under the other
+  readings (`lab/results/2026-12-01-exp-10-m2-p3-choice.md`).
+
 ## Where things live
 
 - **Workstation.** `<workdir>` is the work directory outside the
