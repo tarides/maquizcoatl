@@ -33,7 +33,11 @@ choice), so the C must stay within the subset `clightgen` accepts. The
 default build uses the user's own C compiler (GCC, Clang, emscripten);
 a CompCert build is optional and extends VST's guarantee to assembly.
 For its first release the OCaml library binds to the verified C core
-(decision D2, 2026-11-27). The other stacks (F\* + Pulse, Lean, Verus,
+(decision D2, 2026-11-27). The ReDoS policy for the first release is
+fuel only: one backtracking engine whose retry and stack limits are
+proved and end in a defined error (2026-12-02; the other options are
+kept in issue #45). The first verified subset is S2 (experiment #1).
+The other stacks (F\* + Pulse, Lean, Verus,
 Why3, Isabelle) are not pursued. Proficiency with a tool is not a constraint;
 the selection criterion is that the tool is actively maintained. Never
 propose an abandoned or unmaintained tool: building on one would repeat

@@ -397,3 +397,24 @@ yet: it waits for the CPU set it may use on the bench host.
   specification in Rocq, the drop-in in C proved with VST. GCC or Clang
   build the default library; CompCert is an optional build. `CLAUDE.md`
   records the choice, and the stack decision page carries the evidence.
+
+## 2026-12-02: groundwork settled
+
+- **Audit.** Everything from the experiment phase was checked before
+  real work starts: GitHub issues and labels, branches, the dashboard,
+  the deviation log, the upstream reports and the state-of-the-art
+  report's open questions. Small fixes: labels on PR #31 and issues #29
+  and #36, `CLAUDE.md`'s layout section.
+- **ReDoS policy.** The last open question of the state-of-the-art
+  report. The maintainer chose fuel only for the first release (one
+  backtracking engine, proved limits), as experiment #10 proved for the
+  VM. The tiered, linear-by-default and memoised options are kept for
+  later in issue #45.
+- **Housekeeping.** The four experiment branches deleted on GitHub
+  (`exp/03-sanitizers-fuzzing`, `exp/07-large-tables`,
+  `exp/12-ffi-vs-native`, `notebook/exp05-eta-upstream`) are pushed
+  back. On the bench host, the toolchains of the stacks not chosen are
+  deleted (51 GB). The separate doc on the Why3 and Verus bugs is
+  deleted; `docs/UPSTREAM.md` holds their record.
+- **Later work**, filed as issues: operand checks for the production VM
+  (#43), the threaded-dispatch gap (#44), the ReDoS options (#45).
