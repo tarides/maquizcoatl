@@ -1,0 +1,15 @@
+The CompCert CompCert AST generator, version 3.17
+cg.c:3:24: syntax error after '{' and before '&&'.
+Ill-formed initializer.
+At this point, an optional designation,
+followed with an initializer, is expected.
+Fatal error; compilation aborted.
+clightgen exit 2
+cg.c:3:24: syntax error after '{' and before '&&'.
+Ill-formed initializer.
+At this point, an optional designation,
+followed with an initializer, is expected.
+Fatal error; compilation aborted.
+1 error detected.
+ccomp exit 2
+gcc: ok

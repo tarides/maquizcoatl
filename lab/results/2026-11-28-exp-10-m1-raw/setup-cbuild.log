@@ -1,0 +1,11 @@
+onig-threaded: USE_DIRECT_THREADED_CODE defined: direct-threaded dispatch; test_utf8: RESULT   SUCC: 1554,  FAIL: 0,  ERROR: 0      (by Oniguruma 6.9.10)
+onig-switch: USE_DIRECT_THREADED_CODE undefined: switch dispatch; test_utf8: RESULT   SUCC: 1554,  FAIL: 0,  ERROR: 0      (by Oniguruma 6.9.10)
+onig-noopt-threaded: USE_DIRECT_THREADED_CODE defined: direct-threaded dispatch; test_utf8: RESULT   SUCC: 1554,  FAIL: 0,  ERROR: 0      (by Oniguruma 6.9.10)
+onig-noopt-switch: USE_DIRECT_THREADED_CODE undefined: switch dispatch; test_utf8: RESULT   SUCC: 1554,  FAIL: 0,  ERROR: 0      (by Oniguruma 6.9.10)
+onig-dump: test_utf8: RESULT   SUCC: 1554,  FAIL: 0,  ERROR: 0      (by Oniguruma 6.9.10)
+3ff4293609306b15fbcef0c707ba30d609e107f919cdd7fe1857a5a95d75db6f  onig-dump/CMakeFiles/onig.dir/src/regexec.c.o
+2e758094206da60dacd96c96b891aaa243d84824b035f27599f7d99d106dbb17  onig-noopt-switch/CMakeFiles/onig.dir/src/regexec.c.o
+3afcff457c275bef64a1abde7048739dfc9e11a86a7627211c782a363d5fa976  onig-noopt-threaded/CMakeFiles/onig.dir/src/regexec.c.o
+2e758094206da60dacd96c96b891aaa243d84824b035f27599f7d99d106dbb17  onig-switch/CMakeFiles/onig.dir/src/regexec.c.o
+3afcff457c275bef64a1abde7048739dfc9e11a86a7627211c782a363d5fa976  onig-threaded/CMakeFiles/onig.dir/src/regexec.c.o
+regexec.c.o differs between threaded and switch, with and without the optimiser

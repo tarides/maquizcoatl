@@ -1,0 +1,24 @@
+== switch vst: The Rocq Prover, version 9.2
+== rocq compile -R . S Syntax.v
+   [448 ms, status 0]
+== rocq compile -R . S Sem.v
+   [386 ms, status 0]
+== rocq compile -R . S Compile.v
+   [375 ms, status 0]
+== rocq compile -R . S Vm.v
+   [402 ms, status 0]
+== rocq compile -R . S Statement.v
+   [385 ms, status 0]
+== rocq compile -R . S ProofA.v
+   [628 ms, status 0]
+== rocq compile -R . S ProofSem.v
+   [712 ms, status 0]
+== rocq compile -R . S ProofSim.v
+   [1141 ms, status 0]
+== rocq compile -R . S Proof.v
+   [585 ms, status 0]
+== rocq compile -R . S Spec.v
+   [495 ms, status 0]
+== rocq compile -R . S Axioms.v
+Closed under the global context
+   [789 ms, status 0]

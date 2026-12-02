@@ -1,0 +1,2 @@
+strict large patterns=16 with_code=16
+translated large patterns=16 with_code=16

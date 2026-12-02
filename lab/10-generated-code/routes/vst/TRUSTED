@@ -1,0 +1,7 @@
+# Experiment #5's TRUSTED convention: the lines a reader must trust that the
+# proof does not check. The function's own specification (vm_match_spec,
+# vm_post_slice) and the shared design items of vm/DESIGN.md section 5
+# (decode, the translator, the outer loop) are not counted here.
+# Representation of the C data as Rocq values (verif_vm.v):
+verif_vm.v:11-18   t_op, t_entry, op_rep, entry_rep, byte_vals (7 lines)
+# Toolchain: clightgen (C to Clight, unproven), as in experiment #5.

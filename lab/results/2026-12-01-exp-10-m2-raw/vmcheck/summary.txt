@@ -1,0 +1,6 @@
+jq: cases=62 slice_cases=49 slice_patterns=7 of 10
+longphp: cases=10 slice_cases=10 slice_patterns=1 of 1
+php: cases=72 slice_cases=65 slice_patterns=21 of 24
+vscode: cases=91869 slice_cases=80169 slice_patterns=235 of 374
+
+vm.c (sha256 50c1f3cc...27a9) against out/m1/agree/strict.<fam>.match-threaded (onig-threaded, onig_match_with_param per start position), same calls, whole lines compared (result, region): jq 49/49, php 65/65, vscode 80169/80169, longphp 10/10 equal; 0 differ.

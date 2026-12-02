@@ -1,0 +1,24 @@
+== versions
+d057583-dirty
+The Rocq Prover, version 9.1.0
+== probe: refinedc check probe_rc.c
+Entering directory '<bench-workdir>/exp/10-generated-code/m2work/p1/rc/probe'
+        rocq proofs/probe_rc/.refinedc.project.probe.theory.d
+        rocq S/.S.theory.d
+        rocq S/Syntax.{glob,vo}
+        rocq S/Vm.{glob,vo}
+        rocq proofs/probe_rc/generated_code.{glob,vo}
+        rocq proofs/probe_rc/generated_spec.{glob,vo}
+        rocq proofs/probe_rc/generated_proof_probe.{glob,vo}
+Leaving directory '<bench-workdir>/exp/10-generated-code/m2work/p1/rc/probe'
+File "probe_rc.c" successfully checked.
+   [4540 ms, status 0]
+== vm.c (no annotations): refinedc check vm.c
+Entering directory '<bench-workdir>/exp/10-generated-code/m2work/p1/rc/vmc'
+        rocq proofs/vm/.refinedc.project.vmc.theory.d
+        rocq proofs/vm/generated_proof_vm_match.{glob,vo}
+        rocq proofs/vm/generated_code.{glob,vo}
+        rocq proofs/vm/generated_spec.{glob,vo}
+Leaving directory '<bench-workdir>/exp/10-generated-code/m2work/p1/rc/vmc'
+File "vm.c" successfully checked.
+   [2676 ms, status 0]

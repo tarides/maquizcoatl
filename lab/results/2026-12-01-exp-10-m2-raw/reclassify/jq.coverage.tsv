@@ -1,0 +1,45 @@
+pid	syntax	options	ncaptures	tier	strict_reason	translated_reason
+0	2	256	1	translated	push-or-jump-e1	
+1	2	288	1	out	ONIG_OPTION_FIND_NOT_EMPTY (decision M)	ONIG_OPTION_FIND_NOT_EMPTY (decision M)
+2	2	256	0	strict		
+3	2	257	0	out	cclass	cclass
+4	2	256	1	strict		
+5	2	256	0	strict		
+6	2	256	0	out	str_mb2-n1	str_mb2-n1
+7	2	256	0	out	anychar	anychar
+8	2	257	1	out	cclass	cclass
+9	2	256	1	strict		
+10	2	256	1	strict		
+11	2	256	0	out	str_mb2-n1	str_mb2-n1
+12	2	256	2	out	cclass	cclass
+13	2	256	0	strict		
+14	2	256	1	out	begin-buf	begin-buf
+15	2	256	1	out	cclass-mix	cclass-mix
+16	2	256	0	strict		
+17	2	258	1	out	anychar*	anychar*
+18	2	256	0	out	begin-buf	begin-buf
+19	2	256	0	out	semi-end-buf	semi-end-buf
+20	2	256	0	out	mark	mark
+21	2	256	0	out	begin-buf	begin-buf
+22	2	256	0	out	begin-buf	begin-buf
+23	2	256	0	translated	push-or-jump-e1	
+24	2	256	0	translated	push-or-jump-e1	
+25	2	257	0	out	cclass	cclass
+26	2	256	1	out	anychar	anychar
+27	2	256	2	out	anychar	anychar
+28	2	256	1	out	word-boundary	word-boundary
+29	2	256	1	out	cclass-not	cclass-not
+30	2	256	1	out	anychar	anychar
+31	2	256	1	out	anychar	anychar
+32	2	256	0	strict		
+33	2	257	0	out	cclass	cclass
+34	2	256	0	out	begin-buf	begin-buf
+35	2	256	0	strict		
+36	2	259	0	out	cclass	cclass
+37	2	256	1	translated	push-or-jump-e1	
+38	2	257	0	out	cclass	cclass
+39	2	256	0	out	anychar	anychar
+40	2	256	2	out	pop	pop
+41	2	288	0	out	ONIG_OPTION_FIND_NOT_EMPTY (decision M)	ONIG_OPTION_FIND_NOT_EMPTY (decision M)
+42	2	256	1	out	cclass-not	cclass-not
+43	2	256	0	strict		

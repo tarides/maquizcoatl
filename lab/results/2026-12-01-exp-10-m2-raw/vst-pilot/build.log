@@ -1,0 +1,28 @@
+== versions
+The Rocq Prover, version 9.2
+The CompCert CompCert AST generator, version 3.17
+VST 2.17
+== clightgen 51 ms
+== Syntax.v status 0 390 ms
+== Vm.v status 0 405 ms
+== Spec.v status 0 499 ms
+== vm.v status 0 999 ms
+File "./vm.v", line 1, characters 5-8:
+== VmFacts.v status 0 5494 ms
+== verif_vm.v status 0 79146 ms
+== Axioms.v status 0 12100 ms
+Axioms:
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec :
+  forall P : nat -> Prop,
+  (forall n : nat, {P n} + {~ P n}) ->
+  {n : nat | ~ P n} + {forall n : nat, P n}
+prop_ext : ClassicalFacts.prop_extensionality
+functional_extensionality_dep :
+  forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+  (forall x : A, f x = g x) -> f = g
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Ensembles.Extensionality_Ensembles :
+  forall (U : Type) (A B : Ensembles.Ensemble U),
+  Ensembles.Same_set A B -> A = B
+assumptions: VST's standard axioms only

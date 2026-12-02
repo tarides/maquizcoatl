@@ -1,0 +1,28 @@
+# Trusted lines of the Pulse route (experiment #5's TRUSTED convention,
+# experiments/05-unverified-calls/count-trusted.sh): the lines a reader
+# must trust that the proof does not check. As for the VST route
+# (routes/vst/TRUSTED), the function's own specification (pre_ok and
+# post_ok in VmPulse.fst, vm_post in vm/fstar/Spec.fst) and the shared
+# design items of vm/DESIGN.md section 5 (decode, the translator, the
+# outer loop) are not counted here.
+#
+# Representation of the C data as experiment #9's values, read by the
+# statement: the pool and the subject as lists (bytes_from, pool_of,
+# subj_of), the code array as decode's operations (op_t, ops_from,
+# ops_of), and regs read back as the region (rget, dec, normal_at,
+# regs_normal, span_at, spans_from, spans_of).
+VmRel.fst:20-36
+VmRel.fst:39-40
+VmRel.fst:48-48
+VmRel.fst:705-722
+# ABI mapping from vm/vm_full.h to the generated C, written by hand: the
+# expected type of the generated vm_match (int as int32_t, unsigned char
+# as uint8_t, the structs as the generated ones). abi_check.c fails to
+# compile when the generated C differs from it; that this mapping
+# matches vm_full.h is trusted. The struct layouts are not trusted:
+# abi_check.c compares them.
+abi_check.c:29-31
+#
+# Not counted: the toolchain (F*, Pulse's checker and library, the
+# extraction: KaRaMeL or F*'s direct C back end, krmllib's headers, the
+# C compiler), as for every tool.

@@ -1,0 +1,10 @@
+vst-gcc: vm_match 260 lines, indirect jumps 1, .rodata relocations 1, compares 19
+  vst-gcc: 69:  e6:	notrack jmp *%r9
+vst-ccomp: vm_match 250 lines, indirect jumps 1, .rodata relocations 1, compares 15
+  vst-ccomp: 57:  e4:	jmp    *%rdx
+pulse-krml: vm_match 233 lines, indirect jumps 1, .rodata relocations 1, compares 18
+  pulse-krml: 98: 124:	notrack jmp *%r12
+pulse-direct: vm_match 233 lines, indirect jumps 1, .rodata relocations 1, compares 18
+  pulse-direct: 98: 124:	notrack jmp *%r12
+vst-gcc-O2: vm_match 253 lines, indirect jumps 1, .rodata relocations 1, compares 18
+  vst-gcc-O2: 61:  c5:	notrack jmp *%rbx

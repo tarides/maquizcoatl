@@ -1,0 +1,5 @@
+The CompCert CompCert AST generator, version 3.17
+File "./vm_full.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+clightgen and rocq compile of vm_full.v: ok

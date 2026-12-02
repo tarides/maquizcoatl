@@ -1,0 +1,12 @@
+conditions {'tag': 'large-start', 'time': '2026-12-02T15:32:54Z', 'load1': '1.40', 'load5': '1.09', 'load15': '0.80', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run1', 'time': '2026-12-02T15:33:41Z', 'load1': '1.17', 'load5': '1.08', 'load15': '0.81', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run2', 'time': '2026-12-02T15:34:29Z', 'load1': '1.08', 'load5': '1.06', 'load15': '0.82', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run3', 'time': '2026-12-02T15:35:17Z', 'load1': '1.03', 'load5': '1.05', 'load15': '0.83', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run4', 'time': '2026-12-02T15:36:04Z', 'load1': '1.01', 'load5': '1.04', 'load15': '0.84', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run5', 'time': '2026-12-02T15:36:52Z', 'load1': '1.00', 'load5': '1.03', 'load15': '0.85', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run6', 'time': '2026-12-02T15:37:40Z', 'load1': '1.00', 'load5': '1.03', 'load15': '0.86', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run7', 'time': '2026-12-02T15:38:27Z', 'load1': '1.00', 'load5': '1.02', 'load15': '0.87', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run8', 'time': '2026-12-02T15:39:15Z', 'load1': '1.00', 'load5': '1.02', 'load15': '0.88', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run9', 'time': '2026-12-02T15:40:03Z', 'load1': '1.00', 'load5': '1.01', 'load15': '0.89', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-run10', 'time': '2026-12-02T15:40:50Z', 'load1': '2.26', 'load5': '1.40', 'load15': '1.03', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}
+conditions {'tag': 'large-end', 'time': '2026-12-02T15:40:50Z', 'load1': '2.26', 'load5': '1.40', 'load15': '1.03', 'timed_cpu_governor': 'schedutil', 'others': 'none-detected'}

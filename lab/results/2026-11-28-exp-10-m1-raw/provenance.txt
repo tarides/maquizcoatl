@@ -1,0 +1,22 @@
+date_utc: 2026-11-28T14:42:51Z
+cpu: AMD EPYC 7502P 32-Core Processor
+cpus_online: 64
+kernel: 6.8.0-100-generic
+os: Ubuntu 24.04.5 LTS
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake: cmake version 3.28.3
+python: Python 3.12.3
+repo_commit: 949ae4d0b8c3279995695441348f192ddba67aa2
+main_commit: cdb0c14dbe78d6beee126849dc2eb3444aa7914b
+upstream_commit: f95747b462de672b6f8dbdeb478245ddf061ca53
+job_cpus: 8-11,40-43
+timed_cpu: 10
+timed_cpu_governor: schedutil
+loadavg: 0.73 0.21 0.15
+disk_free_gb: 40
+binaries:
+  d210328e2774c1bac51646edc35b7f2f248457cf88c3521a020d2be643d36cd5  cref-noopt-switch
+  586b8fe243b0738e7e437e7a7a72f6c76d7dbc00783c5aa122791204a1b145a5  cref-noopt-threaded
+  b98cf96aade12f70b5bfdd60cd707e2a5dc29eb51c80e7c332c1a084d8c4ff60  cref-switch
+  bf5914e307605b5e8ec68d467bb53424bbf740fd3d0e822fe7152c52955dca5c  cref-threaded
+  d93e0c5f4289c931a424bfeb215620f7bbfb4f64602905bd5843acb8da9a800c  dumpc

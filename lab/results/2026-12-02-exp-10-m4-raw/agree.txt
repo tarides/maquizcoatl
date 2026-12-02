@@ -1,0 +1,90 @@
+vst-gcc strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full_m3=same
+vst-gcc strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full_m3=same
+vst-gcc strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full_m3=same
+vst-gcc strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+vst-gcc strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full_m3=same
+vst-gcc strict probe cap=1 vs_vm_full_m3=same
+vst-gcc strict probe cap=2 vs_vm_full_m3=same
+vst-gcc strict probe cap=4 vs_vm_full_m3=same
+vst-gcc strict probe cap=8 vs_vm_full_m3=same
+vst-gcc translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full_m3=same
+vst-gcc translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full_m3=same
+vst-gcc translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full_m3=same
+vst-gcc translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+vst-gcc translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full_m3=same
+vst-gcc translated probe cap=1 vs_vm_full_m3=same
+vst-gcc translated probe cap=2 vs_vm_full_m3=same
+vst-gcc translated probe cap=4 vs_vm_full_m3=same
+vst-gcc translated probe cap=8 vs_vm_full_m3=same
+vst-ccomp strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp strict probe cap=1 vs_vm_full_m3=same
+vst-ccomp strict probe cap=2 vs_vm_full_m3=same
+vst-ccomp strict probe cap=4 vs_vm_full_m3=same
+vst-ccomp strict probe cap=8 vs_vm_full_m3=same
+vst-ccomp translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full_m3=same
+vst-ccomp translated probe cap=1 vs_vm_full_m3=same
+vst-ccomp translated probe cap=2 vs_vm_full_m3=same
+vst-ccomp translated probe cap=4 vs_vm_full_m3=same
+vst-ccomp translated probe cap=8 vs_vm_full_m3=same
+pulse-krml strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full_m3=same
+pulse-krml strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full_m3=same
+pulse-krml strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full_m3=same
+pulse-krml strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+pulse-krml strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full_m3=same
+pulse-krml strict probe cap=1 vs_vm_full_m3=same
+pulse-krml strict probe cap=2 vs_vm_full_m3=same
+pulse-krml strict probe cap=4 vs_vm_full_m3=same
+pulse-krml strict probe cap=8 vs_vm_full_m3=same
+pulse-krml translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full_m3=same
+pulse-krml translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full_m3=same
+pulse-krml translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full_m3=same
+pulse-krml translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+pulse-krml translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full_m3=same
+pulse-krml translated probe cap=1 vs_vm_full_m3=same
+pulse-krml translated probe cap=2 vs_vm_full_m3=same
+pulse-krml translated probe cap=4 vs_vm_full_m3=same
+pulse-krml translated probe cap=8 vs_vm_full_m3=same
+pulse-direct strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full_m3=same
+pulse-direct strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full_m3=same
+pulse-direct strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full_m3=same
+pulse-direct strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+pulse-direct strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full_m3=same
+pulse-direct strict probe cap=1 vs_vm_full_m3=same
+pulse-direct strict probe cap=2 vs_vm_full_m3=same
+pulse-direct strict probe cap=4 vs_vm_full_m3=same
+pulse-direct strict probe cap=8 vs_vm_full_m3=same
+pulse-direct translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full_m3=same
+pulse-direct translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full_m3=same
+pulse-direct translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full_m3=same
+pulse-direct translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+pulse-direct translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full_m3=same
+pulse-direct translated probe cap=1 vs_vm_full_m3=same
+pulse-direct translated probe cap=2 vs_vm_full_m3=same
+pulse-direct translated probe cap=4 vs_vm_full_m3=same
+pulse-direct translated probe cap=8 vs_vm_full_m3=same
+vst-gcc-O2 strict jq cases=62 run_cases=62 run_patterns=10 of 10 lines=62 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 strict php cases=72 run_cases=72 run_patterns=24 of 24 lines=72 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 strict vscode cases=91869 run_cases=91869 run_patterns=374 of 374 lines=91869 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 strict longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 lines=2272 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 strict probe cap=1 vs_vm_full_m3=same
+vst-gcc-O2 strict probe cap=2 vs_vm_full_m3=same
+vst-gcc-O2 strict probe cap=4 vs_vm_full_m3=same
+vst-gcc-O2 strict probe cap=8 vs_vm_full_m3=same
+vst-gcc-O2 translated jq cases=128 run_cases=128 run_patterns=14 of 14 lines=128 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 translated php cases=74 run_cases=74 run_patterns=26 of 26 lines=74 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 translated vscode cases=92290 run_cases=92290 run_patterns=381 of 381 lines=92290 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 translated longphp cases=10 run_cases=10 run_patterns=1 of 1 lines=10 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 lines=4538 differ_onig=0 vs_vm_full_m3=same
+vst-gcc-O2 translated probe cap=1 vs_vm_full_m3=same
+vst-gcc-O2 translated probe cap=2 vs_vm_full_m3=same
+vst-gcc-O2 translated probe cap=4 vs_vm_full_m3=same
+vst-gcc-O2 translated probe cap=8 vs_vm_full_m3=same

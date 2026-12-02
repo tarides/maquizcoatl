@@ -1,0 +1,10 @@
+strict probe cases=2272 run_cases=2272 run_patterns=24 of 24 vm_lines=2272 ref_lines=2272 differ=0
+strict probe cap=1 same=758 stack_limit=1514 other=0
+strict probe cap=2 same=1482 stack_limit=790 other=0
+strict probe cap=4 same=1890 stack_limit=382 other=0
+strict probe cap=8 same=2116 stack_limit=156 other=0
+translated probe cases=4538 run_cases=4538 run_patterns=46 of 46 vm_lines=4538 ref_lines=4538 differ=0
+translated probe cap=1 same=1138 stack_limit=3400 other=0
+translated probe cap=2 same=2462 stack_limit=2076 other=0
+translated probe cap=4 same=3482 stack_limit=1056 other=0
+translated probe cap=8 same=4148 stack_limit=390 other=0

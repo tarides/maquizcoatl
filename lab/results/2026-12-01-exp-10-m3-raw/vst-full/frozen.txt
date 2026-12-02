@@ -1,0 +1,2 @@
+vm_full.c: OK
+vm_full.h: OK
