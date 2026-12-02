@@ -6,12 +6,13 @@ Oniguruma itself is not listed. `kkos/oniguruma` is archived, so a bug found in 
 
 ## Filed
 
-| Tool | Upstream item | Filed | Status (2026-11-27) | Found by | Tracked in |
+| Tool | Upstream item | Filed | Status (2026-12-02) | Found by | Tracked in |
 |------|---------------|-------|---------------------|----------|------------|
-| F\* (Custard back end) | Issue [FStarLang/FStar#4932](https://github.com/FStarLang/FStar/issues/4932): "Custard: an entry point whose body is a tail call on its last parameter is emitted with one parameter fewer" | 2026-11-24 | open | experiment #5, milestone 1 | issue #29 (closed); [`lab/results/2026-11-24-exp-05-eta-upstream.md`](../lab/results/2026-11-24-exp-05-eta-upstream.md) |
-| F\* (Custard back end) | Pull request [FStarLang/FStar#4933](https://github.com/FStarLang/FStar/pull/4933): "Custard: a root keeps its binders on fixed-arity backends (#4932)", a proposed fix | 2026-11-24 | open | follow-up of #4932 | not recorded elsewhere in this repository |
+| F\* (Custard back end) | Issue [FStarLang/FStar#4932](https://github.com/FStarLang/FStar/issues/4932): "Custard: an entry point whose body is a tail call on its last parameter is emitted with one parameter fewer" | 2026-11-24 | closed as completed on 2026-11-30, by #4933 | experiment #5, milestone 1 | issue #29 (closed); [`lab/results/2026-11-24-exp-05-eta-upstream.md`](../lab/results/2026-11-24-exp-05-eta-upstream.md) |
+| F\* (Custard back end) | Pull request [FStarLang/FStar#4933](https://github.com/FStarLang/FStar/pull/4933): "Custard: a root keeps its binders on fixed-arity backends (#4932)", a proposed fix | 2026-11-24 | merged on 2026-11-30 (`bc82646198`) | follow-up of #4932 | not recorded elsewhere in this repository |
 | Why3 (`why3 execute`) | Post on the why3-club mailing list: type mismatch on a polymorphic constructor value holding a list. No link to the post is recorded. | 2026-11-25 | no answer recorded | experiment #6, milestone 1; confirmed on Why3 master by milestone 2 | issue #36 (closed); [`lab/06-spec-speed/why3/bug/`](../lab/06-spec-speed/why3/bug/) |
 | Why3 (`-a compute`) | Reported by the maintainer: `-a compute` dies with `anomaly: File "src/core/trans.ml", line 503, characters 29-35: Assertion failed`. Channel and link not recorded. | not recorded (by 2026-11-27) | not recorded | experiment #7, entry 5 | [`lab/results/2026-11-19-exp-07-sanity-lemma.md`](../lab/results/2026-11-19-exp-07-sanity-lemma.md) |
+| KaRaMeL (`krml`) | Issue [FStarLang/karamel#812](https://github.com/FStarLang/karamel/issues/812): "`ETernary in stmt position` on a Pulse loop with `return` followed only by ghost code" | 2026-12-02 | open | experiment #10, milestone 3 (Pulse route) | issue #8; `lab/results/2026-12-01-exp-10-m3-pulse.md` and `lab/10-generated-code/routes/pulse/probe/Tern.fst` on branch `exp/10-generated-code` (PR #27) |
 
 ### F\* eta-reduction (FStarLang/FStar#4932)
 
@@ -22,6 +23,16 @@ Oniguruma itself is not listed. `kkos/oniguruma` is archived, so a bug found in 
 - It is unchanged on F\* master `6e901139c6`.
 
 **What experiment #5 did.** It works around the bug in its Pulse prototype.
+
+### KaRaMeL ternary in statement position (FStarLang/karamel#812)
+
+**The bug.** krml stops with `ETernary in stmt position?: (@1 ? () : ())` on a Pulse function where a `while` loop containing a `return` sits in an `if` branch and only ghost code follows it in that branch. After erasure, the guard `if (!_return1) { () }` is a unit `if` with pure branches; `Simplify.use_ternary_op` turns it into an `ETernary`, which `AstToCStar` rejects in statement position (read from the code, not traced). F\*'s direct C back end extracts the same module.
+
+**What was checked.**
+- It reproduces on the krml bundled with F\* v2026.11.15 (`3384ecaf`) and on KaRaMeL master `6bd5918c` with F\* master `6e901139c6`.
+- Deleting the ghost call, or replacing it with real code, makes krml succeed.
+
+**What experiment #10 did.** Its Pulse VM moves the store of `retries` from before the pop loop to after it, so extracted code follows the loop (deviation 1 of the Pulse entry).
 
 ### Why3 `execute` type mismatch (why3-club)
 
