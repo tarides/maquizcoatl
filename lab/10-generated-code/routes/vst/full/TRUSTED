@@ -1,0 +1,9 @@
+# Experiment #5's TRUSTED convention: the lines a reader must trust that the
+# proof does not check. The function's own specification (vm_match_spec,
+# vm_post, regs_norm) and the shared design items of vm/DESIGN.md section 5
+# (decode, the translator, the outer loop) are not counted here.
+# Representation of the C data as Rocq values (FullRep.v):
+FullRep.v:14-23   t_op, t_entry, op_rep, entry_rep, byte_vals, int_vals (9 lines)
+# The region read back from the C regs array (FullRep.v), DESIGN.md 6.4:
+FullRep.v:26-30   rb, read_back (5 lines)
+# Toolchain: clightgen (C to Clight, unproven), as in experiment #5.
