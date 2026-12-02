@@ -1,0 +1,29 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+The CompCert C verified compiler, version 3.17
+== vst-gcc: gcc -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -c vm_full.c
+vm_full.c: In function ‘vm_match’:
+vm_full.c:13:70: warning: unused parameter ‘nstrs’ [-Wunused-parameter]
+   13 | int vm_match(struct vm_op *code, int ncode, unsigned char *strs, int nstrs,
+      |                                                                  ~~~~^~~~~
+== vst-gcc-O2: gcc -std=gnu11 -O2 -DNDEBUG -Wall -Wextra -c vm_full.c
+vm_full.c: In function ‘vm_match’:
+vm_full.c:13:70: warning: unused parameter ‘nstrs’ [-Wunused-parameter]
+   13 | int vm_match(struct vm_op *code, int ncode, unsigned char *strs, int nstrs,
+      |                                                                  ~~~~^~~~~
+== vst-ccomp: ccomp -O -DNDEBUG -Wall -c vm_full.c
+vm_full.c:13: warning: unused variable 'nstrs' [-Wunused-variable]
+== pulse-krml: abi_check.c against krml/Custard.h (-Werror)
+== pulse-krml: gcc -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -I krml <krml includes> -c krml/Custard.c
+== pulse-direct: abi_check.c against direct/Custard.h (-Werror)
+== pulse-direct: gcc -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -I direct <krml includes> -c direct/Custard.c
+vst-gcc: vm object ad65336500fcb68e…, vmcheck-vst-gcc and vmtime-vst-gcc built
+vst-ccomp: vm object 2ab18494288dacfa…, vmcheck-vst-ccomp and vmtime-vst-ccomp built
+pulse-krml: vm object 85453e51b1b1e24b…, vmcheck-pulse-krml and vmtime-pulse-krml built
+pulse-direct: vm object c2f86688e012c32e…, vmcheck-pulse-direct and vmtime-pulse-direct built
+vst-gcc-O2: vm object 6752ef118add0436…, vmcheck-vst-gcc-O2 and vmtime-vst-gcc-O2 built
+   text	   data	    bss	    dec	    hex	filename
+   1057	      0	      0	   1057	    421	vm-pulse-direct.o
+   1057	      0	      0	   1057	    421	vm-pulse-krml.o
+   1100	      0	      0	   1100	    44c	vm-vst-ccomp.o
+   1110	      0	      0	   1110	    456	vm-vst-gcc.o
+   1095	      0	      0	   1095	    447	vm-vst-gcc-O2.o

@@ -1,0 +1,85 @@
+== krml -version
+KaRaMeL version: 3384ecaf654baca53b109c2e2665112eaa6d7f00
+== krml -help: line/comment/location options
+37:  8: C inline function reference across translation units
+73:  For gcc adds [-ccopts -Wall,-Werror,-Wno-unknown-warning-option,-g,-fwrapv,-D_BSD_SOURCE,-D_DEFAULT_SOURCE,-Wno-parentheses -ccopt -std=c11]
+74:  For clang adds [-ccopts -Wall,-Werror,-Wno-unknown-warning-option,-g,-fwrapv,-D_BSD_SOURCE,-D_DEFAULT_SOURCE,-Wno-parentheses -ccopt -std=c11]
+75:  For compcert adds [-warn-error @6@8 -fnostruct-passing -fnoanonymous-unions -ccopts -g,-D_BSD_SOURCE,-D_DEFAULT_SOURCE]
+76:  For msvc adds [-warn-error +6 -falloca]
+114:  -static-header          generate a .h for the given module where all functions are marked a static inline
+117:  -crate                  adopt a Cargo workspace and group Rust files into a single sub-crate of that workspace (see above) -- no empty left-hand side allowed, and note that the right-hand side matches Rust file names (which may be the product of bundling), NOT F* module sources
+135:  -falloca                use alloca(3) for variable-length arrays on the stack
+140:  -funroll-loops          loops whose number of iterations is statically known to be smaller than the given argument and smaller than 16 are compiled as macro calls KRML_MAYBE_FORN (N=2, 3, ..., 16); then, at C compile-time, any KRML_MAYBE_FORN for N <= KRML_UNROLL_MAX gets macro-expanded into a series of C blocks. KRML_UNROLL_MAX is initially defined to be 16, but can be overridden at build-time for any given file by passing -DKRML_UNROLL_MAX=N' to the compiler invocation. With this option, loops with 0 iteration get eliminated and loops with 1 iteration get replaced by the body.
+143:  -fcurly-braces          always add curly braces around blocks
+145:  -fnoreturn-else         if the body of an if-block always returns (terminal position), don't insert an else block
+148:  -fcast-allocations      cast allocations (for C89, or for C++)
+151:  -fc89                   generate C89-compatible code (meta-option, see above) + also disable variadic-length KRML_HOST_EPRINTF + cast allocations
+156:  -faggressive-inlining   attempt to inline every variable for more compact code-generation
+161:  -dinline                pretty-print the internal AST after inlining
+168:  -d                      debug the specific comma-separated list of values; currently supported: inline,bundle,reachability,c-calls,c-names,wasm-calls,wasm-memory,wasm,force-c,cflat
+169:  -locate-krmllib         print the path to krmllib and exit
+170:  -locate-include         print the path to include and exit
+== fstar.exe --help: line/comment/location options for C extraction
+30:    Extract the program with Custard, to the given language: OCaml source, F#
+42:--custard_entry <long_name>
+44:    every occurrence is a root of the extraction. Custard only compiles the
+46:    --custard_main for that. A module name may be given instead of a definition,
+49:--custard_entrypoints <file>
+50:    A file of --custard_entry roots, one per line; blank lines and lines whose
+53:    request Custard can see, so the plugin ships such a file and the compiler
+55:--custard_c_no_prefix <module_name>
+59:    interface -- those named by --custard_entry or --custard_entry_module, which
+66:--custard_hoist_locals
+71:    see --custard_init_locals for that. Not implemented for Cherry or other code
+73:--custard_init_locals <no|c23|c99|c89>
+77:    Runs after --custard_hoist_locals, so declarations it moves are
+81:--custard_line_comments
+82:    With --codegen C, write the comments that stand as statements in a function
+83:    body as C line comments (// ...) framed by an empty // line above and below,
+84:    as krml's -fline-comments does, instead of block comments. Comments around
+85:    an expression and comments on top-level declarations stay block comments. A
+86:    comment with a line ending in a backslash stays a block comment, since a
+87:    line comment would continue onto the next line. Not implemented for Cherry
+89:--custard_static_header
+93:    default is Custard.h (or the --custard_unit name). Does not change roots or
+94:    API names. Non-macro globals, runtime initialization, --custard_main,
+95:    --custard_split and other code generators are not supported.
+96:--custard_entry_module <module_name>
+103:    than reported, unlike --custard_entry.
+109:--custard_main <long_name>
+111:    root of the extraction, so --custard_entry need not repeat it. A module name
+115:--custard_dump_ir
+116:    Print the Custard IR of the extracted program to standard output
+117:--custard_dump_specializations
+118:    Print, for every definition Custard specialized, how many specializations of
+121:--custard_dump_layouts
+122:    Print the layout Custard computed for every type: erased, collapsed to a
+125:--custard_type_stats
+131:--custard_warn_any
+132:    Report every place where Custard lost track of a value's representation: a
+134:    a Custard program is whole and monomorphic, these should be rare, and each
+136:--custard_fuel <positive_integer>
+137:    Total number of specializations Custard may create before giving up (default
+138:    100000). This is a whole-program backstop; --custard_max_specializations is
+141:--custard_max_specializations <positive_integer>
+142:    Number of specializations Custard may create for any single definition
+144:--custard_norm_budget <positive_integer>
+145:    Number of reduction steps Custard may spend normalizing any single term -- a
+152:--custard_monomorphize_types <true|false>
+156:--custard_int128 <true|false>
+163:--custard_sizet_width <native|32>
+171:--custard_split
+175:    Custard compiles, and a single output file would make those references
+184:--custard_unit <name>
+185:    Compile as a named Custard unit and write <name>.cui alongside the generated
+186:    source. Downstream units pass that file to --custard_link to reuse this
+189:--custard_link <file.cui>
+190:    Link against an already-compiled Custard unit. May be repeated. A definition
+193:--custard_extern_type <Lid[=name][@header]>
+198:    [@@custard_extern] attribute, such as one declared in a library the program
+200:--custard_krml_model <Module>
+205:    20 of doc/ref/custard.md.
+206:--custard_no_unfold <Lid>
+211:    section 77 of doc/ref/custard.md.
+212:--custard_dump_cui
+288:    Retain comments in the logged SMT queries (requires --log_queries or

@@ -11,6 +11,13 @@ Stdlib only, run with -I.
   ... run10.py overhead RUNID [RUNS]   per-call cost of onig_match_with_param
   ... run10.py summary RUNID           tables (stdout, Markdown)
 
+Milestone 4 (T4) adds the VM columns, timed by driver/vmtime.c linked
+with each VM object (vm/m4.sh build).  E10_COLUMNS (comma-separated)
+selects the columns of a series and of its summary; without it, the
+six C columns of milestone 1 run, as before.  The VM columns read the
+bytecode next to each work file (<tier>/<fam>.code, <tier>/large.code
+made by vm/m4.sh largecode, cata/strict/cata.code).
+
 Untimed jobs run under taskset -c E10_CPUS (one idle L3 complex, at most
 4 in parallel); timed processes run one at a time under taskset -c
 E10_TIMED (one core of that complex), each cell with an untimed warm-up
@@ -61,6 +68,17 @@ CATA_PATTERNS = ["(a|aa)+(b|c)", "(?:a|aa)+(?:b|c)"]
 CATA_FAMILIES = [("jq", 2, 256), ("php", 1, 12), ("vscode", 0, 256)]
 CATA_LENGTHS = [16 << k for k in range(9)]   # 16 .. 4096
 NPAT = 16
+# milestone 4: the VM columns (binary built by vm/m4.sh build)
+VMCOLUMNS = {
+    "vst-gcc": "vmtime-vst-gcc",          # vm/vm_full.c, GCC -O3 -DNDEBUG
+    "vst-ccomp": "vmtime-vst-ccomp",      # vm/vm_full.c, CompCert 3.18
+    "pulse-krml": "vmtime-pulse-krml",    # Pulse VM through KaRaMeL
+    "pulse-direct": "vmtime-pulse-direct",  # Pulse VM through F*'s direct C back end
+    "vst-gcc-O2": "vmtime-vst-gcc-O2",    # optional: vm_full.c, GCC -O2
+}
+SELECTED = [c for c in os.environ.get("E10_COLUMNS", ",".join(COLUMNS)).split(",") if c]
+for _c in SELECTED:
+    assert _c in COLUMNS or _c in VMCOLUMNS, f"unknown column {_c}"
 
 
 def out_dir(runid):
@@ -237,13 +255,17 @@ EXP_OUT = None
 
 
 def short_cells():
-    return [(c, t, f) for c in COLUMNS for t in TIERS for f in FAMILIES]
+    return [(c, t, f) for c in SELECTED for t in TIERS for f in FAMILIES]
 
 
 def run_short(col, tier, fam, minsec=0.5):
     wd = os.path.join(EXP_OUT, "work", tier)
     t0 = time.time()
-    r = run(ccmd(col, "time", f"{wd}/{fam}.work", minsec), prefix=TIMED, timeout=300)
+    if col in VMCOLUMNS:
+        argv = [os.path.join(BIN, VMCOLUMNS[col]), "time", f"{wd}/{fam}.work", f"{wd}/{fam}.code", minsec]
+    else:
+        argv = ccmd(col, "time", f"{wd}/{fam}.work", minsec)
+    r = run(argv, prefix=TIMED, timeout=300)
     kv = parse_kv(r.stdout.strip()) if r.returncode == 0 else {}
     return kv, r.returncode, time.time() - t0
 
@@ -258,15 +280,20 @@ def large_rows():
 
 
 def large_cells():
-    return [(c, t, src, pid) for c in COLUMNS for (t, src, pid, _) in large_rows()]
+    return [(c, t, src, pid) for c in SELECTED for (t, src, pid, _) in large_rows()]
 
 
 def run_large(col, tier, src, pid, minsec=0.0):
     wd = os.path.join(EXP_OUT, "work", tier)
-    b, mode = COLUMNS[col]
     t0 = time.time()
-    r = run([os.path.join(BIN, b), "scan", os.path.join(SUBJ, f"{src}-1m"), f"{wd}/large.work",
-             pid, mode, minsec], prefix=TIMED, timeout=300)
+    if col in VMCOLUMNS:
+        argv = [os.path.join(BIN, VMCOLUMNS[col]), "scan", os.path.join(SUBJ, f"{src}-1m"),
+                f"{wd}/large.work", f"{wd}/large.code", pid, minsec]
+    else:
+        b, mode = COLUMNS[col]
+        argv = [os.path.join(BIN, b), "scan", os.path.join(SUBJ, f"{src}-1m"), f"{wd}/large.work",
+                pid, mode, minsec]
+    r = run(argv, prefix=TIMED, timeout=300)
     kv = parse_kv(r.stdout.strip()) if r.returncode == 0 else {}
     return kv, r.returncode, time.time() - t0
 
@@ -289,15 +316,21 @@ def cata_strict():
 
 
 def cata_cells():
-    return [(c, fam, p, n) for c in COLUMNS for (fam, _, _, p) in cata_strict() for n in CATA_LENGTHS]
+    return [(c, fam, p, n) for c in SELECTED for (fam, _, _, p) in cata_strict() for n in CATA_LENGTHS]
 
 
 def run_cata(col, fam, pat, n):
     _, syn, opt, _ = next(r for r in cata_strict() if r[0] == fam and r[3] == pat)
-    b, mode = COLUMNS[col]
     t0 = time.time()
-    r = run([os.path.join(BIN, b), "cata", syn, opt, pat.encode().hex(), n, mode],
-            prefix=TIMED, timeout=60)
+    if col in VMCOLUMNS:
+        # the analogue's pid in cata.all.work (prepare's numbering)
+        pid = [(f, p) for f, _, _ in CATA_FAMILIES for p in CATA_PATTERNS].index((fam, pat))
+        code = os.path.join(EXP_OUT, "work", "cata", "strict", "cata.code")
+        argv = [os.path.join(BIN, VMCOLUMNS[col]), "cata", code, pid, n]
+    else:
+        b, mode = COLUMNS[col]
+        argv = [os.path.join(BIN, b), "cata", syn, opt, pat.encode().hex(), n, mode]
+    r = run(argv, prefix=TIMED, timeout=60)
     if r.returncode == 124:
         kv = {"outcome": "cap", "sec": "60"}
     else:
@@ -375,12 +408,12 @@ def summary(d):
     if os.path.exists(p):
         rows = list(csv.DictReader(open(p)))
         out.append("### Short subjects, ns per call (median of runs; min-max; IQR as % of median)\n")
-        out.append("| Tier | Workload | Calls per pass | " + " | ".join(COLUMNS) + " |")
-        out.append("|---|---|---:|" + "---:|" * len(COLUMNS))
+        out.append("| Tier | Workload | Calls per pass | " + " | ".join(SELECTED) + " |")
+        out.append("|---|---|---:|" + "---:|" * len(SELECTED))
         for t in TIERS:
             for fam in FAMILIES:
                 cells, cpp = [], ""
-                for col in COLUMNS:
+                for col in SELECTED:
                     xs = [float(r["ns_per_call"]) for r in rows if r["column"] == col and r["tier"] == t
                           and r["family"] == fam and r["rc"] == "0" and r["ns_per_call"]]
                     cpp = next((r["calls_per_pass"] for r in rows if r["tier"] == t and r["family"] == fam), cpp)
@@ -396,11 +429,11 @@ def summary(d):
     if os.path.exists(p):
         rows = list(csv.DictReader(open(p)))
         out.append("### Large subjects (1 MiB), MB/s (median of runs; IQR as % of median); matches\n")
-        out.append("| Tier | Source | Rank | pid | Matches | " + " | ".join(COLUMNS) + " |")
-        out.append("|---|---|---:|---:|---:|" + "---:|" * len(COLUMNS))
+        out.append("| Tier | Source | Rank | pid | Matches | " + " | ".join(SELECTED) + " |")
+        out.append("|---|---|---:|---:|---:|" + "---:|" * len(SELECTED))
         for (t, src, pid, rank) in large_rows():
             cells, mt = [], set()
-            for col in COLUMNS:
+            for col in SELECTED:
                 rs = [r for r in rows if r["column"] == col and r["tier"] == t and r["source"] == src
                       and int(r["pid"]) == pid and r["rc"] == "0" and r["bytes_per_sec"]]
                 xs = [float(r["bytes_per_sec"]) / 1e6 for r in rs]
@@ -418,12 +451,12 @@ def summary(d):
     if os.path.exists(p):
         rows = list(csv.DictReader(open(p)))
         out.append("### Catastrophic analogues (strict tier), seconds (median of runs) and outcome\n")
-        out.append("| Family syntax | Pattern | n | " + " | ".join(COLUMNS) + " |")
-        out.append("|---|---|---:|" + "---|" * len(COLUMNS))
+        out.append("| Family syntax | Pattern | n | " + " | ".join(SELECTED) + " |")
+        out.append("|---|---|---:|" + "---|" * len(SELECTED))
         for (fam, syn, opt, pat) in cata_strict():
             for n in CATA_LENGTHS:
                 cells = []
-                for col in COLUMNS:
+                for col in SELECTED:
                     rs = [r for r in rows if r["column"] == col and r["family"] == fam
                           and r["pattern"] == pat and int(r["len"]) == n]
                     xs = [float(r["sec"]) for r in rs if r["sec"]]

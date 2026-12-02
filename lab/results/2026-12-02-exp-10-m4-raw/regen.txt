@@ -1,0 +1,19 @@
+F* 2026.11.15
+commit=b92b0f87ce325a6ed0fd78086390fbaf2fc629a1
+KaRaMeL version: 3384ecaf654baca53b109c2e2665112eaa6d7f00
+e8597152a05770060fd8c58dd744e55797bf31811bfb1b871e130f15baefd156  Syntax.fst
+e1b0bbdbe077762f9aa600389e0c72b7f28d3038587a0a079ee0326b6e1e8f0c  Vm.fst
+fc55301edede0e15b79c5dd8b1e7077634979af420760583374d2c441d809fb8  Spec.fst
+cdda621921c969432762c47944ae7b3e8b49910c68804abf25c5b38822704df8  VmTypes.fst
+b82a6161762ec4dcbe0127d6ed0205d96e645172540584d9adcfc563a07e13ae  VmRel.fst
+31fb904d2b104d231032b21f40ae0e084fb3879d367055d7020a57a31bf59970  VmPulse.fst
+Syntax: verified, 1 s
+Vm: verified, 0 s
+Spec: verified, 1 s
+VmTypes: verified, 0 s
+VmRel: verified, 22 s
+VmPulse: verified, 75 s
+regenerated krml/Custard.c: identical (c2ebe49408bc89ef901a5b01d606baa849879d1bd300be321ec3b5a17548874d)
+regenerated krml/Custard.h: identical (975738eef6ef3fb8f83ed0fc305a06e76ed1f74f73a25e774fbaaf3569ea705c)
+regenerated direct/Custard.c: identical (9ef1b7eee41803183bf7d080e9d0ab8ae5e2fdefa852a7eae657cb3d02aa8b98)
+regenerated direct/Custard.h: identical (eb86dcf112d6d8d85b2cf523ba0afeb755eedbe2e45e206749abfd91f1c1d7d3)
