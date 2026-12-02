@@ -50,10 +50,21 @@ of the art" (https://claude.ai/artifact/8w6PVuiTsLCKpugpCowMHc).
   provenance (commit, SWHID, BSD-2-Clause licence).
   `spec/deviations.md` is the deviation log: one `DEV-NNN` entry per
   deliberate deviation from upstream `f95747b`, with its reason.
+  `spec/confirmed-behaviours.md` records upstream behaviours that were
+  checked after a question was raised and are reproduced on purpose.
 - `probes/` — probe harness, JavaScript oracle and probe data files
   that characterise the C library's behaviour (experiment #2).
-- `lab/` — append-only lab notebook (`lab/notebook.md`) and recorded
-  results (`lab/results/`).
+- `lab/` — append-only lab notebook (`lab/notebook.md`), recorded
+  results (`lab/results/`), and the code of experiments #6 to #10 and
+  #12 (`lab/NN-<name>/`; issue #22's follow-up is
+  `lab/22-extracted-ocaml/`, named after its issue).
+- `experiments/` — the code of experiments #1, #3, #4, #5, #11 and #13,
+  which predate the `lab/NN-<name>/` convention.
+- `plans/` — one plan per experiment (`plans/NN-<name>.md`), as reviewed
+  before each run.
+- `docs/` — `experiments.md` (experiment, issue and PR numbers),
+  `UPSTREAM.md` (bugs reported to third-party tools) and
+  `session-log.md` (how the project was bootstrapped).
 
 ## Citing the original code
 
