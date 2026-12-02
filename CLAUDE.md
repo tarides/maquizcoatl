@@ -25,9 +25,16 @@ Two deliverables: a drop-in replacement for libonig (same C API and
 ABI), and an OCaml library that ideally pays no FFI cost (native OCaml
 code, not bindings to the C library).
 
-The specification language and the implementation language are still
-undecided. Do not assume a toolchain (Rocq, Lean, F*, Rust/Verus, OCaml, …)
-until the user picks one. Proficiency with a tool is not a constraint;
+The stack was chosen on 2026-12-02, after experiment #10 (issue #8): stack
+A of the state-of-the-art survey. The specification is written in Rocq.
+The drop-in libonig is C proved with VST against that specification
+(VST 2.17 with CompCert 3.18's Clight, on Rocq 9.2.0 at the time of the
+choice), so the C must stay within the subset `clightgen` accepts. The
+default build uses the user's own C compiler (GCC, Clang, emscripten);
+a CompCert build is optional and extends VST's guarantee to assembly.
+For its first release the OCaml library binds to the verified C core
+(decision D2, 2026-11-27). The other stacks (F\* + Pulse, Lean, Verus,
+Why3, Isabelle) are not pursued. Proficiency with a tool is not a constraint;
 the selection criterion is that the tool is actively maintained. Never
 propose an abandoned or unmaintained tool: building on one would repeat
 the fate of the archived project being replaced. The state-of-the-art survey that frames the

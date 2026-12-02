@@ -370,3 +370,30 @@ yet: it waits for the CPU set it may use on the bench host.
   PR (FStarLang/FStar#4932, #4933), the Why3 mailing-list post, and two
   bugs found but not reported (a Why3 `-a compute` anomaly, a Verus
   double panic on an unsupported Z3), described in a separate doc.
+
+## 2026-11-28 to 2026-12-02: experiment #10 run, stack chosen
+
+- **Issue #8 (experiment #10)**, re-scoped on 2026-11-27, ran in four
+  milestones on the bench host (PR #27, merged).
+  - Milestone 1 timed four C reference columns and measured coverage
+    (decisions L, M).
+  - Milestone 2 froze a pilot VM. VST and RefinedC both proved it with
+    its `switch` as written. Rule J turned on how a hung remote command
+    was counted; the maintainer excluded it (decision N), so VST
+    finished stack A.
+  - Milestone 3 froze the full ten-operation design. VST proved it
+    unchanged in 4:21 of session time. Pulse proved its own VM in 0:44,
+    extracted through KaRaMeL and F\*'s direct C back end. KaRaMeL
+    failed on the proved VM: the maintainer filed FStarLang/karamel#812.
+  - Milestone 4: every column agrees with Oniguruma on all 191,325
+    calls. The proved VMs run 1.6-1.9 times faster than Oniguruma's
+    search without its optimiser on short VS Code subjects, and
+    0.49-0.66 times its threaded build on pure backtracking: no proved
+    route can express threaded dispatch. The Pulse proof passed 33 of
+    33 brittleness checks. A reader in a fresh context reviewed the
+    three shipped C files; the maintainer agreed with its decisions
+    A-D.
+- **Stack decision.** The maintainer chose stack A through VST: the
+  specification in Rocq, the drop-in in C proved with VST. GCC or Clang
+  build the default library; CompCert is an optional build. `CLAUDE.md`
+  records the choice, and the stack decision page carries the evidence.
