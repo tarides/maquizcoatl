@@ -11,7 +11,7 @@ Oniguruma itself is not listed. `kkos/oniguruma` is archived, so a bug found in 
 | F\* (Custard back end) | Issue [FStarLang/FStar#4932](https://github.com/FStarLang/FStar/issues/4932): "Custard: an entry point whose body is a tail call on its last parameter is emitted with one parameter fewer" | 2026-11-24 | closed as completed on 2026-11-30, by #4933 | experiment #5, milestone 1 | issue #29 (closed); [`lab/results/2026-11-24-exp-05-eta-upstream.md`](../lab/results/2026-11-24-exp-05-eta-upstream.md) |
 | F\* (Custard back end) | Pull request [FStarLang/FStar#4933](https://github.com/FStarLang/FStar/pull/4933): "Custard: a root keeps its binders on fixed-arity backends (#4932)", a proposed fix | 2026-11-24 | merged on 2026-11-30 (`bc82646198`) | follow-up of #4932 | not recorded elsewhere in this repository |
 | Why3 (`why3 execute`) | Post on the why3-club mailing list: type mismatch on a polymorphic constructor value holding a list. No link to the post is recorded. | 2026-11-25 | no answer recorded | experiment #6, milestone 1; confirmed on Why3 master by milestone 2 | issue #36 (closed); [`lab/06-spec-speed/why3/bug/`](../lab/06-spec-speed/why3/bug/) |
-| Why3 (`-a compute`) | Reported by the maintainer: `-a compute` dies with `anomaly: File "src/core/trans.ml", line 503, characters 29-35: Assertion failed`. Channel and link not recorded. | not recorded (by 2026-11-27) | not recorded | experiment #7, entry 5 | [`lab/results/2026-11-19-exp-07-sanity-lemma.md`](../lab/results/2026-11-19-exp-07-sanity-lemma.md) |
+| Why3 (`-a compute`) | Post on the why3-club mailing list, with a tested patch: `-a compute` dies with `anomaly: File "src/core/trans.ml", line 503, characters 29-35: Assertion failed`. No link to the post is recorded. | 2026-11-27 | no answer recorded | experiment #7, entry 5 | [`lab/results/2026-11-19-exp-07-sanity-lemma.md`](../lab/results/2026-11-19-exp-07-sanity-lemma.md) |
 | KaRaMeL (`krml`) | Issue [FStarLang/karamel#812](https://github.com/FStarLang/karamel/issues/812): "`ETernary in stmt position` on a Pulse loop with `return` followed only by ghost code" | 2026-12-02 | open | experiment #10, milestone 3 (Pulse route) | issue #8; `lab/results/2026-12-01-exp-10-m3-pulse.md` and `lab/10-generated-code/routes/pulse/probe/Tern.fst` on branch `exp/10-generated-code` (PR #27) |
 
 ### F\* eta-reduction (FStarLang/FStar#4932)
@@ -41,6 +41,14 @@ Oniguruma itself is not listed. `kkos/oniguruma` is archived, so a bug found in 
 **What was checked.** It reproduces on Why3 1.9.0 and on master `5c30f60`. The reproducer is `lab/06-spec-speed/why3/bug/bug.mlw`.
 
 **What experiment #6 did.** It works around the bug in its Why3 semantics. Experiment #7 hit what is probably the same bug on a list constant built from list constants (`lab/results/2026-11-19-exp-07-review-fixes.md`, follow-ups).
+
+### Why3 `-a compute` anomaly (why3-club)
+
+**The bug.** `why3 prove -P <prover> -a compute` dies with an assertion failure in `src/core/trans.ml:503` on any goal. Since 1.9.0, `compute` takes optional flags, so it is registered as a transformation with arguments, and `why3 prove` applies transformations given to `-a` without arguments through a function that asserts on such transformations. Every transformation with arguments fails the same way when `-a` gives none. CHANGES.md names `compute` as the replacement for the deprecated `compute_in_goal`, so the documented form is the one that crashes.
+
+**What was checked.** It reproduces on Why3 1.9.0 and on master `5c30f6091`, with a three-line module. A patch to `src/tools/why3prove.ml` fixes it and adds a `bench/valid/compute` test; Why3's goodfiles, badfiles and drivers bench categories pass with it.
+
+**What experiment #7 did.** It used `compute_in_goal`, which gives up cleanly.
 
 ## Found, not reported
 
