@@ -50,10 +50,10 @@ Oniguruma itself is not listed. `kkos/oniguruma` is archived, so a bug found in 
 
 **What experiment #7 did.** It used `compute_in_goal`, which gives up cleanly.
 
-## Found, not reported
+## Found, already reported by others
 
-This one is recorded in the lab notebook but has not been filed upstream. Whether to report it is the maintainer's decision.
+This bug, found by the experiments, had already been reported upstream by someone else. It is closed for this project.
 
-| Tool | Problem | Where recorded | Next step if reported |
-|------|---------|----------------|-----------------------|
-| Verus 0.2026.11.02 | Given a Z3 version it does not support, without the opt-out flag, Verus panics (`air/src/smt_verify.rs:204`), then panics again while unwinding, instead of printing a clean error. Refusing the solver is the documented behaviour; the panic is not. | [`lab/results/2026-11-25-exp-09-verus-m3.md`](../lab/results/2026-11-25-exp-09-verus-m3.md); seen again in issue #34's run 4 | Check it on Verus's main branch |
+| Tool | Problem | Upstream | Status | Where recorded |
+|------|---------|----------|--------|----------------|
+| Verus 0.2026.11.02 | Given a Z3 version it does not support, without the opt-out flag, Verus panics (`air/src/smt_verify.rs:204`), then panics again while unwinding and aborts with a core dump, instead of printing a clean error. | Issue [verus-lang/verus#1044](https://github.com/verus-lang/verus/issues/1044) (2024), reopened for this case | Fixed by [verus-lang/verus#3328](https://github.com/verus-lang/verus/pull/3328), merged on 2026-11-24, released in 0.2026.11.29.f823b28. The version check still prints panic messages, then exits with an ordinary error; the maintainer does not pursue that. | [`lab/results/2026-11-25-exp-09-verus-m3.md`](../lab/results/2026-11-25-exp-09-verus-m3.md); seen again in issue #34's run 4 |
