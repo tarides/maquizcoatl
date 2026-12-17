@@ -1,0 +1,31 @@
+== pattern (a|aa)+(b|c) (pid 0)
+-- VM (vm_full_count.c):
+vmcount op0=13337420 op1=10008172 op2=5401618 op3=0 op4=3333331 op5=3337421 op6=3337420 op7=0 op8=0 op9=0 op10=0 fail=10000000 pop=13333330 scan=0
+n=4096 result=-17 outcome=limit sec=0.139032
+-- Oniguruma noopt-threaded, ONIG_DEBUG_STATISTICS (non-zero opcodes):
+onig_search: error -17
+   count      prev        time
+10004083:        0:     720339: str_1
+ 3333337:        0:     207895: str_2
+ 3333331:        0:      88830: mem-start-push
+ 3337421:        0:      92718: mem-start
+ 3337420:        0:      89380: mem-end
+ 5401618:        0:     144287: jump
+10008172:        0:     274526: push
+
+max stack depth: 12291
+n=4096 result=-17 outcome=limit sec=2.468030
+== pattern (?:a|aa)+(?:b|c) (pid 1)
+-- VM (vm_full_count.c):
+vmcount op0=13337420 op1=10008172 op2=5401618 op3=0 op4=0 op5=0 op6=0 op7=0 op8=0 op9=0 op10=0 fail=10000000 pop=9999999 scan=0
+n=4096 result=-17 outcome=limit sec=0.124195
+-- Oniguruma noopt-threaded, ONIG_DEBUG_STATISTICS (non-zero opcodes):
+onig_search: error -17
+   count      prev        time
+10004083:        0:     718123: str_1
+ 3333337:        0:     205332: str_2
+ 5401618:        0:     144712: jump
+10008172:        0:     273418: push
+
+max stack depth: 8194
+n=4096 result=-17 outcome=limit sec=1.903744

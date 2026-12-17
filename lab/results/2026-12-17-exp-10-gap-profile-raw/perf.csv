@@ -1,0 +1,33 @@
+event,value,pattern,binary
+instructions,1293104667,(a|aa)+(b|c),vm_full.c GCC 13.3
+cycles,412835999,(a|aa)+(b|c),vm_full.c GCC 13.3
+branches,274566322,(a|aa)+(b|c),vm_full.c GCC 13.3
+branch-misses,1028161,(a|aa)+(b|c),vm_full.c GCC 13.3
+instructions,1342616826,(a|aa)+(b|c),vm_full_tail.c GCC 15.2
+cycles,333026259,(a|aa)+(b|c),vm_full_tail.c GCC 15.2
+branches,208296456,(a|aa)+(b|c),vm_full_tail.c GCC 15.2
+branch-misses,651924,(a|aa)+(b|c),vm_full_tail.c GCC 15.2
+instructions,820369941,(a|aa)+(b|c),onig noopt-threaded
+cycles,240134569,(a|aa)+(b|c),onig noopt-threaded
+branches,150051365,(a|aa)+(b|c),onig noopt-threaded
+branch-misses,659659,(a|aa)+(b|c),onig noopt-threaded
+instructions,1023695513,(a|aa)+(b|c),onig noopt-switch
+cycles,413946629,(a|aa)+(b|c),onig noopt-switch
+branches,227643631,(a|aa)+(b|c),onig noopt-switch
+branch-misses,1041247,(a|aa)+(b|c),onig noopt-switch
+instructions,1009384026,(?:a|aa)+(?:b|c),vm_full.c GCC 13.3
+cycles,350019638,(?:a|aa)+(?:b|c),vm_full.c GCC 13.3
+branches,221161718,(?:a|aa)+(?:b|c),vm_full.c GCC 13.3
+branch-misses,1783150,(?:a|aa)+(?:b|c),vm_full.c GCC 13.3
+instructions,1058983402,(?:a|aa)+(?:b|c),vm_full_tail.c GCC 15.2
+cycles,316544808,(?:a|aa)+(?:b|c),vm_full_tail.c GCC 15.2
+branches,174925696,(?:a|aa)+(?:b|c),vm_full_tail.c GCC 15.2
+branch-misses,1815456,(?:a|aa)+(?:b|c),vm_full_tail.c GCC 15.2
+instructions,609966636,(?:a|aa)+(?:b|c),onig noopt-threaded
+cycles,232119110,(?:a|aa)+(?:b|c),onig noopt-threaded
+branches,116654823,(?:a|aa)+(?:b|c),onig noopt-threaded
+branch-misses,1604773,(?:a|aa)+(?:b|c),onig noopt-threaded
+instructions,763258637,(?:a|aa)+(?:b|c),onig noopt-switch
+cycles,397673497,(?:a|aa)+(?:b|c),onig noopt-switch
+branches,184231403,(?:a|aa)+(?:b|c),onig noopt-switch
+branch-misses,2679567,(?:a|aa)+(?:b|c),onig noopt-switch
