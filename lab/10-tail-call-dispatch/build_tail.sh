@@ -12,7 +12,7 @@
 # 4. Print Assumptions of the six body lemmas: only VST's six axioms;
 # 5. negative controls: the same proof against two mutants of vm_tail.c
 #    must fail (h_fail tests retries > lim; h_push pushes pos + 1; h_push
-#    tests sp > cap).
+#    tests sp > cap; h_end returns pos - start + 1).
 # Output in OUT, without absolute paths.
 set -euo pipefail
 : "${BENCH:?}" "${T46_CPUS:?}"
@@ -20,7 +20,9 @@ OUT=${1:?out}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 . "$BENCH/cache/env.sh"
 EXP=$BENCH/exp/10-tail-call-dispatch; R=$EXP/repo; L=$R/lab/10-tail-call-dispatch
 L10=$R/lab/10-generated-code
-D=$EXP/work/vst-tail-clean; rm -rf "$D"; mkdir -p "$D"; cd "$D"
+D=$EXP/work/vst-tail-clean
+if [ -z "${T46_NEG_ONLY:-}" ]; then
+rm -rf "$D"; mkdir -p "$D"; cd "$D"
 for f in Syntax Vm; do git -C "$R" show "origin/main:lab/09-representative-proof/rocq/$f.v" > "$f.v"; done
 cp "$L10/vm/rocq/Spec.v" "$L10/routes/vst/VmFacts.v" "$L10/vm/vm.h" "$L/vm/vm_tail.c" \
    "$L/probe/tail.h" "$L/vst/verif_vm_tail.v" .
@@ -59,12 +61,20 @@ if grep -E '^[^[:space:]:]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | gre
 fi
 echo "assumptions: VST's standard axioms only (six body lemmas)" | tee -a "$OUT/build.log"
 grep -E '^[^[:space:]:]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | cut -d: -f1 | sed 's/ *$//' | sort -u > "$OUT/axioms.txt"
+fi
+X="taskset -c $T46_CPUS opam exec --switch vst --"
+red() { sed -e "s|$BENCH|<bench-workdir>|g" -e "s|$HOME|~|g"; }
 
 # negative controls: each mutant of vm_tail.c must fail the same proof
 #   retry: h_fail tests retries > lim instead of >=
 #   push:  h_push stores pos + 1 as the alternative's position
-#   cap:   h_push tests sp > cap, so it may push onto a full stack (the
-#          proof's obligation that the stack has room, body_h_push)
+#   cap:   h_push tests sp > cap, so it may push onto a full stack
+#   end:   h_end returns pos - start + 1, a wrong match length; every
+#          branch stays reachable, so the proof fails where it shows the
+#          result satisfies vm_post_slice
+# retry and cap make a branch unreachable (entailer! closes it), so they fail
+# at a script divergence; end fails at the obligation itself.
+# T46_NEG_ONLY=end runs only that control against the last clean directory.
 negative() {  # name sed-expression grep-check
   N=$EXP/work/vst-tail-negative-$1; rm -rf "$N"; mkdir -p "$N"; cd "$N"
   cp "$D"/Syntax.v "$D"/Vm.v "$D"/Spec.v "$D"/VmFacts.v "$D"/vm.h "$D"/tail.h "$D"/verif_vm_tail.v .
@@ -82,6 +92,14 @@ negative() {  # name sed-expression grep-check
   echo "negative control $1 fails as required" | tee -a "$OUT/negative.log"
 }
 : > "$OUT/negative.log"
+if [ -n "${T46_NEG_ONLY:-}" ]; then  # one control, against the last clean directory
+  case $T46_NEG_ONLY in
+    end) negative end 's/  return pos - start;/  return pos - start + 1;/' 'return pos - start + 1;' ;;
+    *) echo "unknown control $T46_NEG_ONLY"; exit 2 ;;
+  esac
+  exit 0
+fi
 negative retry 's/  if (retries >= lim) {/  if (retries > lim) {/' 'if (retries > lim) {'
 negative push 's/  stack\[sp\].pos = pos;/  stack[sp].pos = pos + 1;/' 'stack\[sp\].pos = pos + 1;'
 negative cap 's/  if (sp >= cap) {/  if (sp > cap) {/' 'if (sp > cap) {'
+negative end 's/  return pos - start;/  return pos - start + 1;/' 'return pos - start + 1;'
