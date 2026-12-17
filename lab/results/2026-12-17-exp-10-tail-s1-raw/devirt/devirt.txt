@@ -1,0 +1,169 @@
+# const-table probe (first freeze), emcc -O2 -c: LLVM object before wasm-opt
+1aea4fb5da3ee671c38fe864f1fd024204c850f77a39fd54332a22aa286df56c  probe.c
+fd308ef106164825aabeac0f0decf69cfd845a23e59837f215369d1c044803bf  tail.h
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.0 (777e6e5db7b4990bcaeb1b9998ed642cc84e6629)
+00000001 <h_step>:
+        .local i32, i32, i32
+       6: 02 40        	block   	
+       8: 03 40        	loop    	                        # label1:
+       a: 20 03        	local.get	3
+       c: 45           	i32.eqz
+       d: 0d 01        	br_if   	1                       # 1: down to label0
+       f: 20 00        	local.get	0
+      11: 28 02 00     	i32.load	0
+      14: 21 04        	local.set	4
+      16: 02 40        	block   	
+      18: 03 40        	loop    	                        # label3:
+      1a: 20 03        	local.get	3
+      1c: 41 7f        	i32.const	-1
+      1e: 6a           	i32.add 
+      1f: 21 05        	local.set	5
+      21: 20 04        	local.get	4
+      23: 20 01        	local.get	1
+      25: 41 03        	i32.const	3
+      27: 74           	i32.shl 
+      28: 6a           	i32.add 
+      29: 28 02 04     	i32.load	4
+      2c: 20 02        	local.get	2
+      2e: 6a           	i32.add 
+      2f: 21 02        	local.set	2
+      31: 20 04        	local.get	4
+      33: 20 01        	local.get	1
+      35: 41 01        	i32.const	1
+      37: 6a           	i32.add 
+      38: 22 01        	local.tee	1
+      3a: 41 03        	i32.const	3
+      3c: 74           	i32.shl 
+      3d: 6a           	i32.add 
+      3e: 22 06        	local.tee	6
+      40: 28 02 00     	i32.load	0
+      43: 0d 01        	br_if   	1                       # 1: down to label2
+      45: 20 05        	local.get	5
+      47: 21 03        	local.set	3
+      49: 20 05        	local.get	5
+      4b: 45           	i32.eqz
+      4c: 0d 03        	br_if   	3                       # 3: down to label0
+      4e: 0c 00        	br      	0                       # 0: up to label3
+      50: 0b           	end
+      51: 0b           	end
+      52: 20 05        	local.get	5
+      54: 45           	i32.eqz
+      55: 0d 01        	br_if   	1                       # 1: down to label2
+      57: 20 03        	local.get	3
+      59: 41 7e        	i32.const	-2
+      5b: 6a           	i32.add 
+      5c: 21 03        	local.set	3
+      5e: 20 04        	local.get	4
+      60: 20 06        	local.get	6
+      62: 28 02 04     	i32.load	4
+      65: 22 01        	local.tee	1
+      67: 41 03        	i32.const	3
+      69: 74           	i32.shl 
+      6a: 6a           	i32.add 
+      6b: 28 02 00     	i32.load	0
+      6e: 45           	i32.eqz
+      6f: 0d 00        	br_if   	0                       # 0: up to label3
+      71: 0b           	end
+      72: 20 00        	local.get	0
+      74: 20 01        	local.get	1
+      76: 20 02        	local.get	2
+      78: 20 03        	local.get	3
+      7a: 10 81 80 80 80 00    	call	1
+      80: 21 02        	local.set	2
+      82: 0b           	end
+      83: 20 02        	local.get	2
+      85: 0b           	end
+
+00000086 <h_jump>:
+        .local i32, i32
+      8b: 02 40        	block   	
+      8d: 20 03        	local.get	3
+      8f: 45           	i32.eqz
+      90: 0d 00        	br_if   	0                       # 0: down to label4
+      92: 20 00        	local.get	0
+      94: 28 02 00     	i32.load	0
+      97: 21 00        	local.set	0
+      99: 03 40        	loop    	                        # label5:
+      9b: 20 03        	local.get	3
+      9d: 41 7f        	i32.const	-1
+      9f: 6a           	i32.add 
+      a0: 21 03        	local.set	3
+      a2: 02 40        	block   	
+      a4: 20 00        	local.get	0
+      a6: 20 00        	local.get	0
+      a8: 20 01        	local.get	1
+      aa: 41 03        	i32.const	3
+      ac: 74           	i32.shl 
+      ad: 6a           	i32.add 
+      ae: 28 02 04     	i32.load	4
+      b1: 22 01        	local.tee	1
+      b3: 41 03        	i32.const	3
+      b5: 74           	i32.shl 
+      b6: 6a           	i32.add 
+      b7: 28 02 00     	i32.load	0
+      ba: 0d 00        	br_if   	0                       # 0: down to label6
+      bc: 03 40        	loop    	                        # label7:
+      be: 20 03        	local.get	3
+      c0: 45           	i32.eqz
+      c1: 0d 03        	br_if   	3                       # 3: down to label4
+      c3: 02 40        	block   	
+      c5: 03 40        	loop    	                        # label9:
+      c7: 20 03        	local.get	3
+      c9: 41 7f        	i32.const	-1
+      cb: 6a           	i32.add 
+      cc: 21 04        	local.set	4
+      ce: 20 00        	local.get	0
+      d0: 20 01        	local.get	1
+      d2: 41 03        	i32.const	3
+      d4: 74           	i32.shl 
+      d5: 6a           	i32.add 
+      d6: 28 02 04     	i32.load	4
+      d9: 20 02        	local.get	2
+      db: 6a           	i32.add 
+      dc: 21 02        	local.set	2
+      de: 20 00        	local.get	0
+      e0: 20 01        	local.get	1
+      e2: 41 01        	i32.const	1
+      e4: 6a           	i32.add 
+      e5: 22 01        	local.tee	1
+      e7: 41 03        	i32.const	3
+      e9: 74           	i32.shl 
+      ea: 6a           	i32.add 
+      eb: 22 05        	local.tee	5
+      ed: 28 02 00     	i32.load	0
+      f0: 0d 01        	br_if   	1                       # 1: down to label8
+      f2: 20 04        	local.get	4
+      f4: 21 03        	local.set	3
+      f6: 20 04        	local.get	4
+      f8: 45           	i32.eqz
+      f9: 0d 05        	br_if   	5                       # 5: down to label4
+      fb: 0c 00        	br      	0                       # 0: up to label9
+      fd: 0b           	end
+      fe: 0b           	end
+      ff: 20 04        	local.get	4
+     101: 45           	i32.eqz
+     102: 0d 03        	br_if   	3                       # 3: down to label6
+     104: 20 03        	local.get	3
+     106: 41 7e        	i32.const	-2
+     108: 6a           	i32.add 
+     109: 21 03        	local.set	3
+     10b: 20 00        	local.get	0
+     10d: 20 05        	local.get	5
+     10f: 28 02 04     	i32.load	4
+     112: 22 01        	local.tee	1
+     114: 41 03        	i32.const	3
+     116: 74           	i32.shl 
+     117: 6a           	i32.add 
+     118: 28 02 00     	i32.load	0
+     11b: 45           	i32.eqz
+     11c: 0d 00        	br_if   	0                       # 0: up to label9
+     11e: 0b           	end
+     11f: 0b           	end
+     120: 20 03        	local.get	3
+     122: 0d 00        	br_if   	0                       # 0: up to label9
+     124: 0b           	end
+     125: 0b           	end
+     126: 20 02        	local.get	2
+     128: 0b           	end
+
+00000129 <run>:
