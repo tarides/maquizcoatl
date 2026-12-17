@@ -121,6 +121,12 @@ caps.
     have an empty one, so they take no address of a local.
 - **Dispatch:** `op = code[pc].opcode; f = handlers[op];` then
   `TAIL_RETURN f(c, pc, acc, fuel);`.
+  - `run`'s own first dispatch is a plain `return f(&c, …);`, never
+    `TAIL_RETURN`.
+  - A `musttail` call ends the lifetime of the caller's locals before the
+    call (GCC manual, `musttail`; Clang `MustTailDocs`). Passing `&c`
+    through one would read dead stack, and GCC and Clang only warn about
+    it.
 - **Accumulator:** unsigned, so a long run has no signed overflow and
   VST has no overflow side condition to prove. The postcondition
   returns `Vint (Int.repr (run_spec …))`, which wraps the same way.
@@ -167,6 +173,19 @@ line, and is recorded as such.
 | GCC 15 or later | same | `musttail` |
 | Clang 23.1.5 | same | `musttail` |
 | `emcc` (emsdk) | `-O0`, `-O2`, each with and without `-mtail-call` | `musttail`, if it compiles |
+
+Build flags fixed for every cell:
+
+- **`ccomp`.** `-O1`, `-O2` and `-O3` are synonyms of `-O`
+  (`driver/Driver.ml:189`), so `-O` and `-O0` cover CompCert.
+- **GCC 15.** Builds pass `-Werror=musttail-local-addr`, so that a
+  `musttail` call that passes the address of a local fails to compile
+  instead of warning.
+- **Clang 23.1.5.** Builds pass
+  `--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/13`. Since GCC 15 was
+  installed, Clang picks GCC 15's directory for its startup files and
+  libgcc, and warns that future releases will choose GCC 13's. Pinning it
+  keeps the cells stable whatever other GCC packages are present.
 
 For each cell:
 
@@ -229,6 +248,18 @@ pure interpreter. Then, in order:
    and not assumed.
    - VST turns each `Init_addrof` entry into the `gv` of its symbol
      (`floyd/globals_lemmas.v:207`), which is the form step 4.2 uses.
+   - `start_function` leaves these as separate `mapsto`s; it does not
+     assemble the array's `data_at`. VST's `progs64/verif_object.v`
+     (`body_main`, l.269-280) does that by hand, and that recipe is
+     followed here:
+     1. `gather_SEP` the `mapsto`s;
+     2. `replace_SEP` them with the `data_at`;
+     3. prove the replacement with `split2_data_at_Tarray` and
+        `data_at_singleton_array_eq` (in place of that file's
+        `unfold_data_at`), then `mapsto_field_at`, `field_at_data_at`,
+        `field_compatible_field_address` and `isptr_offset_val_zero`.
+   - A `const` table gives the share `Ers`, which `readable_share sh`
+     covers.
    - Without this step, question 3 is only partly answered.
 
 **Checks:** `build.sh` refuses `admit`, `Admitted`, `Axiom`, `Parameter`
@@ -243,7 +274,7 @@ standard axioms. As a negative control, a copy of the probe with
 | Steps 2-4 pass | stage 2 (decision A) |
 | Proof closed, but a compiler without a guarantee fails step 3 | stage 2 continues; that compiler goes to the fallback list below |
 | `ccomp -O` does not emit jumps | stop and report: the optional CompCert build would be unsafe |
-| Proof not closed at the cap | stop; record the obstacle and recommend `switch` |
+| Proof not closed at the cap | stop and record the state. If a VST obstacle is identified, name it and recommend `switch`. If the proof is merely unfinished, ask on the issue whether to extend the cap, with no recommendation |
 
 ## Stage 2: the pilot slice (decision A)
 
@@ -255,8 +286,19 @@ Experiment #10's slice, `lab/10-generated-code/vm/vm.c`, with the same
 - Handlers `h_str`, `h_push`, `h_jump`, `h_end` and `h_fail`, with the
   signature `(struct vm_ctx *c, int pc, int pos, int sp, int retries)`:
   five arguments, all in registers.
-- A failed `STR`, and a `pc` outside the code, tail-call `h_fail`, which
-  counts the retry, pops, and dispatches.
+- **Bounds check.** Every dispatch, including the first one in
+  `vm_match`, checks `pc < c->ncode` before reading `code[pc]`, and
+  tail-calls `h_fail` otherwise.
+- **`h_fail`.** A failed `STR` and a `pc` outside the code tail-call
+  `h_fail`, which does, in `vm.c`'s order (`vm.c:82-90`):
+  1. `retries = retries + 1`;
+  2. if `retries >= retry_limit`, return -17;
+  3. if `sp == 0`, return -1;
+  4. pop `pc` and `pos`;
+  5. dispatch.
+- **First dispatch.** `vm_match` owns the `struct vm_ctx` and passes its
+  address, so its first dispatch is a plain `return`, never
+  `TAIL_RETURN`, for the reason given in step 1.
 - Unused opcodes in 0-9 map to `h_fail`, as `default` does in the
   `switch`. An opcode outside 0-9 would read outside the table, but the
   pilot's precondition already excludes it, so no range check is added.
@@ -269,6 +311,15 @@ Experiment #10's slice, `lab/10-generated-code/vm/vm.c`, with the same
 The file is frozen before its proof. It then runs the pilot's agreement
 inputs through `driver/vmcheck.c`, next to `vm.c`; any difference stops
 the stage. Step 3's matrix is run on it too.
+
+- **Stack-depth input.** For `vm_tail.c`, step 3's stack-depth test
+  runs `vmtime_slice cata` on the step 7 pattern's pid at n = 4096,
+  under `ulimit -s 256`.
+  - That search stops at the 10,000,000-retry limit
+    (`driver/vmtime.c:37`), so it makes at least 10,000,000 dispatches.
+  - The driver's own frames and its `malloc`'d 2^20-entry backtrack
+    stack (`vmtime.c:38`) are not on the C stack.
+  - It uses the same two controls as step 3.
 
 - **Driver.** `vmcheck.c` already includes the slice header `vm.h`. It
   is linked against `vm_tail.c` from experiment #10's directory, which
@@ -305,14 +356,17 @@ production VM than the total.
 ### Step 7. One timing row (decision C)
 
 `(?:a|aa)+(?:b|c)` on experiment #10's inputs, with the `cata` protocol
-of `run10.py`: `vm.c`, `vm_tail.c`, `noopt-switch` and `noopt-threaded`
-in one interleaved series, 10 runs, on an idle cache complex.
+of `run10.py`: the four VM columns below, `noopt-switch` and
+`noopt-threaded` in one interleaved series, 10 runs, on an idle cache
+complex.
 
 **Slice check.** The bytecode for this pattern was never committed, and
 the strict tier admits opcodes 4-8. Step 7 therefore dumps the pattern's
 entries from `cata.code`, as produced by experiment #10's `prepare`, and
-checks that they use only opcodes 0, 1, 2, 3 and 9. If they do not, the
-row is dropped and the reason recorded.
+checks that they use only opcodes 0, 1, 2, 3 and 9. The check runs on
+each family's pid (jq, php, vscode), since each family has its own pid
+and bytecode. A family whose bytecode leaves the slice is dropped from
+the row, and the reason recorded.
 
 **Harness.** Copies are needed because experiment #10's files are frozen
 and do not fit the slice as they are:
@@ -323,19 +377,28 @@ and do not fit the slice as they are:
   `vm.c` and `vm_tail.c`.
 - **Series runner.** `run10.py` hard-codes its patterns (`CATA_PATTERNS`,
   l.67) and its columns (`VMCOLUMNS`, l.72-78). `run_tail.py` is a copy
-  limited to this pattern, with the columns `vm-slice-gcc13`,
-  `vm-tail-gcc13`, `vm-tail-gcc15`, `noopt-switch` and `noopt-threaded`.
-  It keeps the same shuffle, logging and 60 s timeout.
-- **Summaries.** They use `run10.py summary` and `summarise.py` as they
-  are, or `run_tail.py`'s copy of `summary`.
+  in which:
+  - `CATA_PATTERNS` shrinks to this pattern, while `CATA_FAMILIES` and
+    the pid numbering of `prepare` stay as they are;
+  - `VMCOLUMNS` gets the four VM columns below, and the series also runs
+    `noopt-switch` and `noopt-threaded`;
+  - the shuffle, logging and 60 s timeout are unchanged.
+- **Summaries.** `summarise.py` hard-codes its VM columns (`VMS`, l.31),
+  and its `cata()` filters on them, so it would print no tail column.
+  `run_tail.py`'s `summary` works with the extended `VMCOLUMNS`, and the
+  script carries a copy of `summarise.py`'s `cata()` with `VMS` set to
+  the four VM columns.
 
 The builds keep the compiler fixed, so that the row measures the
-dispatch and not a compiler change:
+dispatch and not a compiler change. All four are at `-O3 -DNDEBUG`, the
+flags of milestone 4's `vst-gcc` column:
 
-- `vm.c` and `vm_tail.c` with GCC 13.3.0 at `-O3 -DNDEBUG`, the flags of
-  milestone 4's `vst-gcc` column;
-- `vm_tail.c` again with GCC 15 at the same flags, where `TAIL_RETURN`
-  carries `musttail`.
+| Column | File | Compiler |
+|---|---|---|
+| `vm-slice-gcc13` | `vm.c` | GCC 13.3.0 |
+| `vm-tail-gcc13` | `vm_tail.c` | GCC 13.3.0 |
+| `vm-slice-gcc15` | `vm.c` | GCC 15.2.0 |
+| `vm-tail-gcc15` | `vm_tail.c` | GCC 15.2.0, where `TAIL_RETURN` carries `musttail` |
 
 GCC 13.3 has no guarantee for `vm_tail.c`. Its timing counts only if
 step 3's disassembly check passed for that build.
@@ -384,7 +447,7 @@ whatever stage 1 shows.
     running;
   - when the run ends, the note gives the result.
 - A summary comment on issue #44 with the recommendation, after the
-  maintainer's review, then a PR from the branch.
+  maintainer's review; then draft PR #47 leaves draft.
 
 ## Done-criteria mapping
 
