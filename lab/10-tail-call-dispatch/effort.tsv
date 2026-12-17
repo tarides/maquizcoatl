@@ -7,3 +7,5 @@ s1	2026-12-17	step 2, front end	front end	1	clightgen and ccomp accept S0 (plain
 s1	2026-12-17	step 3, matrix run 2	compiler matrix	2	09:11:06-09:11:23Z on probe.c 4e0efc10: ccomp -O, GCC 15 and Clang 23 at every level, GCC 13 at -O2/-O3, emcc with -mtail-call pass; ccomp -O0, GCC 13 -O0/-O1 and emcc without -mtail-call overflow; three controls crash
 s1	2026-12-17	vst/verif_probe.v	step 4, VST proof	38	09:12:57-09:34:28Z (21:31), 38 check invocations, 26 failing; 19 of the 38 on scratch copies that print goals; ProbeSpec.v 62 lines, 8 lemmas; verif_probe.v 243 lines, 9 lemmas (vm/lemmas.py); clean check 46.0 s; six standard axioms; negative control fails
 s1	2026-12-17	session stage 1	wall-clock	-	start 2026-12-17T09:06:17Z, end 2026-12-17T09:39:12Z (0:32:55 of the 2 h cap)
+s2	2026-12-17	session stage 2	wall-clock	-	start 2026-12-17T09:59:05Z (cap 6 h, decision D)
+s2	2026-12-17	vm/vm_tail.c	design	1	frozen sha256 9ee1adb54d04d226c2d7dd6038a6dfb139c453e24f2c8c2916160918f2288ebb before any proof; vm.h reused unchanged from experiment #10 (bd26ccb3...), so no vm_tail.h (plan listed one); driver/vmtime_slice.c and slice.sh written
