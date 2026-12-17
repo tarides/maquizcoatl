@@ -455,3 +455,23 @@ yet: it waits for the CPU set it may use on the bench host.
   - On short subjects, they are mostly slower: ×0.84-0.99.
   - The correction on issue #44 withdraws "slower where measured" and
     keeps the recommendation of `switch`.
+
+## 2026-12-17: issue #50 merged; issue #44 closed
+
+- **Issue #50** (PR #51, squash `e67508f`, light record) profiled the full
+  VM against Oniguruma on the catastrophic patterns.
+  - Both execute the same operations, in the same numbers, and branch
+    mispredictions are negligible.
+  - The VM spends about 1.6 times as many instructions per operation,
+    which is the whole cycle gap.
+  - `kernel.perf_event_paranoid` on the bench host was lowered to 1 for
+    the `perf` run and restored to 4 right after, with the maintainer's
+    approval.
+- **Issue #44 closed.** Options 1-4 were decided:
+  - option 1 was not accepted;
+  - options 2, 3 and 4 are not pursued for the first release, because
+    they address dispatch, the smaller part of the gap.
+
+  The production VM keeps `switch`. The gap is tracked in issue #52
+  (per-operation cost: specialised string operations, the `pc` check
+  once the bytecode is validated, stack entries).
