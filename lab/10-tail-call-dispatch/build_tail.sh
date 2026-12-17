@@ -10,8 +10,8 @@
 # 2. refuses a proof escape (admit, Admitted, Axiom, Parameter, Hypothesis);
 # 3. clightgen -normalize vm_tail.c, then rocq compile of every file, timed;
 # 4. Print Assumptions of the six body lemmas: only VST's six axioms;
-# 5. negative control: the same proof against a copy of vm_tail.c whose
-#    h_fail tests retries > lim instead of >= must fail.
+# 5. negative controls: the same proof against two mutants of vm_tail.c
+#    must fail (h_fail tests retries > lim; h_push pushes pos + 1).
 # Output in OUT, without absolute paths.
 set -euo pipefail
 : "${BENCH:?}" "${T46_CPUS:?}"
@@ -59,18 +59,25 @@ fi
 echo "assumptions: VST's standard axioms only (six body lemmas)" | tee -a "$OUT/build.log"
 grep -E '^[^[:space:]:]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | cut -d: -f1 | sed 's/ *$//' | sort -u > "$OUT/axioms.txt"
 
-# negative control
-N=$EXP/work/vst-tail-negative; rm -rf "$N"; mkdir -p "$N"; cd "$N"
-cp "$D"/Syntax.v "$D"/Vm.v "$D"/Spec.v "$D"/VmFacts.v "$D"/vm.h "$D"/tail.h "$D"/verif_vm_tail.v .
-sed 's/  if (retries >= lim) {/  if (retries > lim) {/' "$D/vm_tail.c" > vm_tail.c
-grep -q 'if (retries > lim) {' vm_tail.c
-{
-  set +e
-  $X clightgen -normalize vm_tail.c
-  for f in Syntax Vm Spec vm_tail VmFacts; do $X rocq compile -R . S "$f.v" > /dev/null 2>&1; done
-  $X rocq compile -R . S verif_vm_tail.v > verif_vm_tail.out 2>&1; st=$?
-  echo "== negative control (h_fail tests retries > lim): verif_vm_tail.v status $st"
-  grep -m1 -B1 -A3 'Error' verif_vm_tail.out
-} 2>&1 | red | tee "$OUT/negative.log"
-grep -q 'status 0$' "$OUT/negative.log" && { echo "negative control passed: the proof does not discriminate" | tee -a "$OUT/negative.log"; exit 1; }
-echo "negative control fails as required" | tee -a "$OUT/negative.log"
+# negative controls: each mutant of vm_tail.c must fail the same proof
+#   retry: h_fail tests retries > lim instead of >=
+#   push:  h_push stores pos + 1 as the alternative's position
+negative() {  # name sed-expression grep-check
+  N=$EXP/work/vst-tail-negative-$1; rm -rf "$N"; mkdir -p "$N"; cd "$N"
+  cp "$D"/Syntax.v "$D"/Vm.v "$D"/Spec.v "$D"/VmFacts.v "$D"/vm.h "$D"/tail.h "$D"/verif_vm_tail.v .
+  sed "$2" "$D/vm_tail.c" > vm_tail.c
+  grep -q "$3" vm_tail.c
+  {
+    set +e
+    $X clightgen -normalize vm_tail.c
+    for f in Syntax Vm Spec vm_tail VmFacts; do $X rocq compile -R . S "$f.v" > /dev/null 2>&1; done
+    $X rocq compile -R . S verif_vm_tail.v > verif_vm_tail.out 2>&1; st=$?
+    echo "== negative control $1 ($3): verif_vm_tail.v status $st"
+    grep -m1 -B1 -A3 'Error' verif_vm_tail.out
+  } 2>&1 | red | tee -a "$OUT/negative.log"
+  grep -q "negative control $1 .*status 0$" "$OUT/negative.log" && { echo "negative control $1 passed: the proof does not discriminate" | tee -a "$OUT/negative.log"; exit 1; }
+  echo "negative control $1 fails as required" | tee -a "$OUT/negative.log"
+}
+: > "$OUT/negative.log"
+negative retry 's/  if (retries >= lim) {/  if (retries > lim) {/' 'if (retries > lim) {'
+negative push 's/  stack\[sp\].pos = pos;/  stack[sp].pos = pos + 1;/' 'stack\[sp\].pos = pos + 1;'

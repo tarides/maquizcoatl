@@ -9,3 +9,7 @@ s1	2026-12-17	vst/verif_probe.v	step 4, VST proof	38	09:12:57-09:34:28Z (21:31),
 s1	2026-12-17	session stage 1	wall-clock	-	start 2026-12-17T09:06:17Z, end 2026-12-17T09:39:12Z (0:32:55 of the 2 h cap)
 s2	2026-12-17	session stage 2	wall-clock	-	start 2026-12-17T09:59:05Z (cap 6 h, decision D)
 s2	2026-12-17	vm/vm_tail.c	design	1	frozen sha256 9ee1adb54d04d226c2d7dd6038a6dfb139c453e24f2c8c2916160918f2288ebb before any proof; vm.h reused unchanged from experiment #10 (bd26ccb3...), so no vm_tail.h (plan listed one); driver/vmtime_slice.c and slice.sh written
+s2	2026-12-17	step 5, agreement	agreement	2	10:01:36Z first run compared the unfiltered <fam>.ref and reported 3 families different; slice.sh fixed to keep the slice calls (<fam>.cids) as milestone 2 did (3cce57f); then 80,293 of 80,293 equal to vm.c and to onig-threaded, GCC 13.3 and 15.2 builds
+s2	2026-12-17	step 3 on vm_tail.c	compiler matrix	1	10:02:10-10:02:24Z: same pattern as stage 1; emcc cells compiled and disassembled only
+s2	2026-12-17	verif_vm_tail.v, body_vm_match	lost time	3	three full checks started 11:15, 11:28 and 13:11Z never ended (an entailer! after the calls does not finish); the session looked for "rocq compile" instead of rocqworker and waited on a marker without checking the process; found and killed at 13:12Z after the maintainer asked for status; about 1:40 of the cap lost; no invocations.tsv rows (check.sh writes its row on return)
+s2	2026-12-17	step 7, timing	timing	1	13:28:13-13:30:19Z, 1,620 cells, all rc 0; vm.c / vm_tail.c x0.64 (GCC 13.3), x0.67 (GCC 15.2)
