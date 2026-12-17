@@ -1,0 +1,307 @@
+# Plan: experiment #10 follow-up, tail-call dispatch probe
+
+Issue: [#46](https://github.com/tarides/maquizcoatl/issues/46) (the
+issue body is the reference for scope, questions, decisions and
+done-criteria; this plan says how).
+Parent: experiment #10, issue #8, plan `plans/10-generated-code.md`,
+merged as PR #27. Origin: option 3 of issue #44.
+
+## Decisions folded in
+
+Answered by the maintainer on 2026-12-17, each with the recommended
+option:
+
+- **A. Stage 2: (a).** It runs if stage 1 passes.
+- **B. GCC 15 or later: (a).** Installed in the bench host's shared cache.
+- **C. Timing: (a).** One timing row in stage 2, on `(?:a|aa)+(?:b|c)`.
+- **D. Caps: (a).** 2 hours of session wall-clock for stage 1, 6 hours for
+  stage 2.
+
+## Objective
+
+Find out, before the production VM is written, whether its opcode
+handlers can be separate functions that tail-call each other through a
+table:
+
+1. in C that `clightgen` accepts;
+2. compiled to jumps by the compilers users have;
+3. proved in VST;
+4. at what proof cost, compared with the `switch` loop (stage 2).
+
+The result is a recommendation on issue #44, not a change to the stack.
+
+## What is already known
+
+Read in the sources on 2026-12-17, not run:
+
+| Fact | Source |
+|---|---|
+| CompCert's tail-call pass is on by default and proved | CompCert 3.18 `driver/Driver.ml:192`, `driver/Compiler.v:123`, `backend/Tailcallproof.v` |
+| It needs an empty stack block in the caller, `tailcall_is_possible` on the signature, and equal result types | `backend/Tailcall.v`, `transf_instr` and `transf_function` |
+| The grammar has `RETURN expression? SEMICOLON`, with no attribute before it | `cparser/pre_parser.mly:843` |
+| GCC 15 documents `musttail` on `return`, and reports an error if it cannot comply; the GCC 13.3 and 14.2 manuals do not list it | GCC manuals, "Statement Attributes" |
+
+Measured earlier:
+
+- Labels as values are rejected by `clightgen` and `ccomp`
+  (`lab/results/2026-12-02-exp-10-m4-raw/threaded-probe/`).
+- The `switch` pilot (`lab/results/2026-12-01-exp-10-m2-vst-pilot.md`):
+  1:49:50 of session wall-clock (about 35 minutes of it lost to a hung
+  command), 653 proof lines (`VmFacts.v` 267, `verif_vm.v` 386), about
+  77 checks, and 79.1 s to check `verif_vm.v`.
+
+**Why stack depth needs its own test.** VST's proof is about Clight,
+where a call in tail position is an ordinary call, and its guarantee does
+not cover stack depth. A build without tail-call elimination would satisfy the
+proof and still crash on a long match. The compiler matrix is therefore
+part of the safety argument, not a performance check.
+
+## Where things live
+
+As in `plans/10-generated-code.md`:
+
+- **Bench host**, for all proofs, builds and tests. `<cache>` is the
+  shared toolchain cache; the `vst` opam switch holds VST 2.17, CompCert
+  3.18 and Rocq 9.2.0. Scripts name the switch explicitly and never run
+  `opam switch`. `<exp>` is `<bench-workdir>/exp/10-tail-call-dispatch/`.
+- **Repository**, branch `exp/10-tail-call-dispatch`,
+  `lab/10-tail-call-dispatch/`:
+  - `probe/`: `tail.h`, `probe.c`, `main.c`, the spelling variants;
+  - `vst/`: `ProbeSpec.v`, `verif_probe.v`, and stage 2's
+    `verif_vm_tail.v`;
+  - `vm/`: stage 2's `vm_tail.c` and `vm_tail.h`;
+  - `compilers.sh` (matrix), `build.sh` (clean proof check),
+    `provenance.sh`, `effort.tsv`, `invocations.tsv`.
+
+Experiment #10's frozen files are read, never edited. Scripts print no
+absolute path, host name or address.
+
+## Tools
+
+| Tool | Version | State |
+|---|---|---|
+| VST, CompCert, Rocq | 2.17, 3.18, 9.2.0 | installed (`vst` switch) |
+| GCC | 13.3.0 | installed (system) |
+| GCC with `musttail` | 15 or later | to install in `<cache>` (decision B) |
+| Clang | 21.1.8 | used by experiment #3; presence to be checked in step 1 |
+| Clang, `wasm32` target | same | object files only; stands in for emscripten |
+
+## Stage 1: the probe
+
+### Step 1. Provenance and frozen C
+
+`provenance.sh` records the versions. Then write the probe and freeze it
+(sha256 in `effort.tsv`) before any proof:
+
+- **Operations:** `STEP a` adds `a` to an accumulator and goes to
+  `pc + 1`; `JUMP a` goes to `a`. Every handler first decrements `fuel`
+  and returns the accumulator when it reaches 0. The program
+  `STEP 1; JUMP 0` runs both handlers alternately for exactly `fuel`
+  dispatches.
+- **Handler signature:** `int h(struct ctx *c, int pc, int acc, int fuel)`.
+  - Constant data goes in `struct ctx`, so the arguments stay in
+    registers. Stage 2 needs this: `vm_match` has twelve parameters, and
+    x86-64 passes six integer arguments in registers.
+  - `struct ctx` is a local of the entry function `run`. That function
+    has a stack block and makes an ordinary call; only the handlers must
+    have an empty one, so they take no address of a local.
+- **Dispatch:** `op = code[pc].opcode; f = handlers[op];` then
+  `TAIL_RETURN f(c, pc, acc, fuel);`.
+- **Accumulator:** unsigned, so a long run has no signed overflow.
+
+### Step 2. Front end (question 1)
+
+Run `clightgen -normalize` and `ccomp -c` on each spelling and keep the
+output:
+
+| Variant | Spelling | Expected |
+|---|---|---|
+| S0 | plain `return f(...);` | accepted |
+| S1 | `__attribute__((musttail)) return f(...);` | syntax error |
+| S2 | `[[clang::musttail]] return f(...);` | syntax error |
+| S3 | `TAIL_RETURN`, from `tail.h` | accepted |
+
+`tail.h` expands `TAIL_RETURN` to `return` under CompCert, to the
+attribute where `__has_attribute(musttail)` holds, and otherwise to a
+plain `return` marked as not guaranteed. Step 2 also checks which macro
+`clightgen` defines, since `tail.h` depends on it.
+
+With S3, the file proved is the file shipped, but Clang and GCC see an
+attribute that the proof does not. The attribute becomes one trusted
+line, and is recorded as such.
+
+### Step 3. Compiler matrix (question 2)
+
+`compilers.sh` builds the probe for each cell:
+
+| Compiler | Levels | Guarantee |
+|---|---|---|
+| `ccomp` 3.18 | `-O`, `-O0` | none stated to the user; pass conditions known. `-O0` is expected to fail: it turns the pass off (`driver/Driver.ml:253`, `:306`) |
+| GCC 13.3 | `-O0`, `-O1`, `-O2`, `-O3` | none |
+| GCC 15 or later | same | `musttail` |
+| Clang 21.1.8 | same | `musttail` |
+| Clang, `wasm32` | `-O0`, `-O2`, each with and without `-mtail-call` | `musttail`, if it compiles |
+
+For each native cell:
+
+1. **Disassembly.** In each handler, count calls, indirect jumps, and
+   jumps to shared code. A handler passes if it has no call on its
+   dispatch path. Whether each handler keeps its *own* indirect jump is
+   recorded separately: a compiler may merge identical tails, which is
+   safe but loses the benefit to branch prediction.
+2. **Stack-depth test.** Run 100,000,000 dispatches under `ulimit -s 256`
+   (KiB) and compare the result with the closed form.
+3. **Controls.** The same test on `gcc -O2 -fno-optimize-sibling-calls`
+   and `ccomp -fno-tailcalls`, with plain `return`, must crash. If a
+   control passes, the test proves nothing and is fixed first.
+
+For `wasm32`, only compile and record acceptance and the presence of
+`return_call_indirect`.
+
+### Step 4. VST proof (question 3)
+
+`ProbeSpec.v` defines `run_spec : list op -> nat -> Z -> nat -> Z`, the
+pure interpreter. Then, in order:
+
+1. **One specification shared by both handlers:** given the context, the
+   code array and the table, the handler returns
+   `run_spec code pc acc fuel` and leaves memory unchanged. The
+   precondition requires each opcode to be 0 or 1 and each jump target
+   to be in range, as issue #43 describes for the production VM.
+2. **The table:** a `data_at` for the array of pointers, plus a
+   `func_ptr` fact for each entry, all carried in the precondition.
+3. **Each handler body:** `forward_call` through the loaded pointer. The
+   specification of the callee is available from `func_ptr`, so no
+   induction is expected: VST proves partial correctness.
+4. **The entry function `run`**, with its local `struct ctx`.
+5. **The table's initialisation:** a `main` whose proof gets the table
+   from the program's initial data, so that the `func_ptr` facts are
+   established and not assumed. Without this step question 3 is only
+   partly answered.
+
+**Checks:** `build.sh` refuses `admit`, `Admitted`, `Axiom`, `Parameter`
+and `Hypothesis`, and `Print Assumptions` may list only VST's six
+standard axioms. As a negative control, a copy of the probe with
+`pc + 2` in `STEP` must fail the same proof.
+
+### Gate after stage 1
+
+| Outcome | Next |
+|---|---|
+| Steps 2-4 pass | stage 2 (decision A) |
+| Proof closed, but a compiler without a guarantee fails step 3 | stage 2 continues; that compiler goes to the fallback list below |
+| `ccomp -O` does not emit jumps | stop and report: the optional CompCert build would be unsafe |
+| Proof not closed at the cap | stop; record the obstacle and recommend `switch` |
+
+## Stage 2: the pilot slice (decision A)
+
+### Step 5. `vm_tail.c`
+
+Experiment #10's slice, `lab/10-generated-code/vm/vm.c`, with the same
+`vm_match` signature and results:
+
+- Handlers `h_str`, `h_push`, `h_jump`, `h_end` and `h_fail`, with the
+  signature `(struct vm_ctx *c, int pc, int pos, int sp, int retries)`:
+  five arguments, all in registers.
+- A failed `STR`, and a `pc` outside the code, tail-call `h_fail`, which
+  counts the retry, pops, and dispatches.
+- Unused opcodes in 0-9 map to `h_fail`, as `default` does in the
+  `switch`. An opcode outside 0-9 would read outside the table. Step 5
+  checks whether the pilot's precondition already excludes it; if not,
+  either the precondition is strengthened or a range check is added, and
+  the difference from the pilot is recorded.
+
+The file is frozen before its proof. It then runs the pilot's agreement
+inputs through `driver/vmcheck.c`, next to `vm.c`; any difference stops
+the stage. Step 3's matrix is run on it too.
+
+### Step 6. Proof and cost (question 4)
+
+`vm_match` is proved against the pilot's postcondition,
+`vm_post_slice` (`lab/10-generated-code/vm/rocq/Spec.v`), reusing
+`VmFacts.v` unchanged. The same units are recorded: session wall-clock,
+checks and failing checks, proof lines, clean-check time, trusted lines
+and axioms.
+
+**Comparison.** Proof lines and check time are compared with
+`verif_vm.v` alone (386 lines, 79.1 s), since `VmFacts.v` is reused. The
+pilot's wall-clock includes writing `VmFacts.v`, and this proof comes
+second, so both favour the tail-call version. The report says so.
+
+One figure is specific to this shape: the check time per handler. The
+full `switch` proof is a single lemma that takes 611 s to check
+(`lab/results/2026-12-02-exp-10-m3-vst-full.md`). Separate handler
+lemmas can be checked one at a time, which may matter more for the
+production VM than the total.
+
+### Step 7. One timing row (decision C)
+
+`(?:a|aa)+(?:b|c)` on experiment #10's inputs, with the `cata` protocol
+of `run10.py`: `vm.c`, `vm_tail.c`, `noopt-switch` and `noopt-threaded`
+in one interleaved series, 10 runs, on an idle cache complex. Step 5
+first checks that this pattern's bytecode stays inside the slice; if it
+does not, the row is dropped and the reason recorded.
+
+This is one pattern on one machine. It shows whether the benefit exists,
+not its size on real workloads.
+
+## Fallback for compilers without a guarantee
+
+The experiment does not choose one, but the report lists the cost of
+each, for the decision on issue #44:
+
+- **Refuse to build** without `musttail`: safe, but excludes GCC before
+  15.
+- **Rely on `-O2`:** works only where the optimiser cooperates, so a
+  debug build can overflow the stack.
+- **Trampoline:** handlers return to a loop instead of calling. Safe
+  everywhere, but every dispatch goes through one branch again, and the
+  handlers need a second form of proof.
+- **Ship the `switch` VM as well:** safe everywhere, but two VMs to prove
+  and maintain.
+
+If every fallback is judged too costly, the recommendation is `switch`,
+whatever stage 1 shows.
+
+## Budget and stop rules
+
+- Caps in session wall-clock (decision D): stage 1, 2 hours; stage 2, 6
+  hours. Waiting for decisions and installing GCC do not count.
+- At a cap, work stops and the state is recorded as it is.
+- A question not covered by decisions A-D is raised on the issue, not
+  answered during the run.
+
+## Outputs
+
+- `lab/10-tail-call-dispatch/`.
+- Notebook entries under "Experiment #10" in `lab/notebook.md`, with
+  results in `lab/results/<date>-exp-10-tail-*`: provenance, front end,
+  compiler matrix, probe proof, then stage 2's proof and timing.
+- A row in `docs/experiments.md`.
+- A summary comment on issue #44 with the recommendation, after the
+  maintainer's review, then a PR from the branch.
+
+## Done-criteria mapping
+
+| Criterion (issue) | Step |
+|---|---|
+| Each spelling, with both tools' output | 2 |
+| Jumps or calls, stack-depth test, control | 3 |
+| Probe proved, or the obstacle recorded | 4 |
+| Stage 2 cost and agreement | 5, 6 |
+| Recommendation on issue #44 | after the gate, or after step 7 |
+
+## Risks
+
+- **A small probe flatters the proof.** Two handlers share one simple
+  specification. Stage 2 exists for this reason, and even it covers only
+  five operations.
+- **The table's initialisation** may be the hard part of the proof
+  (step 4.5). It is attempted inside stage 1's cap, not postponed.
+- **Compiler results are per version and target.** The matrix covers
+  x86-64 and compiles for `wasm32`. ARM is not tested.
+- **Instrumented builds** (sanitizers, coverage, profiling) can add code
+  after a call. They are not in the matrix; the report lists them as
+  untested.
+- **MSVC** is not tested. It is not among the compilers `CLAUDE.md`
+  names for the default build.
