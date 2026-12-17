@@ -1,0 +1,4 @@
+full-gcc13: <vm_match>: ijmp=1 calls=0; 
+full-gcc15: <vm_match>: ijmp=1 calls=0; 
+full-tail-gcc13: <h_empty_start>: ijmp=1 calls=0; <h_push>: ijmp=1 calls=0; <h_empty_end>: ijmp=1 calls=0; <h_jump>: ijmp=1 calls=0; <h_mem_start_push>: ijmp=1 calls=0; <h_mem_end>: ijmp=1 calls=0; <h_str>: ijmp=1 calls=0; <h_mem_start>: ijmp=1 calls=0; <h_fail>: ijmp=1 calls=0; 
+full-tail-gcc15: <h_empty_start>: ijmp=1 calls=0; <h_push>: ijmp=1 calls=0; <h_empty_end>: ijmp=1 calls=0; <h_jump>: ijmp=1 calls=0; <h_mem_start_push>: ijmp=1 calls=0; <h_mem_end>: ijmp=1 calls=0; <h_str>: ijmp=1 calls=0; <h_mem_start>: ijmp=1 calls=0; <h_fail>: ijmp=1 calls=0; 
