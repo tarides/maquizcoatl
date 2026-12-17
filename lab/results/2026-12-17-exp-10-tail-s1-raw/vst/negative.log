@@ -1,0 +1,7 @@
+File "./probe.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+== negative control (STEP to pc + 2): verif_probe.v status 1
+Error: No matching clauses for match.
+
+negative control fails as required
