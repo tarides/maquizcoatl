@@ -1,0 +1,12 @@
+== negative control retry (if (retries > lim) {): verif_vm_tail.v status 1
+File "./verif_vm_tail.v", line 422, characters 4-43:
+Error: No such goal. Try unfocusing with "}".
+
+negative control retry fails as required
+== negative control push (stack\[sp\].pos = pos + 1;): verif_vm_tail.v status 1
+File "./verif_vm_tail.v", line 535, characters 2-35:
+Error: Found no subterm matching
+"Znth (Zlength ?M260992) (map entry_rep ?M260992 ++ ?M260993 :: ?M260994)"
+in the current goal.
+
+negative control push fails as required

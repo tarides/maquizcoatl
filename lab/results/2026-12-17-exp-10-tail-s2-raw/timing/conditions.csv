@@ -1,0 +1,13 @@
+tag,time,load1,load5,load15,timed_cpu_governor,others
+cata-start,2026-12-17T13:28:13Z,0.68,0.88,1.25,schedutil,none-detected
+cata-run1,2026-12-17T13:28:26Z,0.88,0.92,1.25,schedutil,none-detected
+cata-run2,2026-12-17T13:28:38Z,1.13,0.97,1.27,schedutil,none-detected
+cata-run3,2026-12-17T13:28:51Z,1.27,1.01,1.28,schedutil,none-detected
+cata-run4,2026-12-17T13:29:03Z,1.43,1.06,1.29,schedutil,none-detected
+cata-run5,2026-12-17T13:29:16Z,1.52,1.09,1.30,schedutil,none-detected
+cata-run6,2026-12-17T13:29:29Z,1.62,1.13,1.31,schedutil,none-detected
+cata-run7,2026-12-17T13:29:41Z,1.68,1.16,1.32,schedutil,none-detected
+cata-run8,2026-12-17T13:29:54Z,1.75,1.20,1.33,schedutil,none-detected
+cata-run9,2026-12-17T13:30:06Z,1.79,1.23,1.33,schedutil,none-detected
+cata-run10,2026-12-17T13:30:19Z,1.84,1.27,1.35,schedutil,none-detected
+cata-end,2026-12-17T13:30:19Z,1.84,1.27,1.35,schedutil,none-detected

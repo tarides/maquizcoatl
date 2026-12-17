@@ -96,3 +96,6 @@ s2	vst-tail	2026-12-17T13:20:30Z	rocq compile (vst switch)	vst/explore.v (scratc
 s2	vst-tail	2026-12-17T13:21:30Z	rocq compile (vst switch)	vst/explore.v (scratch copy of verif_vm_tail.v with Show, Timeout and Abort, not kept)	3b5f76948008edd4a38f449efb7766760dac0373e4474922e8f88393618967c1	1	44 s; vm_match: manual final entailment
 s2	vst-tail	2026-12-17T13:22:40Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	274 s; vm_match with the manual finish
 s2	timing	2026-12-17T13:28:13Z	run_tail.py cata 10	(?:a|aa)+(?:b|c), cata.code pids 1 3 5	-	0	1,620 cells
+s2	vst-tail	2026-12-17T13:28:03Z	build_tail.sh (clean, 42f5d5e)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	273.7 s, six axioms; retry control fails at line 422
+s2	vst-tail	2026-12-17T13:34:41Z	rocq compile -time (copy of the clean directory)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	per-lemma check times, lemma-times.txt
+s2	vst-tail	2026-12-17T13:37:19Z	build_tail.sh (clean, 2714876)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	273.1 s, six axioms; retry control fails at line 422, push control at line 535

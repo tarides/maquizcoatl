@@ -1,0 +1,9 @@
+# rocq compile -time -R . S verif_vm_tail.v (copy of the clean directory, CPUs 20-23,52-55, 13:34:41-13:39:15Z); sum of sentence times per lemma, seconds
+body_h_end	4.6
+body_h_jump	28.7
+body_h_fail	60.0
+body_h_push	45.5
+body_h_str	74.0
+body_vm_match	45.3
+other lemmas and definitions	12.8
+total	270.9
