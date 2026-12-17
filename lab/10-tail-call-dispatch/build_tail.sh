@@ -12,7 +12,7 @@
 # 4. Print Assumptions of the six body lemmas: only VST's six axioms;
 # 5. negative controls: the same proof against two mutants of vm_tail.c
 #    must fail (h_fail tests retries > lim; h_push pushes pos + 1; h_push
-#    tests sp > cap; h_end returns pos - start + 1).
+#    tests sp > cap; h_end returns start - pos).
 # Output in OUT, without absolute paths.
 set -euo pipefail
 : "${BENCH:?}" "${T46_CPUS:?}"
@@ -69,9 +69,10 @@ red() { sed -e "s|$BENCH|<bench-workdir>|g" -e "s|$HOME|~|g"; }
 #   retry: h_fail tests retries > lim instead of >=
 #   push:  h_push stores pos + 1 as the alternative's position
 #   cap:   h_push tests sp > cap, so it may push onto a full stack
-#   end:   h_end returns pos - start + 1, a wrong match length; every
-#          branch stays reachable, so the proof fails where it shows the
-#          result satisfies vm_post_slice
+#   end:   h_end returns start - pos, a wrong match length that cannot
+#          overflow; every branch stays reachable, so the proof fails where
+#          it shows the result satisfies vm_post_slice (pos - start + 1 was
+#          tried first: it fails at its own overflow obligation)
 # retry and cap make a branch unreachable (entailer! closes it), so they fail
 # at a script divergence; end fails at the obligation itself.
 # T46_NEG_ONLY=end runs only that control against the last clean directory.
@@ -94,7 +95,7 @@ negative() {  # name sed-expression grep-check
 : > "$OUT/negative.log"
 if [ -n "${T46_NEG_ONLY:-}" ]; then  # one control, against the last clean directory
   case $T46_NEG_ONLY in
-    end) negative end 's/  return pos - start;/  return pos - start + 1;/' 'return pos - start + 1;' ;;
+    end) negative end 's/  return pos - start;/  return start - pos;/' 'return start - pos;' ;;
     *) echo "unknown control $T46_NEG_ONLY"; exit 2 ;;
   esac
   exit 0
@@ -102,4 +103,4 @@ fi
 negative retry 's/  if (retries >= lim) {/  if (retries > lim) {/' 'if (retries > lim) {'
 negative push 's/  stack\[sp\].pos = pos;/  stack[sp].pos = pos + 1;/' 'stack\[sp\].pos = pos + 1;'
 negative cap 's/  if (sp >= cap) {/  if (sp > cap) {/' 'if (sp > cap) {'
-negative end 's/  return pos - start;/  return pos - start + 1;/' 'return pos - start + 1;'
+negative end 's/  return pos - start;/  return start - pos;/' 'return start - pos;'
