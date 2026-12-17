@@ -46,7 +46,7 @@ if grep -E '^[A-Za-z_.]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | grep -
   echo "an assumption beyond VST's axioms" | tee -a "$OUT/build.log"; exit 1
 fi
 echo "assumptions: VST's standard axioms only" | tee -a "$OUT/build.log"
-grep -E '^[A-Za-z_.]+ *:' Axioms.out | cut -d: -f1 | sed 's/ *$//' > "$OUT/axioms.txt"
+grep -E '^[A-Za-z_.]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | cut -d: -f1 | sed 's/ *$//' > "$OUT/axioms.txt"
 
 # negative control
 N=$EXP/work/vst-negative; rm -rf "$N"; mkdir -p "$N"; cd "$N"
