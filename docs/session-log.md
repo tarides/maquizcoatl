@@ -418,3 +418,25 @@ yet: it waits for the CPU set it may use on the bench host.
   deleted; `docs/UPSTREAM.md` holds their record.
 - **Later work**, filed as issues: operand checks for the production VM
   (#43), the threaded-dispatch gap (#44), the ReDoS options (#45).
+
+## 2026-12-17: issue #46 merged (tail-call dispatch)
+
+- **Decision on issue #44.** The maintainer did not accept the
+  threaded-dispatch gap (option 1) and asked for option 3, tail-call
+  threading, to be tried first. Issue #46 ran it in two stages, PR #47
+  (squash `a7c7c16`, branch kept).
+- **Toolchains.** Decision B amended: GCC 15.2.0 is installed with apt
+  from the toolchain PPA on the bench host. LLVM 23.1.5 is unpacked from
+  the shared cache, in place of re-downloading 21.1.8.
+- **Result.** Tail-call dispatch is provable in VST and survives long
+  matches with GCC 15, Clang, CompCert at `-O` and emscripten with
+  `-mtail-call`. Elsewhere it overflows the stack, and the proof cannot
+  show that. On the pilot slice it cost 1.8 times the proof lines and
+  3.5 times the check time of `switch`, and it was about 1.5 times slower
+  on the one pattern timed. The recommendation on issue #44 is to keep
+  `switch`; option 2 stays open there.
+- **Process.** About 1:40 of stage 2's cap was lost to three proof checks
+  that never ended and were not noticed: the session looked for the
+  process under the wrong name and waited on a marker without checking
+  that the process was alive. Long checks now run in `tmux` with a
+  watcher that reports liveness.
