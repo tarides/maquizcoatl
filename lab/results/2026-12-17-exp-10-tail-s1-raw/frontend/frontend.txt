@@ -1,0 +1,51 @@
+== s0.c: return f(c, pc, acc, fuel)
+clightgen exit 0
+ccomp exit 0
+== s1.c: return f(c, pc, acc, fuel)
+s1.c:45:29: syntax error after ')' and before 'return'.
+Ill-formed declaration.
+At this point, one of the following is expected:
+  a storage class specifier; or
+  a type qualifier; or
+  a type specifier.
+Fatal error; compilation aborted.
+clightgen exit 2
+s1.c:45:29: syntax error after ')' and before 'return'.
+Ill-formed declaration.
+At this point, one of the following is expected:
+  a storage class specifier; or
+  a type qualifier; or
+  a type specifier.
+Fatal error; compilation aborted.
+1 error detected.
+ccomp exit 2
+== s2.c: return f(c, pc, acc, fuel)
+s2.c:45:3: syntax error after ';' and before '['.
+At this point, one of the following is expected:
+  a declaration; or
+  a statement; or
+  a pragma; or
+  a closing brace '}'.
+Fatal error; compilation aborted.
+clightgen exit 2
+s2.c:45:3: syntax error after ';' and before '['.
+At this point, one of the following is expected:
+  a declaration; or
+  a statement; or
+  a pragma; or
+  a closing brace '}'.
+Fatal error; compilation aborted.
+1 error detected.
+ccomp exit 2
+== s3.c: (macro test)
+clightgen exit 0
+ccomp exit 0
+== cc.c: (macro test)
+clightgen exit 0
+ccomp exit 0
+== sha256
+4e0efc10c4e6535aba0c03a052b0631e33c9d32f0ec7fc39bfe6eb8732206c31  probe.c
+fd308ef106164825aabeac0f0decf69cfd845a23e59837f215369d1c044803bf  tail.h
+9fcf27d1bc89a75aeb0c582bb409aae7d145cfedd652d59a2bedf23bfb9a4399  s0.c
+d6f2c3347aa97ee4fa8e03f193538cdc83bf71dabb6ee30053d93c2f41f20681  s1.c
+1d7f3d5ec630ed9358b308777cbd7f55126716b7dbff91b5358a8508648bde9e  s2.c

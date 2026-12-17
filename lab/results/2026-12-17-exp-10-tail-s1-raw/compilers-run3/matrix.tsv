@@ -1,0 +1,22 @@
+cell	role	guaranteed	build	h_step_calls	h_step_ijmp	h_jump_calls	h_jump_ijmp	run_exit	run_ms	note
+ccomp-O	cell	0	0	0	1	0	1	0	150	
+ccomp-O0	cell	0	0	1	0	1	0	139	1128	h_step has no indirect jump; h_jump has no indirect jump
+gcc13-O0	cell	0	0	1	0	1	0	139	1129	h_step has no indirect jump; h_jump has no indirect jump
+gcc15-O0	cell	1	0	0	1	0	1	0	288	
+clang23-O0	cell	1	0	0	1	0	1	0	592	
+gcc13-O1	cell	0	0	1	0	1	0	139	1129	h_step has no indirect jump; h_jump has no indirect jump
+gcc15-O1	cell	1	0	0	1	0	1	0	144	
+clang23-O1	cell	1	0	0	1	0	1	0	157	
+gcc13-O2	cell	0	0	0	1	0	1	0	153	
+gcc15-O2	cell	1	0	0	1	0	1	0	139	
+clang23-O2	cell	1	0	0	1	0	1	0	158	
+gcc13-O3	cell	0	0	0	1	0	1	0	140	
+gcc15-O3	cell	1	0	0	1	0	1	0	147	
+clang23-O3	cell	1	0	0	1	0	1	0	158	
+emcc-O0	cell	0	0	1	0	1	0	1	64	h_step has no indirect jump; h_jump has no indirect jump; emscripten stack overflow (linear-memory stack)
+emcc-O0-tailcall	cell	1	0	0	1	0	1	0	1951	
+emcc-O2	cell	0	0	1	0	1	0	1	55	h_step has no indirect jump; h_jump has no indirect jump; RangeError: Maximum call stack size exceeded
+emcc-O2-tailcall	cell	1	0	0	1	0	1	0	1078	
+ctl-gcc13-O2-nosibcall	control	0	0	1	0	1	0	139	1130	h_step has no indirect jump; h_jump has no indirect jump
+ctl-ccomp-O-notailcalls	control	0	0	1	0	1	0	139	1129	h_step has no indirect jump; h_jump has no indirect jump
+ctl-emcc-O2-plain	control	0	0	1	0	1	0	1	58	h_step has no indirect jump; h_jump has no indirect jump; RangeError: Maximum call stack size exceeded

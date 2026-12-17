@@ -1,0 +1,92 @@
+
+gcc13-O3.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_jump>:
+   0:	endbr64
+   4:	test   %ecx,%ecx
+   6:	je     30 <h_jump+0x30>
+   8:	mov    (%rdi),%rax
+   b:	movslq %esi,%rsi
+   e:	sub    $0x1,%ecx
+  11:	movslq 0x4(%rax,%rsi,8),%r8
+  16:	mov    %r8,%rsi
+  19:	movslq (%rax,%r8,8),%r8
+  1d:	lea    0x0(%rip),%rax        # 24 <h_jump+0x24>
+  24:	jmp    *(%rax,%r8,8)
+  28:	nopl   0x0(%rax,%rax,1)
+  30:	mov    %edx,%eax
+  32:	ret
+  33:	data16 cs nopw 0x0(%rax,%rax,1)
+  3e:	xchg   %ax,%ax
+
+0000000000000040 <h_step>:
+  40:	endbr64
+  44:	test   %ecx,%ecx
+  46:	je     70 <h_step+0x30>
+  48:	mov    (%rdi),%r8
+  4b:	movslq %esi,%r9
+  4e:	lea    0x0(%rip),%rax        # 55 <h_step+0x15>
+  55:	sub    $0x1,%ecx
+  58:	add    $0x1,%esi
+  5b:	add    0x4(%r8,%r9,8),%edx
+  60:	movslq 0x8(%r8,%r9,8),%r8
+  65:	jmp    *(%rax,%r8,8)
+  69:	nopl   0x0(%rax)
+  70:	mov    %edx,%eax
+  72:	ret
+  73:	data16 cs nopw 0x0(%rax,%rax,1)
+  7e:	xchg   %ax,%ax
+
+0000000000000080 <run>:
+  80:	endbr64
+  84:	sub    $0x28,%rsp
+  88:	movslq (%rdi),%r8
+  8b:	mov    %edx,%ecx
+  8d:	xor    %edx,%edx
+  8f:	mov    %fs:0x28,%rax
+  98:	mov    %rax,0x18(%rsp)
+  9d:	xor    %eax,%eax
+  9f:	mov    %rsp,%rax
+  a2:	mov    %rdi,(%rsp)
+  a6:	mov    %rax,%rdi
+  a9:	lea    0x0(%rip),%rax        # b0 <run+0x30>
+  b0:	mov    %esi,0x8(%rsp)
+  b4:	xor    %esi,%esi
+  b6:	call   *(%rax,%r8,8)
+  ba:	mov    0x18(%rsp),%rdx
+  bf:	sub    %fs:0x28,%rdx
+  c8:	jne    cf <run+0x4f>
+  ca:	add    $0x28,%rsp
+  ce:	ret
+  cf:	call   d4 <run+0x54>
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	endbr64
+   4:	sub    $0x38,%rsp
+   8:	mov    $0x5f5e0ff,%ecx
+   d:	mov    $0x1,%edx
+  12:	movdqa 0x0(%rip),%xmm0        # 1a <main+0x1a>
+  1a:	mov    %fs:0x28,%rax
+  23:	mov    %rax,0x28(%rsp)
+  28:	xor    %eax,%eax
+  2a:	mov    %rsp,%rdi
+  2d:	lea    0x10(%rsp),%rax
+  32:	mov    $0x1,%esi
+  37:	mov    %rax,(%rsp)
+  3b:	movl   $0x2,0x8(%rsp)
+  43:	movaps %xmm0,0x10(%rsp)
+  48:	call   4d <main+0x4d>
+  4d:	cmp    $0x2faf080,%eax
+  52:	setne  %al
+  55:	mov    0x28(%rsp),%rdx
+  5a:	sub    %fs:0x28,%rdx
+  63:	jne    6d <main+0x6d>
+  65:	movzbl %al,%eax
+  68:	add    $0x38,%rsp
+  6c:	ret
+  6d:	call   72 <h_step+0x32>

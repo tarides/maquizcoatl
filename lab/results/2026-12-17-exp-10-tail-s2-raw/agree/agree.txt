@@ -1,0 +1,16 @@
+0319b3c6403e51d3c5eeb6a5b630b404ead40df4c80a5d5b0f1ff052e3ee29bd  jq.work
+8750bfa27fba30c05913a3abf4c4e8b09132eacb65eef664b2e68ddb7fb51289  jq.code
+jq gcc: calls=49 vs vm.c: equal; vs onig-threaded: equal; cases=62 slice_cases=49 slice_patterns=7 of 10
+jq gcc-15: calls=49 vs vm.c: equal; vs onig-threaded: equal; cases=62 slice_cases=49 slice_patterns=7 of 10
+4d34f352da3f869454b028bd4368b7f8abf7a30b3c2258afc1e16f5372842431  php.work
+13bd02cc98af480860d719e810b4bd5760608f871247ea83423de28bf386bdfe  php.code
+php gcc: calls=65 vs vm.c: equal; vs onig-threaded: equal; cases=72 slice_cases=65 slice_patterns=21 of 24
+php gcc-15: calls=65 vs vm.c: equal; vs onig-threaded: equal; cases=72 slice_cases=65 slice_patterns=21 of 24
+1ef369ec30f9e6d4edc68fb1ead36c341e6cd843b14cf3827467142d9fb996fa  vscode.work
+bfd98f51fa758d8a4c89207cc534e7a0ac89f6f62843168aa60720ead26f7586  vscode.code
+vscode gcc: calls=80169 vs vm.c: equal; vs onig-threaded: equal; cases=91869 slice_cases=80169 slice_patterns=235 of 374
+vscode gcc-15: calls=80169 vs vm.c: equal; vs onig-threaded: equal; cases=91869 slice_cases=80169 slice_patterns=235 of 374
+baf992fd45cd6b9f8411107fbe426b7b73a1a6d223d85ca75c532d8a94822203  longphp.work
+2734b9c36f75090f56965c4ff61a355d3932d397174841768c83b437ed292c46  longphp.code
+longphp gcc: calls=10 vs vm.c: equal; vs onig-threaded: equal; cases=10 slice_cases=10 slice_patterns=1 of 1
+longphp gcc-15: calls=10 vs vm.c: equal; vs onig-threaded: equal; cases=10 slice_cases=10 slice_patterns=1 of 1

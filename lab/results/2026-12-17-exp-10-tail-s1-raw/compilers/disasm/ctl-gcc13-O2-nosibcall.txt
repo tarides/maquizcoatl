@@ -1,0 +1,95 @@
+
+ctl-gcc13-O2-nosibcall.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_step>:
+   0:	endbr64
+   4:	mov    %edx,%eax
+   6:	test   %ecx,%ecx
+   8:	je     40 <h_step+0x40>
+   a:	sub    $0x8,%rsp
+   e:	mov    (%rdi),%r8
+  11:	movslq %esi,%r9
+  14:	sub    $0x1,%ecx
+  17:	add    $0x1,%esi
+  1a:	add    0x4(%r8,%r9,8),%eax
+  1f:	movslq 0x8(%r8,%r9,8),%r8
+  24:	mov    %eax,%edx
+  26:	lea    0x0(%rip),%rax        # 2d <h_step+0x2d>
+  2d:	call   *(%rax,%r8,8)
+  31:	add    $0x8,%rsp
+  35:	ret
+  36:	cs nopw 0x0(%rax,%rax,1)
+  40:	ret
+  41:	data16 cs nopw 0x0(%rax,%rax,1)
+  4c:	nopl   0x0(%rax)
+
+0000000000000050 <h_jump>:
+  50:	endbr64
+  54:	mov    %edx,%eax
+  56:	test   %ecx,%ecx
+  58:	je     88 <h_jump+0x38>
+  5a:	sub    $0x8,%rsp
+  5e:	mov    (%rdi),%rdx
+  61:	movslq %esi,%rsi
+  64:	sub    $0x1,%ecx
+  67:	movslq 0x4(%rdx,%rsi,8),%r8
+  6c:	mov    %r8,%rsi
+  6f:	movslq (%rdx,%r8,8),%r8
+  73:	mov    %eax,%edx
+  75:	lea    0x0(%rip),%rax        # 7c <h_jump+0x2c>
+  7c:	call   *(%rax,%r8,8)
+  80:	add    $0x8,%rsp
+  84:	ret
+  85:	nopl   (%rax)
+  88:	ret
+  89:	nopl   0x0(%rax)
+
+0000000000000090 <run>:
+  90:	endbr64
+  94:	sub    $0x28,%rsp
+  98:	movslq (%rdi),%r8
+  9b:	mov    %edx,%ecx
+  9d:	xor    %edx,%edx
+  9f:	mov    %fs:0x28,%rax
+  a8:	mov    %rax,0x18(%rsp)
+  ad:	xor    %eax,%eax
+  af:	mov    %rsp,%rax
+  b2:	mov    %rdi,(%rsp)
+  b6:	mov    %rax,%rdi
+  b9:	lea    0x0(%rip),%rax        # c0 <run+0x30>
+  c0:	mov    %esi,0x8(%rsp)
+  c4:	xor    %esi,%esi
+  c6:	call   *(%rax,%r8,8)
+  ca:	mov    0x18(%rsp),%rdx
+  cf:	sub    %fs:0x28,%rdx
+  d8:	jne    df <run+0x4f>
+  da:	add    $0x28,%rsp
+  de:	ret
+  df:	call   e4 <run+0x54>
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	endbr64
+   4:	sub    $0x28,%rsp
+   8:	mov    $0x5f5e100,%edx
+   d:	mov    $0x2,%esi
+  12:	movdqa 0x0(%rip),%xmm0        # 1a <main+0x1a>
+  1a:	mov    %fs:0x28,%rax
+  23:	mov    %rax,0x18(%rsp)
+  28:	xor    %eax,%eax
+  2a:	mov    %rsp,%rdi
+  2d:	movaps %xmm0,(%rsp)
+  31:	call   36 <main+0x36>
+  36:	cmp    $0x2faf080,%eax
+  3b:	setne  %al
+  3e:	mov    0x18(%rsp),%rdx
+  43:	sub    %fs:0x28,%rdx
+  4c:	jne    56 <main+0x56>
+  4e:	movzbl %al,%eax
+  51:	add    $0x28,%rsp
+  55:	ret
+  56:	call   5b <h_jump+0xb>

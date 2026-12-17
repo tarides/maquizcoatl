@@ -1,0 +1,946 @@
+
+emcc-O0.o:	file format wasm
+
+Disassembly of section CODE:
+
+00000000 <CODE>:
+        # 6 functions in section.
+
+00000001 <h_str>:
+        .local i32, i32, i32, i32, i32, i32
+       6: 23 80 80 80 80 00    	global.get	0
+       c: 41 d0 00     	i32.const	80
+       f: 6b           	i32.sub 
+      10: 21 05        	local.set	5
+      12: 20 05        	local.get	5
+      14: 24 80 80 80 80 00    	global.set	0
+      1a: 20 05        	local.get	5
+      1c: 20 00        	local.get	0
+      1e: 36 02 48     	i32.store	72
+      21: 20 05        	local.get	5
+      23: 20 01        	local.get	1
+      25: 36 02 44     	i32.store	68
+      28: 20 05        	local.get	5
+      2a: 20 02        	local.get	2
+      2c: 36 02 40     	i32.store	64
+      2f: 20 05        	local.get	5
+      31: 20 03        	local.get	3
+      33: 36 02 3c     	i32.store	60
+      36: 20 05        	local.get	5
+      38: 20 04        	local.get	4
+      3a: 36 02 38     	i32.store	56
+      3d: 20 05        	local.get	5
+      3f: 20 05        	local.get	5
+      41: 28 02 48     	i32.load	72
+      44: 28 02 00     	i32.load	0
+      47: 36 02 34     	i32.store	52
+      4a: 20 05        	local.get	5
+      4c: 20 05        	local.get	5
+      4e: 28 02 34     	i32.load	52
+      51: 20 05        	local.get	5
+      53: 28 02 44     	i32.load	68
+      56: 41 0c        	i32.const	12
+      58: 6c           	i32.mul 
+      59: 6a           	i32.add 
+      5a: 28 02 04     	i32.load	4
+      5d: 36 02 28     	i32.store	40
+      60: 20 05        	local.get	5
+      62: 20 05        	local.get	5
+      64: 28 02 34     	i32.load	52
+      67: 20 05        	local.get	5
+      69: 28 02 44     	i32.load	68
+      6c: 41 0c        	i32.const	12
+      6e: 6c           	i32.mul 
+      6f: 6a           	i32.add 
+      70: 28 02 08     	i32.load	8
+      73: 36 02 24     	i32.store	36
+      76: 20 05        	local.get	5
+      78: 20 05        	local.get	5
+      7a: 28 02 48     	i32.load	72
+      7d: 28 02 10     	i32.load	16
+      80: 36 02 14     	i32.store	20
+      83: 02 40        	block   	
+      85: 02 40        	block   	
+      87: 20 05        	local.get	5
+      89: 28 02 24     	i32.load	36
+      8c: 20 05        	local.get	5
+      8e: 28 02 14     	i32.load	20
+      91: 20 05        	local.get	5
+      93: 28 02 40     	i32.load	64
+      96: 6b           	i32.sub 
+      97: 4a           	i32.gt_s
+      98: 41 01        	i32.const	1
+      9a: 71           	i32.and 
+      9b: 45           	i32.eqz
+      9c: 0d 00        	br_if   	0                       # 0: down to label1
+      9e: 20 05        	local.get	5
+      a0: 20 05        	local.get	5
+      a2: 28 02 48     	i32.load	72
+      a5: 20 05        	local.get	5
+      a7: 28 02 44     	i32.load	68
+      aa: 20 05        	local.get	5
+      ac: 28 02 40     	i32.load	64
+      af: 20 05        	local.get	5
+      b1: 28 02 3c     	i32.load	60
+      b4: 20 05        	local.get	5
+      b6: 28 02 38     	i32.load	56
+      b9: 10 81 80 80 80 00    	call	1
+      bf: 36 02 4c     	i32.store	76
+      c2: 0c 01        	br      	1                       # 1: down to label0
+      c4: 0b           	end
+      c5: 20 05        	local.get	5
+      c7: 20 05        	local.get	5
+      c9: 28 02 48     	i32.load	72
+      cc: 28 02 0c     	i32.load	12
+      cf: 36 02 30     	i32.store	48
+      d2: 20 05        	local.get	5
+      d4: 20 05        	local.get	5
+      d6: 28 02 48     	i32.load	72
+      d9: 28 02 08     	i32.load	8
+      dc: 36 02 2c     	i32.store	44
+      df: 20 05        	local.get	5
+      e1: 41 00        	i32.const	0
+      e3: 36 02 20     	i32.store	32
+      e6: 02 40        	block   	
+      e8: 03 40        	loop    	                        # label3:
+      ea: 20 05        	local.get	5
+      ec: 28 02 20     	i32.load	32
+      ef: 20 05        	local.get	5
+      f1: 28 02 24     	i32.load	36
+      f4: 48           	i32.lt_s
+      f5: 41 01        	i32.const	1
+      f7: 71           	i32.and 
+      f8: 45           	i32.eqz
+      f9: 0d 01        	br_if   	1                       # 1: down to label2
+      fb: 20 05        	local.get	5
+      fd: 28 02 30     	i32.load	48
+     100: 20 05        	local.get	5
+     102: 28 02 40     	i32.load	64
+     105: 20 05        	local.get	5
+     107: 28 02 20     	i32.load	32
+     10a: 6a           	i32.add 
+     10b: 6a           	i32.add 
+     10c: 21 06        	local.set	6
+     10e: 41 ff 01     	i32.const	255
+     111: 1a           	drop
+     112: 20 05        	local.get	5
+     114: 20 06        	local.get	6
+     116: 2d 00 00     	i32.load8_u	0
+     119: 36 02 1c     	i32.store	28
+     11c: 20 05        	local.get	5
+     11e: 28 02 2c     	i32.load	44
+     121: 20 05        	local.get	5
+     123: 28 02 28     	i32.load	40
+     126: 20 05        	local.get	5
+     128: 28 02 20     	i32.load	32
+     12b: 6a           	i32.add 
+     12c: 6a           	i32.add 
+     12d: 21 07        	local.set	7
+     12f: 41 ff 01     	i32.const	255
+     132: 1a           	drop
+     133: 20 05        	local.get	5
+     135: 20 07        	local.get	7
+     137: 2d 00 00     	i32.load8_u	0
+     13a: 36 02 18     	i32.store	24
+     13d: 02 40        	block   	
+     13f: 20 05        	local.get	5
+     141: 28 02 1c     	i32.load	28
+     144: 20 05        	local.get	5
+     146: 28 02 18     	i32.load	24
+     149: 47           	i32.ne  
+     14a: 41 01        	i32.const	1
+     14c: 71           	i32.and 
+     14d: 45           	i32.eqz
+     14e: 0d 00        	br_if   	0                       # 0: down to label4
+     150: 20 05        	local.get	5
+     152: 20 05        	local.get	5
+     154: 28 02 48     	i32.load	72
+     157: 20 05        	local.get	5
+     159: 28 02 44     	i32.load	68
+     15c: 20 05        	local.get	5
+     15e: 28 02 40     	i32.load	64
+     161: 20 05        	local.get	5
+     163: 28 02 3c     	i32.load	60
+     166: 20 05        	local.get	5
+     168: 28 02 38     	i32.load	56
+     16b: 10 81 80 80 80 00    	call	1
+     171: 36 02 4c     	i32.store	76
+     174: 0c 03        	br      	3                       # 3: down to label1
+     176: 0b           	end
+     177: 20 05        	local.get	5
+     179: 20 05        	local.get	5
+     17b: 28 02 20     	i32.load	32
+     17e: 41 01        	i32.const	1
+     180: 6a           	i32.add 
+     181: 36 02 20     	i32.store	32
+     184: 0c 00        	br      	0                       # 0: down to label4
+     186: 0b           	end
+     187: 0b           	end
+     188: 20 05        	local.get	5
+     18a: 20 05        	local.get	5
+     18c: 28 02 40     	i32.load	64
+     18f: 20 05        	local.get	5
+     191: 28 02 24     	i32.load	36
+     194: 6a           	i32.add 
+     195: 36 02 40     	i32.store	64
+     198: 20 05        	local.get	5
+     19a: 20 05        	local.get	5
+     19c: 28 02 44     	i32.load	68
+     19f: 41 01        	i32.const	1
+     1a1: 6a           	i32.add 
+     1a2: 36 02 44     	i32.store	68
+     1a5: 20 05        	local.get	5
+     1a7: 20 05        	local.get	5
+     1a9: 28 02 48     	i32.load	72
+     1ac: 28 02 04     	i32.load	4
+     1af: 36 02 10     	i32.store	16
+     1b2: 02 40        	block   	
+     1b4: 20 05        	local.get	5
+     1b6: 28 02 44     	i32.load	68
+     1b9: 20 05        	local.get	5
+     1bb: 28 02 10     	i32.load	16
+     1be: 48           	i32.lt_s
+     1bf: 41 01        	i32.const	1
+     1c1: 71           	i32.and 
+     1c2: 45           	i32.eqz
+     1c3: 0d 00        	br_if   	0                       # 0: down to label5
+     1c5: 20 05        	local.get	5
+     1c7: 20 05        	local.get	5
+     1c9: 28 02 34     	i32.load	52
+     1cc: 20 05        	local.get	5
+     1ce: 28 02 44     	i32.load	68
+     1d1: 41 0c        	i32.const	12
+     1d3: 6c           	i32.mul 
+     1d4: 6a           	i32.add 
+     1d5: 28 02 00     	i32.load	0
+     1d8: 36 02 0c     	i32.store	12
+     1db: 20 05        	local.get	5
+     1dd: 28 02 0c     	i32.load	12
+     1e0: 21 08        	local.set	8
+     1e2: 20 05        	local.get	5
+     1e4: 41 80 80 80 80 00    	i32.const	0
+     1ea: 20 08        	local.get	8
+     1ec: 41 02        	i32.const	2
+     1ee: 74           	i32.shl 
+     1ef: 6a           	i32.add 
+     1f0: 28 02 00     	i32.load	0
+     1f3: 36 02 08     	i32.store	8
+     1f6: 20 05        	local.get	5
+     1f8: 28 02 08     	i32.load	8
+     1fb: 21 09        	local.set	9
+     1fd: 20 05        	local.get	5
+     1ff: 20 05        	local.get	5
+     201: 28 02 48     	i32.load	72
+     204: 20 05        	local.get	5
+     206: 28 02 44     	i32.load	68
+     209: 20 05        	local.get	5
+     20b: 28 02 40     	i32.load	64
+     20e: 20 05        	local.get	5
+     210: 28 02 3c     	i32.load	60
+     213: 20 05        	local.get	5
+     215: 28 02 38     	i32.load	56
+     218: 20 09        	local.get	9
+     21a: 11 80 80 80 80 00 80 80 80 80 00     	call_indirect	 0
+     225: 36 02 4c     	i32.store	76
+     228: 0c 01        	br      	1                       # 1: down to label4
+     22a: 0b           	end
+     22b: 20 05        	local.get	5
+     22d: 20 05        	local.get	5
+     22f: 28 02 48     	i32.load	72
+     232: 20 05        	local.get	5
+     234: 28 02 44     	i32.load	68
+     237: 20 05        	local.get	5
+     239: 28 02 40     	i32.load	64
+     23c: 20 05        	local.get	5
+     23e: 28 02 3c     	i32.load	60
+     241: 20 05        	local.get	5
+     243: 28 02 38     	i32.load	56
+     246: 10 81 80 80 80 00    	call	1
+     24c: 36 02 4c     	i32.store	76
+     24f: 0b           	end
+     250: 20 05        	local.get	5
+     252: 28 02 4c     	i32.load	76
+     255: 21 0a        	local.set	10
+     257: 20 05        	local.get	5
+     259: 41 d0 00     	i32.const	80
+     25c: 6a           	i32.add 
+     25d: 24 80 80 80 80 00    	global.set	0
+     263: 20 0a        	local.get	10
+     265: 0f           	return
+     266: 0b           	end
+
+00000267 <h_fail>:
+        .local i32, i32, i32, i32
+     26c: 23 80 80 80 80 00    	global.get	0
+     272: 41 30        	i32.const	48
+     274: 6b           	i32.sub 
+     275: 21 05        	local.set	5
+     277: 20 05        	local.get	5
+     279: 24 80 80 80 80 00    	global.set	0
+     27f: 20 05        	local.get	5
+     281: 20 00        	local.get	0
+     283: 36 02 28     	i32.store	40
+     286: 20 05        	local.get	5
+     288: 20 01        	local.get	1
+     28a: 36 02 24     	i32.store	36
+     28d: 20 05        	local.get	5
+     28f: 20 02        	local.get	2
+     291: 36 02 20     	i32.store	32
+     294: 20 05        	local.get	5
+     296: 20 03        	local.get	3
+     298: 36 02 1c     	i32.store	28
+     29b: 20 05        	local.get	5
+     29d: 20 04        	local.get	4
+     29f: 36 02 18     	i32.store	24
+     2a2: 20 05        	local.get	5
+     2a4: 20 05        	local.get	5
+     2a6: 28 02 18     	i32.load	24
+     2a9: 41 01        	i32.const	1
+     2ab: 6a           	i32.add 
+     2ac: 36 02 18     	i32.store	24
+     2af: 20 05        	local.get	5
+     2b1: 20 05        	local.get	5
+     2b3: 28 02 28     	i32.load	40
+     2b6: 28 02 20     	i32.load	32
+     2b9: 36 02 0c     	i32.store	12
+     2bc: 02 40        	block   	
+     2be: 02 40        	block   	
+     2c0: 20 05        	local.get	5
+     2c2: 28 02 18     	i32.load	24
+     2c5: 20 05        	local.get	5
+     2c7: 28 02 0c     	i32.load	12
+     2ca: 4e           	i32.ge_s
+     2cb: 41 01        	i32.const	1
+     2cd: 71           	i32.and 
+     2ce: 45           	i32.eqz
+     2cf: 0d 00        	br_if   	0                       # 0: down to label7
+     2d1: 20 05        	local.get	5
+     2d3: 41 6f        	i32.const	-17
+     2d5: 36 02 2c     	i32.store	44
+     2d8: 0c 01        	br      	1                       # 1: down to label6
+     2da: 0b           	end
+     2db: 02 40        	block   	
+     2dd: 20 05        	local.get	5
+     2df: 28 02 1c     	i32.load	28
+     2e2: 0d 00        	br_if   	0                       # 0: down to label8
+     2e4: 20 05        	local.get	5
+     2e6: 41 7f        	i32.const	-1
+     2e8: 36 02 2c     	i32.store	44
+     2eb: 0c 01        	br      	1                       # 1: down to label7
+     2ed: 0b           	end
+     2ee: 20 05        	local.get	5
+     2f0: 20 05        	local.get	5
+     2f2: 28 02 1c     	i32.load	28
+     2f5: 41 01        	i32.const	1
+     2f7: 6b           	i32.sub 
+     2f8: 36 02 1c     	i32.store	28
+     2fb: 20 05        	local.get	5
+     2fd: 20 05        	local.get	5
+     2ff: 28 02 28     	i32.load	40
+     302: 28 02 18     	i32.load	24
+     305: 36 02 10     	i32.store	16
+     308: 20 05        	local.get	5
+     30a: 20 05        	local.get	5
+     30c: 28 02 10     	i32.load	16
+     30f: 20 05        	local.get	5
+     311: 28 02 1c     	i32.load	28
+     314: 41 03        	i32.const	3
+     316: 74           	i32.shl 
+     317: 6a           	i32.add 
+     318: 28 02 00     	i32.load	0
+     31b: 36 02 24     	i32.store	36
+     31e: 20 05        	local.get	5
+     320: 20 05        	local.get	5
+     322: 28 02 10     	i32.load	16
+     325: 20 05        	local.get	5
+     327: 28 02 1c     	i32.load	28
+     32a: 41 03        	i32.const	3
+     32c: 74           	i32.shl 
+     32d: 6a           	i32.add 
+     32e: 28 02 04     	i32.load	4
+     331: 36 02 20     	i32.store	32
+     334: 20 05        	local.get	5
+     336: 20 05        	local.get	5
+     338: 28 02 28     	i32.load	40
+     33b: 28 02 04     	i32.load	4
+     33e: 36 02 08     	i32.store	8
+     341: 02 40        	block   	
+     343: 20 05        	local.get	5
+     345: 28 02 24     	i32.load	36
+     348: 20 05        	local.get	5
+     34a: 28 02 08     	i32.load	8
+     34d: 48           	i32.lt_s
+     34e: 41 01        	i32.const	1
+     350: 71           	i32.and 
+     351: 45           	i32.eqz
+     352: 0d 00        	br_if   	0                       # 0: down to label9
+     354: 20 05        	local.get	5
+     356: 20 05        	local.get	5
+     358: 28 02 28     	i32.load	40
+     35b: 28 02 00     	i32.load	0
+     35e: 36 02 14     	i32.store	20
+     361: 20 05        	local.get	5
+     363: 20 05        	local.get	5
+     365: 28 02 14     	i32.load	20
+     368: 20 05        	local.get	5
+     36a: 28 02 24     	i32.load	36
+     36d: 41 0c        	i32.const	12
+     36f: 6c           	i32.mul 
+     370: 6a           	i32.add 
+     371: 28 02 00     	i32.load	0
+     374: 36 02 04     	i32.store	4
+     377: 20 05        	local.get	5
+     379: 28 02 04     	i32.load	4
+     37c: 21 06        	local.set	6
+     37e: 20 05        	local.get	5
+     380: 41 80 80 80 80 00    	i32.const	0
+     386: 20 06        	local.get	6
+     388: 41 02        	i32.const	2
+     38a: 74           	i32.shl 
+     38b: 6a           	i32.add 
+     38c: 28 02 00     	i32.load	0
+     38f: 36 02 00     	i32.store	0
+     392: 20 05        	local.get	5
+     394: 28 02 00     	i32.load	0
+     397: 21 07        	local.set	7
+     399: 20 05        	local.get	5
+     39b: 20 05        	local.get	5
+     39d: 28 02 28     	i32.load	40
+     3a0: 20 05        	local.get	5
+     3a2: 28 02 24     	i32.load	36
+     3a5: 20 05        	local.get	5
+     3a7: 28 02 20     	i32.load	32
+     3aa: 20 05        	local.get	5
+     3ac: 28 02 1c     	i32.load	28
+     3af: 20 05        	local.get	5
+     3b1: 28 02 18     	i32.load	24
+     3b4: 20 07        	local.get	7
+     3b6: 11 80 80 80 80 00 80 80 80 80 00     	call_indirect	 0
+     3c1: 36 02 2c     	i32.store	44
+     3c4: 0c 01        	br      	1                       # 1: down to label8
+     3c6: 0b           	end
+     3c7: 20 05        	local.get	5
+     3c9: 20 05        	local.get	5
+     3cb: 28 02 28     	i32.load	40
+     3ce: 20 05        	local.get	5
+     3d0: 28 02 24     	i32.load	36
+     3d3: 20 05        	local.get	5
+     3d5: 28 02 20     	i32.load	32
+     3d8: 20 05        	local.get	5
+     3da: 28 02 1c     	i32.load	28
+     3dd: 20 05        	local.get	5
+     3df: 28 02 18     	i32.load	24
+     3e2: 10 81 80 80 80 00    	call	1
+     3e8: 36 02 2c     	i32.store	44
+     3eb: 0b           	end
+     3ec: 20 05        	local.get	5
+     3ee: 28 02 2c     	i32.load	44
+     3f1: 21 08        	local.set	8
+     3f3: 20 05        	local.get	5
+     3f5: 41 30        	i32.const	48
+     3f7: 6a           	i32.add 
+     3f8: 24 80 80 80 80 00    	global.set	0
+     3fe: 20 08        	local.get	8
+     400: 0f           	return
+     401: 0b           	end
+
+00000402 <h_push>:
+        .local i32, i32, i32, i32, i32, i32
+     407: 23 80 80 80 80 00    	global.get	0
+     40d: 41 c0 00     	i32.const	64
+     410: 6b           	i32.sub 
+     411: 21 05        	local.set	5
+     413: 20 05        	local.get	5
+     415: 24 80 80 80 80 00    	global.set	0
+     41b: 20 05        	local.get	5
+     41d: 20 00        	local.get	0
+     41f: 36 02 38     	i32.store	56
+     422: 20 05        	local.get	5
+     424: 20 01        	local.get	1
+     426: 36 02 34     	i32.store	52
+     429: 20 05        	local.get	5
+     42b: 20 02        	local.get	2
+     42d: 36 02 30     	i32.store	48
+     430: 20 05        	local.get	5
+     432: 20 03        	local.get	3
+     434: 36 02 2c     	i32.store	44
+     437: 20 05        	local.get	5
+     439: 20 04        	local.get	4
+     43b: 36 02 28     	i32.store	40
+     43e: 20 05        	local.get	5
+     440: 20 05        	local.get	5
+     442: 28 02 38     	i32.load	56
+     445: 28 02 1c     	i32.load	28
+     448: 36 02 1c     	i32.store	28
+     44b: 02 40        	block   	
+     44d: 02 40        	block   	
+     44f: 20 05        	local.get	5
+     451: 28 02 2c     	i32.load	44
+     454: 20 05        	local.get	5
+     456: 28 02 1c     	i32.load	28
+     459: 4e           	i32.ge_s
+     45a: 41 01        	i32.const	1
+     45c: 71           	i32.and 
+     45d: 45           	i32.eqz
+     45e: 0d 00        	br_if   	0                       # 0: down to label11
+     460: 20 05        	local.get	5
+     462: 41 71        	i32.const	-15
+     464: 36 02 3c     	i32.store	60
+     467: 0c 01        	br      	1                       # 1: down to label10
+     469: 0b           	end
+     46a: 20 05        	local.get	5
+     46c: 20 05        	local.get	5
+     46e: 28 02 38     	i32.load	56
+     471: 28 02 00     	i32.load	0
+     474: 36 02 24     	i32.store	36
+     477: 20 05        	local.get	5
+     479: 20 05        	local.get	5
+     47b: 28 02 24     	i32.load	36
+     47e: 20 05        	local.get	5
+     480: 28 02 34     	i32.load	52
+     483: 41 0c        	i32.const	12
+     485: 6c           	i32.mul 
+     486: 6a           	i32.add 
+     487: 28 02 04     	i32.load	4
+     48a: 36 02 18     	i32.store	24
+     48d: 20 05        	local.get	5
+     48f: 20 05        	local.get	5
+     491: 28 02 38     	i32.load	56
+     494: 28 02 18     	i32.load	24
+     497: 36 02 20     	i32.store	32
+     49a: 20 05        	local.get	5
+     49c: 28 02 18     	i32.load	24
+     49f: 21 06        	local.set	6
+     4a1: 20 05        	local.get	5
+     4a3: 28 02 20     	i32.load	32
+     4a6: 20 05        	local.get	5
+     4a8: 28 02 2c     	i32.load	44
+     4ab: 41 03        	i32.const	3
+     4ad: 74           	i32.shl 
+     4ae: 6a           	i32.add 
+     4af: 20 06        	local.get	6
+     4b1: 36 02 00     	i32.store	0
+     4b4: 20 05        	local.get	5
+     4b6: 28 02 30     	i32.load	48
+     4b9: 21 07        	local.set	7
+     4bb: 20 05        	local.get	5
+     4bd: 28 02 20     	i32.load	32
+     4c0: 20 05        	local.get	5
+     4c2: 28 02 2c     	i32.load	44
+     4c5: 41 03        	i32.const	3
+     4c7: 74           	i32.shl 
+     4c8: 6a           	i32.add 
+     4c9: 20 07        	local.get	7
+     4cb: 36 02 04     	i32.store	4
+     4ce: 20 05        	local.get	5
+     4d0: 20 05        	local.get	5
+     4d2: 28 02 2c     	i32.load	44
+     4d5: 41 01        	i32.const	1
+     4d7: 6a           	i32.add 
+     4d8: 36 02 2c     	i32.store	44
+     4db: 20 05        	local.get	5
+     4dd: 20 05        	local.get	5
+     4df: 28 02 34     	i32.load	52
+     4e2: 41 01        	i32.const	1
+     4e4: 6a           	i32.add 
+     4e5: 36 02 34     	i32.store	52
+     4e8: 20 05        	local.get	5
+     4ea: 20 05        	local.get	5
+     4ec: 28 02 38     	i32.load	56
+     4ef: 28 02 04     	i32.load	4
+     4f2: 36 02 14     	i32.store	20
+     4f5: 02 40        	block   	
+     4f7: 20 05        	local.get	5
+     4f9: 28 02 34     	i32.load	52
+     4fc: 20 05        	local.get	5
+     4fe: 28 02 14     	i32.load	20
+     501: 48           	i32.lt_s
+     502: 41 01        	i32.const	1
+     504: 71           	i32.and 
+     505: 45           	i32.eqz
+     506: 0d 00        	br_if   	0                       # 0: down to label12
+     508: 20 05        	local.get	5
+     50a: 20 05        	local.get	5
+     50c: 28 02 24     	i32.load	36
+     50f: 20 05        	local.get	5
+     511: 28 02 34     	i32.load	52
+     514: 41 0c        	i32.const	12
+     516: 6c           	i32.mul 
+     517: 6a           	i32.add 
+     518: 28 02 00     	i32.load	0
+     51b: 36 02 10     	i32.store	16
+     51e: 20 05        	local.get	5
+     520: 28 02 10     	i32.load	16
+     523: 21 08        	local.set	8
+     525: 20 05        	local.get	5
+     527: 41 80 80 80 80 00    	i32.const	0
+     52d: 20 08        	local.get	8
+     52f: 41 02        	i32.const	2
+     531: 74           	i32.shl 
+     532: 6a           	i32.add 
+     533: 28 02 00     	i32.load	0
+     536: 36 02 0c     	i32.store	12
+     539: 20 05        	local.get	5
+     53b: 28 02 0c     	i32.load	12
+     53e: 21 09        	local.set	9
+     540: 20 05        	local.get	5
+     542: 20 05        	local.get	5
+     544: 28 02 38     	i32.load	56
+     547: 20 05        	local.get	5
+     549: 28 02 34     	i32.load	52
+     54c: 20 05        	local.get	5
+     54e: 28 02 30     	i32.load	48
+     551: 20 05        	local.get	5
+     553: 28 02 2c     	i32.load	44
+     556: 20 05        	local.get	5
+     558: 28 02 28     	i32.load	40
+     55b: 20 09        	local.get	9
+     55d: 11 80 80 80 80 00 80 80 80 80 00     	call_indirect	 0
+     568: 36 02 3c     	i32.store	60
+     56b: 0c 01        	br      	1                       # 1: down to label11
+     56d: 0b           	end
+     56e: 20 05        	local.get	5
+     570: 20 05        	local.get	5
+     572: 28 02 38     	i32.load	56
+     575: 20 05        	local.get	5
+     577: 28 02 34     	i32.load	52
+     57a: 20 05        	local.get	5
+     57c: 28 02 30     	i32.load	48
+     57f: 20 05        	local.get	5
+     581: 28 02 2c     	i32.load	44
+     584: 20 05        	local.get	5
+     586: 28 02 28     	i32.load	40
+     589: 10 81 80 80 80 00    	call	1
+     58f: 36 02 3c     	i32.store	60
+     592: 0b           	end
+     593: 20 05        	local.get	5
+     595: 28 02 3c     	i32.load	60
+     598: 21 0a        	local.set	10
+     59a: 20 05        	local.get	5
+     59c: 41 c0 00     	i32.const	64
+     59f: 6a           	i32.add 
+     5a0: 24 80 80 80 80 00    	global.set	0
+     5a6: 20 0a        	local.get	10
+     5a8: 0f           	return
+     5a9: 0b           	end
+
+000005aa <h_jump>:
+        .local i32, i32, i32, i32
+     5af: 23 80 80 80 80 00    	global.get	0
+     5b5: 41 30        	i32.const	48
+     5b7: 6b           	i32.sub 
+     5b8: 21 05        	local.set	5
+     5ba: 20 05        	local.get	5
+     5bc: 24 80 80 80 80 00    	global.set	0
+     5c2: 20 05        	local.get	5
+     5c4: 20 00        	local.get	0
+     5c6: 36 02 28     	i32.store	40
+     5c9: 20 05        	local.get	5
+     5cb: 20 01        	local.get	1
+     5cd: 36 02 24     	i32.store	36
+     5d0: 20 05        	local.get	5
+     5d2: 20 02        	local.get	2
+     5d4: 36 02 20     	i32.store	32
+     5d7: 20 05        	local.get	5
+     5d9: 20 03        	local.get	3
+     5db: 36 02 1c     	i32.store	28
+     5de: 20 05        	local.get	5
+     5e0: 20 04        	local.get	4
+     5e2: 36 02 18     	i32.store	24
+     5e5: 20 05        	local.get	5
+     5e7: 20 05        	local.get	5
+     5e9: 28 02 28     	i32.load	40
+     5ec: 28 02 00     	i32.load	0
+     5ef: 36 02 14     	i32.store	20
+     5f2: 20 05        	local.get	5
+     5f4: 20 05        	local.get	5
+     5f6: 28 02 14     	i32.load	20
+     5f9: 20 05        	local.get	5
+     5fb: 28 02 24     	i32.load	36
+     5fe: 41 0c        	i32.const	12
+     600: 6c           	i32.mul 
+     601: 6a           	i32.add 
+     602: 28 02 04     	i32.load	4
+     605: 36 02 24     	i32.store	36
+     608: 20 05        	local.get	5
+     60a: 20 05        	local.get	5
+     60c: 28 02 28     	i32.load	40
+     60f: 28 02 04     	i32.load	4
+     612: 36 02 10     	i32.store	16
+     615: 02 40        	block   	
+     617: 02 40        	block   	
+     619: 20 05        	local.get	5
+     61b: 28 02 24     	i32.load	36
+     61e: 20 05        	local.get	5
+     620: 28 02 10     	i32.load	16
+     623: 48           	i32.lt_s
+     624: 41 01        	i32.const	1
+     626: 71           	i32.and 
+     627: 45           	i32.eqz
+     628: 0d 00        	br_if   	0                       # 0: down to label14
+     62a: 20 05        	local.get	5
+     62c: 20 05        	local.get	5
+     62e: 28 02 14     	i32.load	20
+     631: 20 05        	local.get	5
+     633: 28 02 24     	i32.load	36
+     636: 41 0c        	i32.const	12
+     638: 6c           	i32.mul 
+     639: 6a           	i32.add 
+     63a: 28 02 00     	i32.load	0
+     63d: 36 02 0c     	i32.store	12
+     640: 20 05        	local.get	5
+     642: 28 02 0c     	i32.load	12
+     645: 21 06        	local.set	6
+     647: 20 05        	local.get	5
+     649: 41 80 80 80 80 00    	i32.const	0
+     64f: 20 06        	local.get	6
+     651: 41 02        	i32.const	2
+     653: 74           	i32.shl 
+     654: 6a           	i32.add 
+     655: 28 02 00     	i32.load	0
+     658: 36 02 08     	i32.store	8
+     65b: 20 05        	local.get	5
+     65d: 28 02 08     	i32.load	8
+     660: 21 07        	local.set	7
+     662: 20 05        	local.get	5
+     664: 20 05        	local.get	5
+     666: 28 02 28     	i32.load	40
+     669: 20 05        	local.get	5
+     66b: 28 02 24     	i32.load	36
+     66e: 20 05        	local.get	5
+     670: 28 02 20     	i32.load	32
+     673: 20 05        	local.get	5
+     675: 28 02 1c     	i32.load	28
+     678: 20 05        	local.get	5
+     67a: 28 02 18     	i32.load	24
+     67d: 20 07        	local.get	7
+     67f: 11 80 80 80 80 00 80 80 80 80 00     	call_indirect	 0
+     68a: 36 02 2c     	i32.store	44
+     68d: 0c 01        	br      	1                       # 1: down to label13
+     68f: 0b           	end
+     690: 20 05        	local.get	5
+     692: 20 05        	local.get	5
+     694: 28 02 28     	i32.load	40
+     697: 20 05        	local.get	5
+     699: 28 02 24     	i32.load	36
+     69c: 20 05        	local.get	5
+     69e: 28 02 20     	i32.load	32
+     6a1: 20 05        	local.get	5
+     6a3: 28 02 1c     	i32.load	28
+     6a6: 20 05        	local.get	5
+     6a8: 28 02 18     	i32.load	24
+     6ab: 10 81 80 80 80 00    	call	1
+     6b1: 36 02 2c     	i32.store	44
+     6b4: 0b           	end
+     6b5: 20 05        	local.get	5
+     6b7: 28 02 2c     	i32.load	44
+     6ba: 21 08        	local.set	8
+     6bc: 20 05        	local.get	5
+     6be: 41 30        	i32.const	48
+     6c0: 6a           	i32.add 
+     6c1: 24 80 80 80 80 00    	global.set	0
+     6c7: 20 08        	local.get	8
+     6c9: 0f           	return
+     6ca: 0b           	end
+
+000006cb <h_end>:
+        .local i32
+     6cf: 23 80 80 80 80 00    	global.get	0
+     6d5: 41 20        	i32.const	32
+     6d7: 6b           	i32.sub 
+     6d8: 21 05        	local.set	5
+     6da: 20 05        	local.get	5
+     6dc: 20 00        	local.get	0
+     6de: 36 02 1c     	i32.store	28
+     6e1: 20 05        	local.get	5
+     6e3: 20 01        	local.get	1
+     6e5: 36 02 18     	i32.store	24
+     6e8: 20 05        	local.get	5
+     6ea: 20 02        	local.get	2
+     6ec: 36 02 14     	i32.store	20
+     6ef: 20 05        	local.get	5
+     6f1: 20 03        	local.get	3
+     6f3: 36 02 10     	i32.store	16
+     6f6: 20 05        	local.get	5
+     6f8: 20 04        	local.get	4
+     6fa: 36 02 0c     	i32.store	12
+     6fd: 20 05        	local.get	5
+     6ff: 20 05        	local.get	5
+     701: 28 02 1c     	i32.load	28
+     704: 28 02 14     	i32.load	20
+     707: 36 02 08     	i32.store	8
+     70a: 20 05        	local.get	5
+     70c: 28 02 14     	i32.load	20
+     70f: 20 05        	local.get	5
+     711: 28 02 08     	i32.load	8
+     714: 6b           	i32.sub 
+     715: 0f           	return
+     716: 0b           	end
+
+00000717 <vm_match>:
+        .local i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32
+     71c: 23 80 80 80 80 00    	global.get	0
+     722: 41 f0 00     	i32.const	112
+     725: 6b           	i32.sub 
+     726: 21 0c        	local.set	12
+     728: 20 0c        	local.get	12
+     72a: 24 80 80 80 80 00    	global.set	0
+     730: 20 0c        	local.get	12
+     732: 20 00        	local.get	0
+     734: 36 02 68     	i32.store	104
+     737: 20 0c        	local.get	12
+     739: 20 01        	local.get	1
+     73b: 36 02 64     	i32.store	100
+     73e: 20 0c        	local.get	12
+     740: 20 02        	local.get	2
+     742: 36 02 60     	i32.store	96
+     745: 20 0c        	local.get	12
+     747: 20 03        	local.get	3
+     749: 36 02 5c     	i32.store	92
+     74c: 20 0c        	local.get	12
+     74e: 20 04        	local.get	4
+     750: 36 02 58     	i32.store	88
+     753: 20 0c        	local.get	12
+     755: 20 05        	local.get	5
+     757: 36 02 54     	i32.store	84
+     75a: 20 0c        	local.get	12
+     75c: 20 06        	local.get	6
+     75e: 36 02 50     	i32.store	80
+     761: 20 0c        	local.get	12
+     763: 20 07        	local.get	7
+     765: 36 02 4c     	i32.store	76
+     768: 20 0c        	local.get	12
+     76a: 20 08        	local.get	8
+     76c: 36 02 48     	i32.store	72
+     76f: 20 0c        	local.get	12
+     771: 20 09        	local.get	9
+     773: 36 02 44     	i32.store	68
+     776: 20 0c        	local.get	12
+     778: 20 0a        	local.get	10
+     77a: 36 02 40     	i32.store	64
+     77d: 20 0c        	local.get	12
+     77f: 20 0b        	local.get	11
+     781: 36 02 3c     	i32.store	60
+     784: 20 0c        	local.get	12
+     786: 20 0c        	local.get	12
+     788: 28 02 68     	i32.load	104
+     78b: 36 02 18     	i32.store	24
+     78e: 20 0c        	local.get	12
+     790: 20 0c        	local.get	12
+     792: 28 02 64     	i32.load	100
+     795: 36 02 1c     	i32.store	28
+     798: 20 0c        	local.get	12
+     79a: 20 0c        	local.get	12
+     79c: 28 02 60     	i32.load	96
+     79f: 36 02 20     	i32.store	32
+     7a2: 20 0c        	local.get	12
+     7a4: 20 0c        	local.get	12
+     7a6: 28 02 58     	i32.load	88
+     7a9: 36 02 24     	i32.store	36
+     7ac: 20 0c        	local.get	12
+     7ae: 20 0c        	local.get	12
+     7b0: 28 02 54     	i32.load	84
+     7b3: 36 02 28     	i32.store	40
+     7b6: 20 0c        	local.get	12
+     7b8: 20 0c        	local.get	12
+     7ba: 28 02 50     	i32.load	80
+     7bd: 36 02 2c     	i32.store	44
+     7c0: 20 0c        	local.get	12
+     7c2: 20 0c        	local.get	12
+     7c4: 28 02 44     	i32.load	68
+     7c7: 36 02 30     	i32.store	48
+     7ca: 20 0c        	local.get	12
+     7cc: 20 0c        	local.get	12
+     7ce: 28 02 40     	i32.load	64
+     7d1: 36 02 34     	i32.store	52
+     7d4: 20 0c        	local.get	12
+     7d6: 20 0c        	local.get	12
+     7d8: 28 02 3c     	i32.load	60
+     7db: 36 02 38     	i32.store	56
+     7de: 20 0c        	local.get	12
+     7e0: 28 02 64     	i32.load	100
+     7e3: 21 0d        	local.set	13
+     7e5: 02 40        	block   	
+     7e7: 02 40        	block   	
+     7e9: 41 00        	i32.const	0
+     7eb: 20 0d        	local.get	13
+     7ed: 48           	i32.lt_s
+     7ee: 41 01        	i32.const	1
+     7f0: 71           	i32.and 
+     7f1: 45           	i32.eqz
+     7f2: 0d 00        	br_if   	0                       # 0: down to label16
+     7f4: 20 0c        	local.get	12
+     7f6: 20 0c        	local.get	12
+     7f8: 28 02 68     	i32.load	104
+     7fb: 28 02 00     	i32.load	0
+     7fe: 36 02 14     	i32.store	20
+     801: 20 0c        	local.get	12
+     803: 28 02 14     	i32.load	20
+     806: 21 0e        	local.set	14
+     808: 20 0c        	local.get	12
+     80a: 41 80 80 80 80 00    	i32.const	0
+     810: 20 0e        	local.get	14
+     812: 41 02        	i32.const	2
+     814: 74           	i32.shl 
+     815: 6a           	i32.add 
+     816: 28 02 00     	i32.load	0
+     819: 36 02 10     	i32.store	16
+     81c: 20 0c        	local.get	12
+     81e: 28 02 10     	i32.load	16
+     821: 21 0f        	local.set	15
+     823: 20 0c        	local.get	12
+     825: 28 02 50     	i32.load	80
+     828: 21 10        	local.set	16
+     82a: 20 0c        	local.get	12
+     82c: 41 18        	i32.const	24
+     82e: 6a           	i32.add 
+     82f: 21 11        	local.set	17
+     831: 41 00        	i32.const	0
+     833: 21 12        	local.set	18
+     835: 20 0c        	local.get	12
+     837: 20 11        	local.get	17
+     839: 20 12        	local.get	18
+     83b: 20 10        	local.get	16
+     83d: 20 12        	local.get	18
+     83f: 20 12        	local.get	18
+     841: 20 0f        	local.get	15
+     843: 11 80 80 80 80 00 80 80 80 80 00     	call_indirect	 0
+     84e: 36 02 0c     	i32.store	12
+     851: 20 0c        	local.get	12
+     853: 20 0c        	local.get	12
+     855: 28 02 0c     	i32.load	12
+     858: 36 02 6c     	i32.store	108
+     85b: 0c 01        	br      	1                       # 1: down to label15
+     85d: 0b           	end
+     85e: 20 0c        	local.get	12
+     860: 28 02 50     	i32.load	80
+     863: 21 13        	local.set	19
+     865: 20 0c        	local.get	12
+     867: 41 18        	i32.const	24
+     869: 6a           	i32.add 
+     86a: 21 14        	local.set	20
+     86c: 41 00        	i32.const	0
+     86e: 21 15        	local.set	21
+     870: 20 0c        	local.get	12
+     872: 20 14        	local.get	20
+     874: 20 15        	local.get	21
+     876: 20 13        	local.get	19
+     878: 20 15        	local.get	21
+     87a: 20 15        	local.get	21
+     87c: 10 81 80 80 80 00    	call	1
+     882: 36 02 0c     	i32.store	12
+     885: 20 0c        	local.get	12
+     887: 20 0c        	local.get	12
+     889: 28 02 0c     	i32.load	12
+     88c: 36 02 6c     	i32.store	108
+     88f: 0b           	end
+     890: 20 0c        	local.get	12
+     892: 28 02 6c     	i32.load	108
+     895: 21 16        	local.set	22
+     897: 20 0c        	local.get	12
+     899: 41 f0 00     	i32.const	112
+     89c: 6a           	i32.add 
+     89d: 24 80 80 80 80 00    	global.set	0
+     8a3: 20 16        	local.get	22
+     8a5: 0f           	return
+     8a6: 0b           	end

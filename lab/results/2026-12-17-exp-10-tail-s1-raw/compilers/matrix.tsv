@@ -1,0 +1,22 @@
+cell	role	guaranteed	build	h_step_calls	h_step_ijmp	h_jump_calls	h_jump_ijmp	run_exit	run_ms	note
+ccomp-O	cell	0	0	0	1	0	1	0	139	
+ccomp-O0	cell	0	0	1	0	1	0	139	1129	
+gcc13-O0	cell	0	0	1	0	1	0	139	1131	
+gcc15-O0	cell	1	0	0	1	0	1	0	287	
+clang23-O0	cell	1	0	0	1	0	1	0	602	
+gcc13-O1	cell	0	0	1	0	1	0	139	1130	
+gcc15-O1	cell	1	0	0	1	0	1	0	144	
+clang23-O1	cell	1	0	0	1	0	1	0	158	
+gcc13-O2	cell	0	0	0	1	0	1	0	152	
+gcc15-O2	cell	1	0	0	1	0	1	0	150	
+clang23-O2	cell	1	0	0	1	0	1	0	163	
+gcc13-O3	cell	0	0	0	1	0	1	0	148	
+gcc15-O3	cell	1	0	0	1	0	1	0	138	
+clang23-O3	cell	1	0	0	1	0	1	0	162	
+emcc-O0	cell	0	0	1	0	1	0	1	58	emscripten stack overflow (linear-memory stack)
+emcc-O0-tailcall	cell	1	0	0	1	0	1	0	1944	
+emcc-O2	cell	0	0	1	0	1	0	1	55	RangeError: Maximum call stack size exceeded
+emcc-O2-tailcall	cell	1	0	0	1	0	1	0	1077	
+ctl-gcc13-O2-nosibcall	control	0	0	1	0	1	0	139	1130	
+ctl-ccomp-O-notailcalls	control	0	0	1	0	1	0	139	1130	
+ctl-emcc-O2-plain	control	0	0	1	0	1	0	1	59	RangeError: Maximum call stack size exceeded

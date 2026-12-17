@@ -1,0 +1,22 @@
+cell	role	guaranteed	build	h_step_calls	h_step_ijmp	h_jump_calls	h_jump_ijmp	run_exit	run_ms	note
+ccomp-O	cell	0	0	0	1	0	1	0	152	
+ccomp-O0	cell	0	0	1	0	1	0	139	1128	
+gcc13-O0	cell	0	0	1	0	1	0	139	1127	
+gcc15-O0	cell	1	0	0	1	0	1	0	290	
+clang23-O0	cell	1	0	0	1	0	1	0	602	
+gcc13-O1	cell	0	0	1	0	1	0	139	1126	
+gcc15-O1	cell	1	0	0	1	0	1	0	144	
+clang23-O1	cell	1	0	0	1	0	1	0	157	
+gcc13-O2	cell	0	0	0	1	0	1	0	150	
+gcc15-O2	cell	1	0	0	1	0	1	0	150	
+clang23-O2	cell	1	0	0	1	0	1	0	163	
+gcc13-O3	cell	0	0	0	1	0	1	0	149	
+gcc15-O3	cell	1	0	0	1	0	1	0	152	
+clang23-O3	cell	1	0	0	1	0	1	0	148	
+emcc-O0	cell	0	0	1	0	1	0	1	57	
+emcc-O0-tailcall	cell	1	0	0	1	0	1	0	1949	
+emcc-O2	cell	0	0	0	0	0	0	0	301	
+emcc-O2-tailcall	cell	1	0	0	1	0	1	0	1063	
+ctl-gcc13-O2-nosibcall	control	0	0	1	0	1	0	139	1128	
+ctl-ccomp-O-notailcalls	control	0	0	1	0	1	0	139	1129	
+ctl-emcc-O2-plain	control	0	0	0	0	0	0	0	298	

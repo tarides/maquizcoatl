@@ -1,0 +1,89 @@
+
+clang23-O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_step>:
+   0:	test   %ecx,%ecx
+   2:	je     25 <h_step+0x25>
+   4:	mov    (%rdi),%rax
+   7:	movslq %esi,%r8
+   a:	add    0x4(%rax,%r8,8),%edx
+   f:	dec    %ecx
+  11:	lea    0x1(%r8),%esi
+  15:	movslq 0x8(%rax,%r8,8),%rax
+  1a:	lea    0x0(%rip),%r8        # 21 <h_step+0x21>
+  21:	jmp    *(%r8,%rax,8)
+  25:	mov    %edx,%eax
+  27:	ret
+  28:	nopl   0x0(%rax,%rax,1)
+
+0000000000000030 <h_jump>:
+  30:	test   %ecx,%ecx
+  32:	je     50 <h_jump+0x20>
+  34:	dec    %ecx
+  36:	mov    (%rdi),%rax
+  39:	movslq %esi,%rsi
+  3c:	movslq 0x4(%rax,%rsi,8),%rsi
+  41:	movslq (%rax,%rsi,8),%rax
+  45:	lea    0x0(%rip),%r8        # 4c <h_jump+0x1c>
+  4c:	jmp    *(%r8,%rax,8)
+  50:	mov    %edx,%eax
+  52:	ret
+  53:	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+
+0000000000000060 <run>:
+  60:	sub    $0x18,%rsp
+  64:	mov    %edx,%ecx
+  66:	mov    %rdi,0x8(%rsp)
+  6b:	mov    %esi,0x10(%rsp)
+  6f:	cmpl   $0x0,(%rdi)
+  72:	je     8d <run+0x2d>
+  74:	test   %ecx,%ecx
+  76:	je     b0 <run+0x50>
+  78:	dec    %ecx
+  7a:	movslq 0x4(%rdi),%rsi
+  7e:	cmpl   $0x0,(%rdi,%rsi,8)
+  82:	je     b7 <run+0x57>
+  84:	lea    0x8(%rsp),%rdi
+  89:	xor    %edx,%edx
+  8b:	jmp    a6 <run+0x46>
+  8d:	test   %ecx,%ecx
+  8f:	je     b0 <run+0x50>
+  91:	dec    %ecx
+  93:	mov    0x4(%rdi),%edx
+  96:	cmpl   $0x0,0x8(%rdi)
+  9a:	je     c0 <run+0x60>
+  9c:	lea    0x8(%rsp),%rdi
+  a1:	mov    $0x1,%esi
+  a6:	call   ab <run+0x4b>
+  ab:	add    $0x18,%rsp
+  af:	ret
+  b0:	xor    %eax,%eax
+  b2:	add    $0x18,%rsp
+  b6:	ret
+  b7:	lea    0x8(%rsp),%rdi
+  bc:	xor    %edx,%edx
+  be:	jmp    ca <run+0x6a>
+  c0:	lea    0x8(%rsp),%rdi
+  c5:	mov    $0x1,%esi
+  ca:	call   cf <run+0x6f>
+  cf:	add    $0x18,%rsp
+  d3:	ret
+  d4:	data16 data16 cs nopw 0x0(%rax,%rax,1)
+
+00000000000000e0 <main>:
+  e0:	sub    $0x18,%rsp
+  e4:	movaps 0x0(%rip),%xmm0        # eb <main+0xb>
+  eb:	movaps %xmm0,(%rsp)
+  ef:	mov    %rsp,%rdi
+  f2:	mov    $0x2,%esi
+  f7:	mov    $0x5f5e100,%edx
+  fc:	call   101 <main+0x21>
+ 101:	xor    %ecx,%ecx
+ 103:	cmp    $0x2faf080,%eax
+ 108:	setne  %cl
+ 10b:	mov    %ecx,%eax
+ 10d:	add    $0x18,%rsp
+ 111:	ret

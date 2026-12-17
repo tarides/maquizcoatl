@@ -1,0 +1,87 @@
+
+gcc15-O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_step>:
+   0:	endbr64
+   4:	test   %ecx,%ecx
+   6:	je     30 <h_step+0x30>
+   8:	mov    (%rdi),%rax
+   b:	movslq %esi,%r8
+   e:	sub    $0x1,%ecx
+  11:	add    $0x1,%esi
+  14:	add    0x4(%rax,%r8,8),%edx
+  19:	movslq 0x8(%rax,%r8,8),%r8
+  1e:	lea    0x0(%rip),%rax        # 25 <h_step+0x25>
+  25:	jmp    *(%rax,%r8,8)
+  29:	nopl   0x0(%rax)
+  30:	mov    %edx,%eax
+  32:	ret
+  33:	data16 cs nopw 0x0(%rax,%rax,1)
+  3e:	xchg   %ax,%ax
+
+0000000000000040 <h_jump>:
+  40:	endbr64
+  44:	test   %ecx,%ecx
+  46:	je     70 <h_jump+0x30>
+  48:	mov    (%rdi),%rax
+  4b:	movslq %esi,%rsi
+  4e:	sub    $0x1,%ecx
+  51:	movslq 0x4(%rax,%rsi,8),%r8
+  56:	mov    %r8,%rsi
+  59:	movslq (%rax,%r8,8),%r8
+  5d:	lea    0x0(%rip),%rax        # 64 <h_jump+0x24>
+  64:	jmp    *(%rax,%r8,8)
+  68:	nopl   0x0(%rax,%rax,1)
+  70:	mov    %edx,%eax
+  72:	ret
+  73:	data16 cs nopw 0x0(%rax,%rax,1)
+  7e:	xchg   %ax,%ax
+
+0000000000000080 <run>:
+  80:	endbr64
+  84:	sub    $0x28,%rsp
+  88:	movslq (%rdi),%r8
+  8b:	mov    %edx,%ecx
+  8d:	xor    %edx,%edx
+  8f:	mov    %fs:0x28,%rax
+  98:	mov    %rax,0x18(%rsp)
+  9d:	xor    %eax,%eax
+  9f:	lea    0x0(%rip),%rax        # a6 <run+0x26>
+  a6:	mov    %rdi,(%rsp)
+  aa:	mov    %rsp,%rdi
+  ad:	mov    %esi,0x8(%rsp)
+  b1:	xor    %esi,%esi
+  b3:	call   *(%rax,%r8,8)
+  b7:	mov    0x18(%rsp),%rdx
+  bc:	sub    %fs:0x28,%rdx
+  c5:	jne    cc <run+0x4c>
+  c7:	add    $0x28,%rsp
+  cb:	ret
+  cc:	call   d1 <run+0x51>
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	endbr64
+   4:	sub    $0x28,%rsp
+   8:	mov    $0x5f5e100,%edx
+   d:	mov    $0x2,%esi
+  12:	movdqa 0x0(%rip),%xmm0        # 1a <main+0x1a>
+  1a:	mov    %fs:0x28,%rax
+  23:	mov    %rax,0x18(%rsp)
+  28:	xor    %eax,%eax
+  2a:	mov    %rsp,%rdi
+  2d:	movaps %xmm0,(%rsp)
+  31:	call   36 <main+0x36>
+  36:	cmp    $0x2faf080,%eax
+  3b:	setne  %al
+  3e:	mov    0x18(%rsp),%rdx
+  43:	sub    %fs:0x28,%rdx
+  4c:	jne    56 <main+0x56>
+  4e:	movzbl %al,%eax
+  51:	add    $0x28,%rsp
+  55:	ret
+  56:	call   5b <h_jump+0x1b>

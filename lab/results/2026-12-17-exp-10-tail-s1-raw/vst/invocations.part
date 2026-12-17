@@ -1,0 +1,38 @@
+s1	vst-probe	2026-12-17T09:12:57Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/ProbeSpec.v	bd7bb24939acd3598f9ab74555c12b9d7001a4dd41c82428f1b3f0e8ddadd3f8	1	1 s
+s1	vst-probe	2026-12-17T09:13:04Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/ProbeSpec.v	69df79865702e1298d8d4cf5961d23c7a4fc5988c27dec37346d5da3968bc3f0	1	1 s; ListNotations
+s1	vst-probe	2026-12-17T09:13:21Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/ProbeSpec.v	35f15c692289b95f8be8e88db3d81d3aecf95cdf44ffa7cec0c6658e5b429ad1	0	1 s; wf_prog_code by Zlength rewrite
+s1	vst-probe	2026-12-17T09:13:46Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	2469ae7ff6c210929fc1be7985b2a7d418cf75c36cbe4d4e1a55990d5f63a752	1	3 s; specs and body_h_step, first attempt
+s1	vst-probe	2026-12-17T09:13:59Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	e6d50e60b47ad4f2ad9f6244095f274ec8022cb02ec99b272f2de4b356b9cac1	1	4 s; hypothesis names
+s1	vst-probe	2026-12-17T09:14:10Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	3441050f510d26e500fa1c47c00d0ad1c23977f9cd869c7dacafca5ad4b11f74	1	4 s; fuel = 0 branch closed by entailer
+s1	vst-probe	2026-12-17T09:14:26Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	28020c92df0ed10fc7e4fa753ea56ff44acac38661aacf46224dbe4f99f0cad7	1	5 s; fuel = 0 branch closed by forward
+s1	vst-probe	2026-12-17T09:14:39Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	62fcb38821e0dccaf97ef1f726508386c98178011ed61eaa59e689f180c59602	1	5 s; length bound
+s1	vst-probe	2026-12-17T09:14:56Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	9d35f110a2c3663d7bcf83dfa49d9bbc9deca81bad1478f02a8a158dcf2a1427	0	5 s; goal after the first loads
+s1	vst-probe	2026-12-17T09:15:24Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	557d20f6a04e76717857f158675dce254acfd4fa728a43cb6511a9fceea883ed	1	7 s; op_rep_fst/snd rewrite lemmas
+s1	vst-probe	2026-12-17T09:15:53Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	d59c06f76b57468742760c11da42e12951d24506049b9e6d25dcc723a5864dc8	1	7 s; specs unfolded
+s1	vst-probe	2026-12-17T09:16:49Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	19af98522ff7d23c34bc8d744f65b1bd711f6c5322d4523deeb785dca3c0e461	1	7 s; forget gv of handlers in side goals and calls
+s1	vst-probe	2026-12-17T09:17:05Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	c3d004d4f6512b2d572488a1f7e32f34660afc78ca5a6904c772adfd2c96fa9a	0	7 s; goal of the table-load side condition
+s1	vst-probe	2026-12-17T09:17:40Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	6912ca7a0376371efcbf54d1c6403994898e2ba5e57647ba995a1ef83b6527b6	1	7 s; isptr facts for the table entries
+s1	vst-probe	2026-12-17T09:17:59Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	164488aac9801e9b0ba637c808dc1604d96c0dfa740d5967f73948e54cf29a9f	1	7 s; replace instead of change before make_func_ptr
+s1	vst-probe	2026-12-17T09:18:28Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	54113454ef160c9f383eda56ae50ea9b8d2a6ce25e61b19d3f21b729e1e196b6	1	8 s; subscript typecheck goal
+s1	vst-probe	2026-12-17T09:18:44Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	4885e2f2f543e3925257c6980e0ff478fa7ea281d84ab38560243d7c24273d79	1	7 s; forget in subscript goal
+s1	vst-probe	2026-12-17T09:19:02Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	2318492ce3666b5430b968fe8402c418a97c518387df3095a0bc20f29e261f29	1	8 s; function_pointers before start_function
+s1	vst-probe	2026-12-17T09:19:20Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	daaa3d00e5747d8489fd1acbae2778f5640b66d9ccd301a77200b0779e0503fc	1	10 s; one side goal for the table load
+s1	vst-probe	2026-12-17T09:19:39Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	fcaf67f5d6573119b192627d1e4832887c02c936308e9bba50939f86c7b7db2b	1	11 s; goals left after the first call branch
+s1	vst-probe	2026-12-17T09:19:58Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	50318d6f96636110946e56aaca978e8f045995b45bac9d48f69672a9966f7a43	0	11 s; goals left after the first call branch
+s1	vst-probe	2026-12-17T09:20:34Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	f2d4dd07fc521c2a3ef81204593c25b263d5e8a1a17ffeec86b79e4d0398c2b2	0	14 s; drop func_ptr before return
+s1	vst-probe	2026-12-17T09:21:40Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/verif_probe.v	11a37a5f56ec146ce71f6f1fb4ac29c9a212b75775aebe11a8f7432d70d5872b	0	33 s; body_h_jump and body_run, first attempt
+s1	vst-probe	2026-12-17T09:22:13Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	b5ce01213ede85e32431a30f2a836b2c4a4af8f4d1b7bd091da014b40f64084c	0	33 s; main after start_function
+s1	vst-probe	2026-12-17T09:23:55Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	bb1a075133fac0e141d2af52ed716547d66e5b00e14f3464848aa83bf30a8d3c	1	33 s; table_init exploration
+s1	vst-probe	2026-12-17T09:24:51Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	35d8868ffd8866f83cf2e0b98101fd307e897bf3171dd844d7b236b654765a46	1	33 s; table_init: alignment, goal after split
+s1	vst-probe	2026-12-17T09:25:33Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	52bc74af356af88e74e3d0e94a722dbaf86a586e07942cab3feee523f888f6bb	0	33 s; table_init: alignment goal
+s1	vst-probe	2026-12-17T09:26:29Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	9317042cf22dfca52bcc9512e9d6787e6316e487e35fc30901f3d01b80725178	0	33 s; table_init: singleton and mapsto
+s1	vst-probe	2026-12-17T09:27:21Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	04c930725124607d06f65a19db23b98998974859f592333d6135d7b7b3f4413a	0	33 s; table_init closed
+s1	vst-probe	2026-12-17T09:28:15Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	5446d6c93e2e1fe88e56a47ec245540d15a53634fbe663357289fb53a284731b	1	33 s; main: table, stores
+s1	vst-probe	2026-12-17T09:28:57Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	b020330bd33a05a5dc0c89f4f135bc31b1819286d0f7a70d5aea6a225e31f93c	1	33 s; main: table, stores
+s1	vst-probe	2026-12-17T09:29:42Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	3e2bad066fd0c4b129e29a72cbc2bc7338e6574f84e812cfeadf2d873412fd25	0	36 s; main: drop func_ptr, table, stores
+s1	vst-probe	2026-12-17T09:30:38Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	16d399291c8020b0b0d3d844334f6b3a4881f41d08f31bd66c64169f0be3acee	1	36 s; main to the end, prog_correct
+s1	vst-probe	2026-12-17T09:31:21Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	1abb1edb5834db154b3086e365d73cdb34b15f9ca5b5562f8269ceb82bb75efb	1	37 s; main: data restated by entailer
+s1	vst-probe	2026-12-17T09:32:05Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	2ad5e0ec703d674f633ceb6b0a97799d44561b4951b15aa6a292b354bc5f22ea	1	37 s; main: call side goal
+s1	vst-probe	2026-12-17T09:32:51Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	f86d35f9ff0f0e3065962c42090db69c175e8d230a59c09975c491d7f5ef5f4d	1	37 s; main: wf side goal, if
+s1	vst-probe	2026-12-17T09:33:37Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	5878a0ca7e1c1652240e997d675a9de596dc8ff38120a68e1d8fdb81ca840891	1	37 s; main: return 0 branch
+s1	vst-probe	2026-12-17T09:34:28Z	rocq compile (vst switch)	lab/10-tail-call-dispatch/vst/explore.v	86f81da70ddfa0c7965e7261f3786eaa2d51f9a42a13d458509d23aff1c62340	0	46 s; NullExtension.Espec; main and prog_correct

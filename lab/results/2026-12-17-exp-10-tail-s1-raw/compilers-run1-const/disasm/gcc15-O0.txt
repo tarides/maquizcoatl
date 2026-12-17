@@ -1,0 +1,160 @@
+
+gcc15-O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_step>:
+   0:	endbr64
+   4:	push   %rbp
+   5:	mov    %rsp,%rbp
+   8:	mov    %esi,%eax
+   a:	mov    %edx,%esi
+   c:	mov    %ecx,%edx
+   e:	test   %edx,%edx
+  10:	jne    16 <h_step+0x16>
+  12:	mov    %esi,%eax
+  14:	jmp    82 <h_step+0x82>
+  16:	sub    $0x1,%edx
+  19:	mov    (%rdi),%rcx
+  1c:	mov    %rcx,-0x10(%rbp)
+  20:	movslq %eax,%rcx
+  23:	lea    0x0(,%rcx,8),%r8
+  2b:	mov    -0x10(%rbp),%rcx
+  2f:	add    %r8,%rcx
+  32:	mov    0x4(%rcx),%ecx
+  35:	mov    %ecx,-0x18(%rbp)
+  38:	mov    -0x18(%rbp),%ecx
+  3b:	add    %ecx,%esi
+  3d:	add    $0x1,%eax
+  40:	movslq %eax,%rcx
+  43:	lea    0x0(,%rcx,8),%r8
+  4b:	mov    -0x10(%rbp),%rcx
+  4f:	add    %r8,%rcx
+  52:	mov    (%rcx),%ecx
+  54:	mov    %ecx,-0x14(%rbp)
+  57:	mov    -0x14(%rbp),%ecx
+  5a:	movslq %ecx,%rcx
+  5d:	lea    0x0(,%rcx,8),%r8
+  65:	lea    0x0(%rip),%rcx        # 6c <h_step+0x6c>
+  6c:	mov    (%r8,%rcx,1),%rcx
+  70:	mov    %rcx,-0x8(%rbp)
+  74:	mov    -0x8(%rbp),%r8
+  78:	mov    %edx,%ecx
+  7a:	mov    %esi,%edx
+  7c:	mov    %eax,%esi
+  7e:	pop    %rbp
+  7f:	jmp    *%r8
+  82:	pop    %rbp
+  83:	ret
+
+0000000000000084 <h_jump>:
+  84:	endbr64
+  88:	push   %rbp
+  89:	mov    %rsp,%rbp
+  8c:	mov    %esi,%eax
+  8e:	mov    %edx,%esi
+  90:	mov    %ecx,%edx
+  92:	test   %edx,%edx
+  94:	jne    9a <h_jump+0x16>
+  96:	mov    %esi,%eax
+  98:	jmp    fa <h_jump+0x76>
+  9a:	sub    $0x1,%edx
+  9d:	mov    (%rdi),%rcx
+  a0:	mov    %rcx,-0x10(%rbp)
+  a4:	cltq
+  a6:	lea    0x0(,%rax,8),%rcx
+  ae:	mov    -0x10(%rbp),%rax
+  b2:	add    %rcx,%rax
+  b5:	mov    0x4(%rax),%eax
+  b8:	movslq %eax,%rcx
+  bb:	lea    0x0(,%rcx,8),%r8
+  c3:	mov    -0x10(%rbp),%rcx
+  c7:	add    %r8,%rcx
+  ca:	mov    (%rcx),%ecx
+  cc:	mov    %ecx,-0x14(%rbp)
+  cf:	mov    -0x14(%rbp),%ecx
+  d2:	movslq %ecx,%rcx
+  d5:	lea    0x0(,%rcx,8),%r8
+  dd:	lea    0x0(%rip),%rcx        # e4 <h_jump+0x60>
+  e4:	mov    (%r8,%rcx,1),%rcx
+  e8:	mov    %rcx,-0x8(%rbp)
+  ec:	mov    -0x8(%rbp),%r8
+  f0:	mov    %edx,%ecx
+  f2:	mov    %esi,%edx
+  f4:	mov    %eax,%esi
+  f6:	pop    %rbp
+  f7:	jmp    *%r8
+  fa:	pop    %rbp
+  fb:	ret
+
+00000000000000fc <run>:
+  fc:	endbr64
+ 100:	push   %rbp
+ 101:	mov    %rsp,%rbp
+ 104:	sub    $0x40,%rsp
+ 108:	mov    %rdi,-0x38(%rbp)
+ 10c:	mov    %esi,-0x3c(%rbp)
+ 10f:	mov    %edx,-0x40(%rbp)
+ 112:	mov    %fs:0x28,%rax
+ 11b:	mov    %rax,-0x8(%rbp)
+ 11f:	xor    %eax,%eax
+ 121:	mov    -0x38(%rbp),%rax
+ 125:	mov    %rax,-0x20(%rbp)
+ 129:	mov    -0x3c(%rbp),%eax
+ 12c:	mov    %eax,-0x18(%rbp)
+ 12f:	mov    -0x38(%rbp),%rax
+ 133:	mov    (%rax),%eax
+ 135:	mov    %eax,-0x30(%rbp)
+ 138:	mov    -0x30(%rbp),%eax
+ 13b:	cltq
+ 13d:	lea    0x0(,%rax,8),%rdx
+ 145:	lea    0x0(%rip),%rax        # 14c <run+0x50>
+ 14c:	mov    (%rdx,%rax,1),%rax
+ 150:	mov    %rax,-0x28(%rbp)
+ 154:	mov    -0x40(%rbp),%edx
+ 157:	lea    -0x20(%rbp),%rax
+ 15b:	mov    -0x28(%rbp),%r8
+ 15f:	mov    %edx,%ecx
+ 161:	mov    $0x0,%edx
+ 166:	mov    $0x0,%esi
+ 16b:	mov    %rax,%rdi
+ 16e:	call   *%r8
+ 171:	mov    %eax,-0x2c(%rbp)
+ 174:	mov    -0x2c(%rbp),%eax
+ 177:	mov    -0x8(%rbp),%rdx
+ 17b:	sub    %fs:0x28,%rdx
+ 184:	je     18b <run+0x8f>
+ 186:	call   18b <run+0x8f>
+ 18b:	leave
+ 18c:	ret
+
+000000000000018d <main>:
+ 18d:	endbr64
+ 191:	push   %rbp
+ 192:	mov    %rsp,%rbp
+ 195:	sub    $0x30,%rsp
+ 199:	mov    %fs:0x28,%rax
+ 1a2:	mov    %rax,-0x8(%rbp)
+ 1a6:	xor    %eax,%eax
+ 1a8:	movl   $0x0,-0x20(%rbp)
+ 1af:	movl   $0x1,-0x1c(%rbp)
+ 1b6:	movl   $0x1,-0x18(%rbp)
+ 1bd:	movl   $0x0,-0x14(%rbp)
+ 1c4:	lea    -0x20(%rbp),%rax
+ 1c8:	mov    $0x5f5e100,%edx
+ 1cd:	mov    $0x2,%esi
+ 1d2:	mov    %rax,%rdi
+ 1d5:	call   1da <main+0x4d>
+ 1da:	mov    %eax,-0x24(%rbp)
+ 1dd:	cmpl   $0x2faf080,-0x24(%rbp)
+ 1e4:	jne    1ed <main+0x60>
+ 1e6:	mov    $0x0,%eax
+ 1eb:	jmp    1f2 <main+0x65>
+ 1ed:	mov    $0x1,%eax
+ 1f2:	mov    -0x8(%rbp),%rdx
+ 1f6:	sub    %fs:0x28,%rdx
+ 1ff:	je     206 <main+0x79>
+ 201:	call   206 <main+0x79>
+ 206:	leave
+ 207:	ret

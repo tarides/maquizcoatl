@@ -1,0 +1,83 @@
+
+gcc15-O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_step>:
+   0:	endbr64
+   4:	test   %ecx,%ecx
+   6:	je     2b <h_step+0x2b>
+   8:	mov    (%rdi),%r8
+   b:	movslq %esi,%r9
+   e:	sub    $0x1,%ecx
+  11:	add    0x4(%r8,%r9,8),%edx
+  16:	add    $0x1,%esi
+  19:	movslq 0x8(%r8,%r9,8),%r8
+  1e:	lea    0x0(%rip),%rax        # 25 <h_step+0x25>
+  25:	mov    (%rax,%r8,8),%rax
+  29:	jmp    *%rax
+  2b:	mov    %edx,%eax
+  2d:	ret
+
+000000000000002e <h_jump>:
+  2e:	endbr64
+  32:	test   %ecx,%ecx
+  34:	je     57 <h_jump+0x29>
+  36:	mov    (%rdi),%rax
+  39:	movslq %esi,%rsi
+  3c:	mov    0x4(%rax,%rsi,8),%esi
+  40:	sub    $0x1,%ecx
+  43:	movslq %esi,%r8
+  46:	movslq (%rax,%r8,8),%r8
+  4a:	lea    0x0(%rip),%rax        # 51 <h_jump+0x23>
+  51:	mov    (%rax,%r8,8),%rax
+  55:	jmp    *%rax
+  57:	mov    %edx,%eax
+  59:	ret
+
+000000000000005a <run>:
+  5a:	endbr64
+  5e:	sub    $0x28,%rsp
+  62:	mov    %edx,%ecx
+  64:	mov    %fs:0x28,%rax
+  6d:	mov    %rax,0x18(%rsp)
+  72:	xor    %eax,%eax
+  74:	mov    %rdi,(%rsp)
+  78:	mov    %esi,0x8(%rsp)
+  7c:	movslq (%rdi),%r8
+  7f:	mov    $0x0,%edx
+  84:	mov    $0x0,%esi
+  89:	mov    %rsp,%rdi
+  8c:	lea    0x0(%rip),%rax        # 93 <run+0x39>
+  93:	call   *(%rax,%r8,8)
+  97:	mov    0x18(%rsp),%rdx
+  9c:	sub    %fs:0x28,%rdx
+  a5:	jne    ac <run+0x52>
+  a7:	add    $0x28,%rsp
+  ab:	ret
+  ac:	call   b1 <main>
+
+00000000000000b1 <main>:
+  b1:	endbr64
+  b5:	sub    $0x28,%rsp
+  b9:	mov    %fs:0x28,%rax
+  c2:	mov    %rax,0x18(%rsp)
+  c7:	xor    %eax,%eax
+  c9:	movl   $0x0,(%rsp)
+  d0:	movl   $0x1,0x4(%rsp)
+  d8:	movl   $0x1,0x8(%rsp)
+  e0:	movl   $0x0,0xc(%rsp)
+  e8:	mov    %rsp,%rdi
+  eb:	mov    $0x5f5e100,%edx
+  f0:	mov    $0x2,%esi
+  f5:	call   fa <main+0x49>
+  fa:	cmp    $0x2faf080,%eax
+  ff:	setne  %al
+ 102:	mov    0x18(%rsp),%rdx
+ 107:	sub    %fs:0x28,%rdx
+ 110:	jne    11a <main+0x69>
+ 112:	movzbl %al,%eax
+ 115:	add    $0x28,%rsp
+ 119:	ret
+ 11a:	call   11f <main+0x6e>

@@ -1,0 +1,88 @@
+
+gcc13-O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_step>:
+   0:	endbr64
+   4:	mov    %edx,%eax
+   6:	test   %ecx,%ecx
+   8:	je     34 <h_step+0x34>
+   a:	sub    $0x8,%rsp
+   e:	mov    (%rdi),%rax
+  11:	movslq %esi,%r8
+  14:	sub    $0x1,%ecx
+  17:	add    0x4(%rax,%r8,8),%edx
+  1c:	add    $0x1,%esi
+  1f:	movslq 0x8(%rax,%r8,8),%r8
+  24:	lea    0x0(%rip),%rax        # 2b <h_step+0x2b>
+  2b:	call   *(%rax,%r8,8)
+  2f:	add    $0x8,%rsp
+  33:	ret
+  34:	ret
+
+0000000000000035 <h_jump>:
+  35:	endbr64
+  39:	mov    %edx,%eax
+  3b:	test   %ecx,%ecx
+  3d:	je     67 <h_jump+0x32>
+  3f:	sub    $0x8,%rsp
+  43:	mov    (%rdi),%rax
+  46:	movslq %esi,%rsi
+  49:	mov    0x4(%rax,%rsi,8),%esi
+  4d:	sub    $0x1,%ecx
+  50:	movslq %esi,%r8
+  53:	movslq (%rax,%r8,8),%r8
+  57:	lea    0x0(%rip),%rax        # 5e <h_jump+0x29>
+  5e:	call   *(%rax,%r8,8)
+  62:	add    $0x8,%rsp
+  66:	ret
+  67:	ret
+
+0000000000000068 <run>:
+  68:	endbr64
+  6c:	sub    $0x28,%rsp
+  70:	mov    %edx,%ecx
+  72:	mov    %fs:0x28,%rax
+  7b:	mov    %rax,0x18(%rsp)
+  80:	xor    %eax,%eax
+  82:	mov    %rdi,(%rsp)
+  86:	mov    %esi,0x8(%rsp)
+  8a:	mov    %rsp,%rax
+  8d:	movslq (%rdi),%r8
+  90:	mov    $0x0,%edx
+  95:	mov    $0x0,%esi
+  9a:	mov    %rax,%rdi
+  9d:	lea    0x0(%rip),%rax        # a4 <run+0x3c>
+  a4:	call   *(%rax,%r8,8)
+  a8:	mov    0x18(%rsp),%rdx
+  ad:	sub    %fs:0x28,%rdx
+  b6:	jne    bd <run+0x55>
+  b8:	add    $0x28,%rsp
+  bc:	ret
+  bd:	call   c2 <main>
+
+00000000000000c2 <main>:
+  c2:	endbr64
+  c6:	sub    $0x28,%rsp
+  ca:	mov    %fs:0x28,%rax
+  d3:	mov    %rax,0x18(%rsp)
+  d8:	xor    %eax,%eax
+  da:	movl   $0x0,(%rsp)
+  e1:	movl   $0x1,0x4(%rsp)
+  e9:	movl   $0x1,0x8(%rsp)
+  f1:	movl   $0x0,0xc(%rsp)
+  f9:	mov    %rsp,%rdi
+  fc:	mov    $0x5f5e100,%edx
+ 101:	mov    $0x2,%esi
+ 106:	call   10b <main+0x49>
+ 10b:	cmp    $0x2faf080,%eax
+ 110:	setne  %al
+ 113:	mov    0x18(%rsp),%rdx
+ 118:	sub    %fs:0x28,%rdx
+ 121:	jne    12b <main+0x69>
+ 123:	movzbl %al,%eax
+ 126:	add    $0x28,%rsp
+ 12a:	ret
+ 12b:	call   130 <main+0x6e>

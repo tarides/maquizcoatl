@@ -1,0 +1,219 @@
+
+ctl-ccomp-O-notailcalls.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <h_str>:
+   0:	sub    $0x38,%rsp
+   4:	lea    0x40(%rsp),%rax
+   9:	mov    %rax,(%rsp)
+   d:	mov    %rbx,0x8(%rsp)
+  12:	mov    %rbp,0x10(%rsp)
+  17:	mov    %r12,0x18(%rsp)
+  1c:	mov    %r13,0x20(%rsp)
+  21:	mov    %r14,0x28(%rsp)
+  26:	mov    (%rdi),%r10
+  29:	movslq %esi,%rax
+  2c:	lea    0x0(,%rax,8),%r11
+  34:	lea    (%r11,%rax,4),%r9
+  38:	mov    0x4(%r10,%r9,1),%ebx
+  3d:	mov    0x8(%r10,%r9,1),%r12d
+  42:	mov    0x20(%rdi),%eax
+  45:	sub    %edx,%eax
+  47:	cmp    %eax,%r12d
+  4a:	jle    53 <h_str+0x53>
+  4c:	call   51 <h_str+0x51>
+  51:	jmp    cf <h_str+0xcf>
+  53:	mov    0x18(%rdi),%rbp
+  57:	mov    0x10(%rdi),%r13
+  5b:	xor    %r14d,%r14d
+  5e:	cmp    %r12d,%r14d
+  61:	jge    92 <h_str+0x92>
+  63:	lea    (%edx,%r14d,1),%eax
+  68:	movslq %eax,%rax
+  6b:	movzbl 0x0(%rbp,%rax,1),%r11d
+  71:	lea    (%ebx,%r14d,1),%r9d
+  76:	movslq %r9d,%r9
+  79:	movzbl 0x0(%r13,%r9,1),%r9d
+  7f:	cmp    %r9d,%r11d
+  82:	je     8b <h_str+0x8b>
+  84:	call   89 <h_str+0x89>
+  89:	jmp    cf <h_str+0xcf>
+  8b:	lea    0x1(%r14d),%r14d
+  90:	jmp    5e <h_str+0x5e>
+  92:	lea    (%edx,%r12d,1),%edx
+  97:	lea    0x1(%esi),%esi
+  9b:	mov    0x8(%rdi),%r9d
+  9f:	cmp    %r9d,%esi
+  a2:	jge    ca <h_str+0xca>
+  a4:	movslq %esi,%r11
+  a7:	lea    0x0(,%r11,8),%r9
+  af:	lea    (%r9,%r11,4),%r9
+  b3:	mov    (%r10,%r9,1),%r9d
+  b7:	lea    0x0(%rip),%r11        # be <h_str+0xbe>
+  be:	movslq %r9d,%r10
+  c1:	mov    (%r11,%r10,8),%r10
+  c5:	call   *%r10
+  c8:	jmp    cf <h_str+0xcf>
+  ca:	call   cf <h_str+0xcf>
+  cf:	mov    0x8(%rsp),%rbx
+  d4:	mov    0x10(%rsp),%rbp
+  d9:	mov    0x18(%rsp),%r12
+  de:	mov    0x20(%rsp),%r13
+  e3:	mov    0x28(%rsp),%r14
+  e8:	add    $0x38,%rsp
+  ec:	ret
+  ed:	nopl   (%rax)
+
+00000000000000f0 <h_push>:
+  f0:	sub    $0x8,%rsp
+  f4:	lea    0x10(%rsp),%rax
+  f9:	mov    %rax,(%rsp)
+  fd:	mov    0x30(%rdi),%r11d
+ 101:	cmp    %r11d,%ecx
+ 104:	jl     10d <h_push+0x1d>
+ 106:	mov    $0xfffffff1,%eax
+ 10b:	jmp    170 <h_push+0x80>
+ 10d:	mov    (%rdi),%r10
+ 110:	movslq %esi,%r9
+ 113:	lea    0x0(,%r9,8),%rax
+ 11b:	lea    (%rax,%r9,4),%r9
+ 11f:	mov    0x4(%r10,%r9,1),%r9d
+ 124:	mov    0x28(%rdi),%r11
+ 128:	movslq %ecx,%rax
+ 12b:	mov    %r9d,(%r11,%rax,8)
+ 12f:	mov    %edx,0x4(%r11,%rax,8)
+ 134:	lea    0x1(%ecx),%ecx
+ 138:	lea    0x1(%esi),%esi
+ 13c:	mov    0x8(%rdi),%r9d
+ 140:	cmp    %r9d,%esi
+ 143:	jge    16b <h_push+0x7b>
+ 145:	movslq %esi,%r9
+ 148:	lea    0x0(,%r9,8),%r11
+ 150:	lea    (%r11,%r9,4),%r9
+ 154:	mov    (%r10,%r9,1),%r9d
+ 158:	lea    0x0(%rip),%r11        # 15f <h_push+0x6f>
+ 15f:	movslq %r9d,%r10
+ 162:	mov    (%r11,%r10,8),%r9
+ 166:	call   *%r9
+ 169:	jmp    170 <h_push+0x80>
+ 16b:	call   170 <h_push+0x80>
+ 170:	add    $0x8,%rsp
+ 174:	ret
+ 175:	data16 cs nopw 0x0(%rax,%rax,1)
+
+0000000000000180 <h_jump>:
+ 180:	sub    $0x8,%rsp
+ 184:	lea    0x10(%rsp),%rax
+ 189:	mov    %rax,(%rsp)
+ 18d:	mov    (%rdi),%r10
+ 190:	movslq %esi,%rsi
+ 193:	lea    0x0(,%rsi,8),%r9
+ 19b:	lea    (%r9,%rsi,4),%rsi
+ 19f:	mov    0x4(%r10,%rsi,1),%esi
+ 1a4:	mov    0x8(%rdi),%r9d
+ 1a8:	cmp    %r9d,%esi
+ 1ab:	jge    1d3 <h_jump+0x53>
+ 1ad:	movslq %esi,%r11
+ 1b0:	lea    0x0(,%r11,8),%r9
+ 1b8:	lea    (%r9,%r11,4),%rax
+ 1bc:	mov    (%r10,%rax,1),%r10d
+ 1c0:	lea    0x0(%rip),%r9        # 1c7 <h_jump+0x47>
+ 1c7:	movslq %r10d,%r11
+ 1ca:	mov    (%r9,%r11,8),%r9
+ 1ce:	call   *%r9
+ 1d1:	jmp    1d8 <h_jump+0x58>
+ 1d3:	call   1d8 <h_jump+0x58>
+ 1d8:	add    $0x8,%rsp
+ 1dc:	ret
+ 1dd:	nopl   (%rax)
+
+00000000000001e0 <h_fail>:
+ 1e0:	sub    $0x8,%rsp
+ 1e4:	lea    0x10(%rsp),%rax
+ 1e9:	mov    %rax,(%rsp)
+ 1ed:	lea    0x1(%r8d),%r8d
+ 1f2:	mov    0x34(%rdi),%edx
+ 1f5:	cmp    %edx,%r8d
+ 1f8:	jl     201 <h_fail+0x21>
+ 1fa:	mov    $0xffffffef,%eax
+ 1ff:	jmp    257 <h_fail+0x77>
+ 201:	test   %ecx,%ecx
+ 203:	jne    20c <h_fail+0x2c>
+ 205:	mov    $0xffffffff,%eax
+ 20a:	jmp    257 <h_fail+0x77>
+ 20c:	lea    -0x1(%ecx),%ecx
+ 210:	mov    0x28(%rdi),%r9
+ 214:	movslq %ecx,%rax
+ 217:	mov    (%r9,%rax,8),%esi
+ 21b:	mov    0x4(%r9,%rax,8),%edx
+ 220:	mov    0x8(%rdi),%r9d
+ 224:	cmp    %r9d,%esi
+ 227:	jge    252 <h_fail+0x72>
+ 229:	mov    (%rdi),%r9
+ 22c:	movslq %esi,%r10
+ 22f:	lea    0x0(,%r10,8),%r11
+ 237:	lea    (%r11,%r10,4),%r10
+ 23b:	mov    (%r9,%r10,1),%r10d
+ 23f:	lea    0x0(%rip),%r9        # 246 <h_fail+0x66>
+ 246:	movslq %r10d,%r11
+ 249:	mov    (%r9,%r11,8),%r9
+ 24d:	call   *%r9
+ 250:	jmp    257 <h_fail+0x77>
+ 252:	call   257 <h_fail+0x77>
+ 257:	add    $0x8,%rsp
+ 25b:	ret
+ 25c:	nopl   0x0(%rax)
+
+0000000000000260 <h_end>:
+ 260:	sub    $0x8,%rsp
+ 264:	lea    0x10(%rsp),%rax
+ 269:	mov    %rax,(%rsp)
+ 26d:	mov    %rdx,%rax
+ 270:	mov    0x24(%rdi),%ecx
+ 273:	sub    %ecx,%eax
+ 275:	add    $0x8,%rsp
+ 279:	ret
+ 27a:	nopw   0x0(%rax,%rax,1)
+
+0000000000000280 <vm_match>:
+ 280:	sub    $0x48,%rsp
+ 284:	lea    0x50(%rsp),%rax
+ 289:	mov    %rax,(%rsp)
+ 28d:	mov    %rbx,0x8(%rsp)
+ 292:	mov    0x28(%rax),%r10d
+ 296:	mov    0x20(%rax),%r11d
+ 29a:	mov    0x18(%rax),%rbx
+ 29e:	mov    %rdx,%rcx
+ 2a1:	mov    (%rsp),%rax
+ 2a5:	mov    (%rax),%edx
+ 2a7:	mov    %rdi,0x10(%rsp)
+ 2ac:	mov    %esi,0x18(%rsp)
+ 2b0:	mov    %rcx,0x20(%rsp)
+ 2b5:	mov    %r8,0x28(%rsp)
+ 2ba:	mov    %r9d,0x30(%rsp)
+ 2bf:	mov    %edx,0x34(%rsp)
+ 2c3:	mov    %rbx,0x38(%rsp)
+ 2c8:	mov    %r11d,0x40(%rsp)
+ 2cd:	mov    %r10d,0x44(%rsp)
+ 2d2:	test   %esi,%esi
+ 2d4:	jle    2f8 <vm_match+0x78>
+ 2d6:	mov    (%rdi),%r9d
+ 2d9:	lea    0x0(%rip),%rsi        # 2e0 <vm_match+0x60>
+ 2e0:	movslq %r9d,%rdi
+ 2e3:	mov    (%rsi,%rdi,8),%r10
+ 2e7:	lea    0x10(%rsp),%rdi
+ 2ec:	xor    %esi,%esi
+ 2ee:	xor    %ecx,%ecx
+ 2f0:	xor    %r8d,%r8d
+ 2f3:	call   *%r10
+ 2f6:	jmp    309 <vm_match+0x89>
+ 2f8:	lea    0x10(%rsp),%rdi
+ 2fd:	xor    %esi,%esi
+ 2ff:	xor    %ecx,%ecx
+ 301:	xor    %r8d,%r8d
+ 304:	call   309 <vm_match+0x89>
+ 309:	mov    0x8(%rsp),%rbx
+ 30e:	add    $0x48,%rsp
+ 312:	ret

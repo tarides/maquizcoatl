@@ -61,7 +61,8 @@ of the art" (https://claude.ai/artifact/8w6PVuiTsLCKpugpCowMHc).
 - `lab/` — append-only lab notebook (`lab/notebook.md`), recorded
   results (`lab/results/`), and the code of experiments #6 to #10 and
   #12 (`lab/NN-<name>/`; issue #22's follow-up is
-  `lab/22-extracted-ocaml/`, named after its issue).
+  `lab/22-extracted-ocaml/`, named after its issue; issue #46's
+  follow-up of experiment #10 is `lab/10-tail-call-dispatch/`).
 - `experiments/` — the code of experiments #1, #3, #4, #5, #11 and #13,
   which predate the `lab/NN-<name>/` convention.
 - `plans/` — one plan per experiment (`plans/NN-<name>.md`), as reviewed

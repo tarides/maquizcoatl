@@ -1,0 +1,5 @@
+== negative control (h_fail tests retries > lim): verif_vm_tail.v status 1
+File "./verif_vm_tail.v", line 422, characters 4-43:
+Error: No such goal. Try unfocusing with "}".
+
+negative control fails as required
