@@ -12,7 +12,10 @@ Answered by the maintainer on 2026-12-17, each with the recommended
 option:
 
 - **A. Stage 2: (a).** It runs if stage 1 passes.
-- **B. GCC 15 or later: (a).** Installed in the bench host's shared cache.
+- **B. GCC 15 or later: (a), amended on 2026-12-17.** Installed with
+  apt, system-wide, from the Ubuntu toolchain PPA that the bench host
+  already has configured (GCC 15.2.0). The original wording said "in the
+  shared cache".
 - **C. Timing: (a).** One timing row in stage 2, on `(?:a|aa)+(?:b|c)`.
 - **D. Caps: (a).** 2 hours of session wall-clock for stage 1, 6 hours for
   stage 2.
@@ -73,8 +76,10 @@ As in `plans/10-generated-code.md`:
   - `vst/`: `ProbeSpec.v`, `verif_probe.v`, and stage 2's
     `verif_vm_tail.v`;
   - `vm/`: stage 2's `vm_tail.c` and `vm_tail.h`;
+  - `driver/`: stage 2's `vmtime_slice.c` (step 7);
   - `compilers.sh` (matrix), `build.sh` (clean proof check),
-    `provenance.sh`, `effort.tsv`, `invocations.tsv`.
+    `run_tail.py` (step 7's series), `provenance.sh`, `effort.tsv`,
+    `invocations.tsv`.
 
 Experiment #10's frozen files are read, never edited. Scripts print no
 absolute path, host name or address.
@@ -85,12 +90,12 @@ absolute path, host name or address.
 |---|---|---|
 | VST, CompCert, Rocq | 2.17, 3.18, 9.2.0 | installed (`vst` switch) |
 | GCC | 13.3.0 | installed (system) |
-| GCC with `musttail` | 15 or later | to install in `<cache>` (decision B) |
-| Clang | 21.1.8 | to reinstall in `<cache>`: experiment #3 used it, and the 2026-12-02 cache cleanup removed it. Same release tarball, checked against the SHA-256 in `lab/results/2026-11-19-exp-03-provenance.md` |
+| GCC with `musttail` | 15.2.0 | to install with apt from the toolchain PPA, through the maintainer-approved sudo proxy (decision B, amended) |
+| Clang | 23.1.5 | to unpack into `<cache>/llvm-23.1.5` from the release tarball already in `<cache>/dl`, after checking it against the SHA-256 that experiment #4 recorded (`f72edb0b…c78a`, `lab/results/2026-11-20-exp-04-m4-toolchain.md:45`; full hash in `lab/results/2026-11-21-exp-05-runA-raw/check.txt`). Chosen by the maintainer on 2026-12-17 over re-downloading 21.1.8, which experiment #3 used and the 2026-12-02 cleanup removed |
 | emscripten | emsdk in `<cache>` (`emcc`, its Clang 24.0.0git, Node 24.19.0) | installed; `provenance.sh` records the exact versions |
 
-Installing GCC 15 and reinstalling Clang 21.1.8 do not count against
-the caps.
+Installing GCC 15 and unpacking LLVM 23.1.5 do not count against the
+caps.
 
 ## Stage 1: the probe
 
@@ -160,7 +165,7 @@ line, and is recorded as such.
 | `ccomp` 3.18 | `-O`, `-O0` | none stated to the user; pass conditions known. `-O0` is expected to fail: it turns the pass off (`driver/Driver.ml:253`, `:306`) |
 | GCC 13.3 | `-O0`, `-O1`, `-O2`, `-O3` | none |
 | GCC 15 or later | same | `musttail` |
-| Clang 21.1.8 | same | `musttail` |
+| Clang 23.1.5 | same | `musttail` |
 | `emcc` (emsdk) | `-O0`, `-O2`, each with and without `-mtail-call` | `musttail`, if it compiles |
 
 For each cell:
@@ -265,6 +270,19 @@ The file is frozen before its proof. It then runs the pilot's agreement
 inputs through `driver/vmcheck.c`, next to `vm.c`; any difference stops
 the stage. Step 3's matrix is run on it too.
 
+- **Driver.** `vmcheck.c` already includes the slice header `vm.h`. It
+  is linked against `vm_tail.c` from experiment #10's directory, which
+  stays unedited; a copy goes in `driver/` only if a change is needed.
+- **Inputs.** The pilot's inputs, `out/m2/work/strict/<fam>.{work,code}`
+  for jq, php, vscode and longphp, exist only on the bench host, and
+  milestone 2 logged no `vmcheck` command line.
+  - Step 5 uses them where they are, after checking their sha256 against
+    the copies `vm.c` agreed on (80,293 slice calls,
+    `lab/results/2026-12-01-exp-10-m2-p0-p1.md`).
+  - If they are gone, step 5 regenerates them with experiment #10's
+    `run10.py prepare`.
+  - Either way, the exact commands go in `invocations.tsv`.
+
 ### Step 6. Proof and cost (question 4)
 
 `vm_match` is proved against the pilot's postcondition,
@@ -288,9 +306,28 @@ production VM than the total.
 
 `(?:a|aa)+(?:b|c)` on experiment #10's inputs, with the `cata` protocol
 of `run10.py`: `vm.c`, `vm_tail.c`, `noopt-switch` and `noopt-threaded`
-in one interleaved series, 10 runs, on an idle cache complex. Step 5
-first checks that this pattern's bytecode stays inside the slice; if it
-does not, the row is dropped and the reason recorded.
+in one interleaved series, 10 runs, on an idle cache complex.
+
+**Slice check.** The bytecode for this pattern was never committed, and
+the strict tier admits opcodes 4-8. Step 7 therefore dumps the pattern's
+entries from `cata.code`, as produced by experiment #10's `prepare`, and
+checks that they use only opcodes 0, 1, 2, 3 and 9. If they do not, the
+row is dropped and the reason recorded.
+
+**Harness.** Copies are needed because experiment #10's files are frozen
+and do not fit the slice as they are:
+
+- **Timing driver.** `driver/vmtime.c` includes `vm_full.h`, whose
+  `struct vm_entry` has four `int` fields; the slice's `vm.h` has two.
+  `driver/vmtime_slice.c` is a copy built against `vm.h`, for both
+  `vm.c` and `vm_tail.c`.
+- **Series runner.** `run10.py` hard-codes its patterns (`CATA_PATTERNS`,
+  l.67) and its columns (`VMCOLUMNS`, l.72-78). `run_tail.py` is a copy
+  limited to this pattern, with the columns `vm-slice-gcc13`,
+  `vm-tail-gcc13`, `vm-tail-gcc15`, `noopt-switch` and `noopt-threaded`.
+  It keeps the same shuffle, logging and 60 s timeout.
+- **Summaries.** They use `run10.py summary` and `summarise.py` as they
+  are, or `run_tail.py`'s copy of `summary`.
 
 The builds keep the compiler fixed, so that the row measures the
 dispatch and not a compiler change:
@@ -327,8 +364,8 @@ whatever stage 1 shows.
 ## Budget and stop rules
 
 - Caps in session wall-clock (decision D): stage 1, 2 hours; stage 2, 6
-  hours. Waiting for decisions, installing GCC 15 and reinstalling
-  Clang 21.1.8 do not count.
+  hours. Waiting for decisions, installing GCC 15 and unpacking LLVM
+  23.1.5 do not count.
 - At a cap, work stops and the state is recorded as it is.
 - A question not covered by decisions A-D is raised on the issue, not
   answered during the run.
