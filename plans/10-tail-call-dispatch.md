@@ -17,6 +17,9 @@ option:
 - **D. Caps: (a).** 2 hours of session wall-clock for stage 1, 6 hours for
   stage 2.
 
+On issue #44, the maintainer did not accept the dispatch gap (option 1)
+on 2026-12-17: option 3, this experiment, is pursued now.
+
 ## Objective
 
 Find out, before the production VM is written, whether its opcode
@@ -83,8 +86,11 @@ absolute path, host name or address.
 | VST, CompCert, Rocq | 2.17, 3.18, 9.2.0 | installed (`vst` switch) |
 | GCC | 13.3.0 | installed (system) |
 | GCC with `musttail` | 15 or later | to install in `<cache>` (decision B) |
-| Clang | 21.1.8 | used by experiment #3; presence to be checked in step 1 |
-| Clang, `wasm32` target | same | object files only; stands in for emscripten |
+| Clang | 21.1.8 | to reinstall in `<cache>`: experiment #3 used it, and the 2026-12-02 cache cleanup removed it. Same release tarball, checked against the SHA-256 in `lab/results/2026-11-19-exp-03-provenance.md` |
+| emscripten | emsdk in `<cache>` (`emcc`, its Clang 24.0.0git, Node 24.19.0) | installed; `provenance.sh` records the exact versions |
+
+Installing GCC 15 and reinstalling Clang 21.1.8 do not count against
+the caps.
 
 ## Stage 1: the probe
 
@@ -94,11 +100,14 @@ absolute path, host name or address.
 (sha256 in `effort.tsv`) before any proof:
 
 - **Operations:** `STEP a` adds `a` to an accumulator and goes to
-  `pc + 1`; `JUMP a` goes to `a`. Every handler first decrements `fuel`
-  and returns the accumulator when it reaches 0. The program
+  `pc + 1`; `JUMP a` goes to `a`. Every handler first returns the
+  accumulator if `fuel` is 0, and otherwise decrements it and executes
+  its operation, as `run_spec`'s `O` and `S f` cases do. Fuel 0
+  therefore stops at once instead of counting down past 0. The program
   `STEP 1; JUMP 0` runs both handlers alternately for exactly `fuel`
-  dispatches.
-- **Handler signature:** `int h(struct ctx *c, int pc, int acc, int fuel)`.
+  operations: with fuel 100,000,000, the result is 50,000,000.
+- **Handler signature:**
+  `unsigned h(struct ctx *c, int pc, unsigned acc, int fuel)`.
   - Constant data goes in `struct ctx`, so the arguments stay in
     registers. Stage 2 needs this: `vm_match` has twelve parameters, and
     x86-64 passes six integer arguments in registers.
@@ -107,7 +116,9 @@ absolute path, host name or address.
     have an empty one, so they take no address of a local.
 - **Dispatch:** `op = code[pc].opcode; f = handlers[op];` then
   `TAIL_RETURN f(c, pc, acc, fuel);`.
-- **Accumulator:** unsigned, so a long run has no signed overflow.
+- **Accumulator:** unsigned, so a long run has no signed overflow and
+  VST has no overflow side condition to prove. The postcondition
+  returns `Vint (Int.repr (run_spec …))`, which wraps the same way.
 
 ### Step 2. Front end (question 1)
 
@@ -121,10 +132,20 @@ output:
 | S2 | `[[clang::musttail]] return f(...);` | syntax error |
 | S3 | `TAIL_RETURN`, from `tail.h` | accepted |
 
-`tail.h` expands `TAIL_RETURN` to `return` under CompCert, to the
-attribute where `__has_attribute(musttail)` holds, and otherwise to a
-plain `return` marked as not guaranteed. Step 2 also checks which macro
-`clightgen` defines, since `tail.h` depends on it.
+`tail.h` tests, in this order:
+
+1. `__COMPCERT__`: `TAIL_RETURN` is a plain `return`. This test comes
+   first because `clightgen` and `ccomp` preprocess with the host's
+   `gcc -E`. With GCC 15 installed, `__has_attribute(musttail)` would
+   hold there too and put the attribute into the proof's input.
+2. `__has_attribute(musttail)`: the attribute.
+3. Otherwise, a plain `return`.
+
+`tail.h` also defines `TAIL_GUARANTEED` as 1 in case 2 and 0 otherwise.
+`compilers.sh` records it for each cell, so the results say which builds
+carry a guarantee. Step 2 checks that `clightgen` defines `__COMPCERT__`,
+as CompCert 3.18's `driver/Frontend.ml:38` suggests, since `tail.h`
+depends on it.
 
 With S3, the file proved is the file shipped, but Clang and GCC see an
 attribute that the proof does not. The attribute becomes one trusted
@@ -140,9 +161,9 @@ line, and is recorded as such.
 | GCC 13.3 | `-O0`, `-O1`, `-O2`, `-O3` | none |
 | GCC 15 or later | same | `musttail` |
 | Clang 21.1.8 | same | `musttail` |
-| Clang, `wasm32` | `-O0`, `-O2`, each with and without `-mtail-call` | `musttail`, if it compiles |
+| `emcc` (emsdk) | `-O0`, `-O2`, each with and without `-mtail-call` | `musttail`, if it compiles |
 
-For each native cell:
+For each cell:
 
 1. **Disassembly.** In each handler, count calls, indirect jumps, and
    jumps to shared code. A handler passes if it has no call on its
@@ -155,8 +176,17 @@ For each native cell:
    and `ccomp -fno-tailcalls`, with plain `return`, must crash. If a
    control passes, the test proves nothing and is fixed first.
 
-For `wasm32`, only compile and record acceptance and the presence of
-`return_call_indirect`.
+For `emcc`, emscripten is one of the default build's compilers, so its
+cells are part of the safety argument, like the native ones:
+
+- record whether each build is accepted;
+- inspect the disassembly (`wasm-objdump` or `wasm-dis`) for
+  `return_call_indirect` in place of `call_indirect`;
+- run the stack-depth test under emsdk's Node, with V8's default stack
+  size;
+- as the control, use the `-O2` build without `-mtail-call` and with
+  plain `return`, which must fail with a stack overflow
+  (`RangeError: Maximum call stack size exceeded`).
 
 ### Step 4. VST proof (question 3)
 
@@ -165,19 +195,36 @@ pure interpreter. Then, in order:
 
 1. **One specification shared by both handlers:** given the context, the
    code array and the table, the handler returns
-   `run_spec code pc acc fuel` and leaves memory unchanged. The
-   precondition requires each opcode to be 0 or 1 and each jump target
-   to be in range, as issue #43 describes for the production VM.
-2. **The table:** a `data_at` for the array of pointers, plus a
-   `func_ptr` fact for each entry, all carried in the precondition.
-3. **Each handler body:** `forward_call` through the loaded pointer. The
-   specification of the callee is available from `func_ptr`, so no
-   induction is expected: VST proves partial correctness.
+   `run_spec code pc acc fuel` and leaves memory unchanged.
+   - The precondition requires each opcode to be 0 or 1, each jump
+     target to be in range, and no `STEP` in the last slot. The dispatch
+     has no `pc < n` check, so a final `STEP` would read past the code.
+     This is the kind of precondition issue #43 describes for the
+     production VM.
+   - `h_step_spec` and `h_jump_spec` are both instances of one
+     parameterised definition.
+2. **The table:** the precondition holds
+   `data_at sh (tarray (tptr t_handler) 2) [gv _h_step; gv _h_jump] (gv _handlers)`,
+   with `GLOBALS(gv)`. Here `t_handler` is the handlers' Clight
+   function type.
+   - It does not carry `func_ptr` facts. A precondition holding
+     `func_ptr handler_spec` would make `handler_spec` refer to itself,
+     which Rocq rejects without a step-indexed fixpoint.
+3. **Each handler body:** after loading `f`, a case split on the opcode
+   identifies `f` as `gv _h_step` or `gv _h_jump`.
+   - `make_func_ptr` (VST 2.17, `floyd/forward.v:4111`) then produces
+     the callee's `func_ptr` from `Gprog`, and `forward_call` goes
+     through it.
+   - Both handlers are in `Gprog`, so the mutual recursion is handled
+     by `semax_func`. No induction is expected: VST proves partial
+     correctness.
 4. **The entry function `run`**, with its local `struct ctx`.
-5. **The table's initialisation:** a `main` whose proof gets the table
-   from the program's initial data, so that the `func_ptr` facts are
-   established and not assumed. Without this step question 3 is only
-   partly answered.
+5. **The table's initialisation:** a `main` whose proof gets the table's
+   `data_at` from the program's initial data, so that it is established
+   and not assumed.
+   - VST turns each `Init_addrof` entry into the `gv` of its symbol
+     (`floyd/globals_lemmas.v:207`), which is the form step 4.2 uses.
+   - Without this step, question 3 is only partly answered.
 
 **Checks:** `build.sh` refuses `admit`, `Admitted`, `Axiom`, `Parameter`
 and `Hypothesis`, and `Print Assumptions` may list only VST's six
@@ -206,10 +253,13 @@ Experiment #10's slice, `lab/10-generated-code/vm/vm.c`, with the same
 - A failed `STR`, and a `pc` outside the code, tail-call `h_fail`, which
   counts the retry, pops, and dispatches.
 - Unused opcodes in 0-9 map to `h_fail`, as `default` does in the
-  `switch`. An opcode outside 0-9 would read outside the table. Step 5
-  checks whether the pilot's precondition already excludes it; if not,
-  either the precondition is strengthened or a range check is added, and
-  the difference from the pilot is recorded.
+  `switch`. An opcode outside 0-9 would read outside the table, but the
+  pilot's precondition already excludes it, so no range check is added.
+  - `decode pool code = Some cs` admits only opcodes 0-9
+    (`decode_op`, `Spec.v`), and `Forall slice_instr cs` narrows them to
+    0, 1, 2, 3 and 9 (`routes/vst/verif_vm.v`, `vm_match_spec`).
+  - Mapping 4-8 to `h_fail` therefore matters only for agreement with
+    `vm.c` on inputs outside the precondition.
 
 The file is frozen before its proof. It then runs the pilot's agreement
 inputs through `driver/vmcheck.c`, next to `vm.c`; any difference stops
@@ -242,6 +292,17 @@ in one interleaved series, 10 runs, on an idle cache complex. Step 5
 first checks that this pattern's bytecode stays inside the slice; if it
 does not, the row is dropped and the reason recorded.
 
+The builds keep the compiler fixed, so that the row measures the
+dispatch and not a compiler change:
+
+- `vm.c` and `vm_tail.c` with GCC 13.3.0 at `-O3 -DNDEBUG`, the flags of
+  milestone 4's `vst-gcc` column;
+- `vm_tail.c` again with GCC 15 at the same flags, where `TAIL_RETURN`
+  carries `musttail`.
+
+GCC 13.3 has no guarantee for `vm_tail.c`. Its timing counts only if
+step 3's disassembly check passed for that build.
+
 This is one pattern on one machine. It shows whether the benefit exists,
 not its size on real workloads.
 
@@ -266,7 +327,8 @@ whatever stage 1 shows.
 ## Budget and stop rules
 
 - Caps in session wall-clock (decision D): stage 1, 2 hours; stage 2, 6
-  hours. Waiting for decisions and installing GCC do not count.
+  hours. Waiting for decisions, installing GCC 15 and reinstalling
+  Clang 21.1.8 do not count.
 - At a cap, work stops and the state is recorded as it is.
 - A question not covered by decisions A-D is raised on the issue, not
   answered during the run.
@@ -278,6 +340,12 @@ whatever stage 1 shows.
   results in `lab/results/<date>-exp-10-tail-*`: provenance, front end,
   compiler matrix, probe proof, then stage 2's proof and timing.
 - A row in `docs/experiments.md`.
+- The `e10` row of the experiments dashboard (store collection
+  `data/team/experiments`). It is at stage `done` and does not mention
+  issue #46:
+  - when the run starts, its stage and note say that the follow-up is
+    running;
+  - when the run ends, the note gives the result.
 - A summary comment on issue #44 with the recommendation, after the
   maintainer's review, then a PR from the branch.
 
@@ -299,7 +367,7 @@ whatever stage 1 shows.
 - **The table's initialisation** may be the hard part of the proof
   (step 4.5). It is attempted inside stage 1's cap, not postponed.
 - **Compiler results are per version and target.** The matrix covers
-  x86-64 and compiles for `wasm32`. ARM is not tested.
+  x86-64 and `wasm32` through emscripten under Node. ARM is not tested.
 - **Instrumented builds** (sanitizers, coverage, profiling) can add code
   after a call. They are not in the matrix; the report lists them as
   untested.
