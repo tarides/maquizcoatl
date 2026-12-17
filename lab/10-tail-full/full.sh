@@ -68,7 +68,7 @@ disasm)
   for c in $COLS; do
     objdump -d --no-show-raw-insn "$W/bin/vm-$c.o" > "$O/disasm/$c.txt"
     printf '%s: ' "$c"
-    awk '/^[0-9a-f]+ <.*>:$/ {f=$2} /\tcall/ {c[f]++} /\tjmp +\*/ {j[f]++}
+    awk '/^[0-9a-f]+ <.*>:$/ {f=$2} /\tcall/ {c[f]++} /(\t|notrack )jmp +\*/ {j[f]++}
          END {for (k in j) printf "%s ijmp=%d calls=%d; ", k, j[k], c[k]+0; print ""}' "$O/disasm/$c.txt"
   done | tee "$O/disasm.txt"
   ;;
