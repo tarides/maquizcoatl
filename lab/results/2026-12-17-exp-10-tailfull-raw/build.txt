@@ -1,0 +1,20 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+gcc-15 (Ubuntu 15.2.0-14ubuntu1~24~ppa1) 15.2.0
+6f1fe45288f9d42fd93d92c40586c3e0804a9ede302670cdd2456b8d4c29f6e4  <bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/vm/vm_full.c
+0bd094ee7420b70334a7eca22244c85236cc496753b96d9765f421a1f0a7237d  <bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/vm/vm_full.h
+f974b0ed61c27961b3b84a2aa2d1e47a7d552c6bdebd5ff5f2cfb26a7e0f8981  <bench-workdir>/exp/10-tail-full/repo/lab/10-tail-full/vm_full_tail.c
+fd308ef106164825aabeac0f0decf69cfd845a23e59837f215369d1c044803bf  <bench-workdir>/exp/10-tail-full/repo/lab/10-tail-call-dispatch/probe/tail.h
+304407dcec0eeb110dcf802c7ce0a364ebdb875eef142bd677e0716cda174e9d  <bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/driver/vmcheck_full.c
+deb12f66cac22565ed934ab568a3d24ea6617891adc4fa02a47470f10c9629a1  <bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/driver/vmtime.c
+== full-gcc13: gcc -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -c vm_full.c
+<bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/vm/vm_full.c: In function ‘vm_match’:
+<bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/vm/vm_full.c:13:70: warning: unused parameter ‘nstrs’ [-Wunused-parameter]
+   13 | int vm_match(struct vm_op *code, int ncode, unsigned char *strs, int nstrs,
+      |                                                                  ~~~~^~~~~
+== full-gcc15: gcc-15 -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -c vm_full.c
+<bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/vm/vm_full.c: In function ‘vm_match’:
+<bench-workdir>/exp/10-tail-full/repo/lab/10-generated-code/vm/vm_full.c:13:70: warning: unused parameter ‘nstrs’ [-Wunused-parameter]
+   13 | int vm_match(struct vm_op *code, int ncode, unsigned char *strs, int nstrs,
+      |                                                                  ~~~~^~~~~
+== full-tail-gcc13: gcc -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -c vm_full_tail.c
+== full-tail-gcc15: gcc-15 -std=gnu11 -O3 -DNDEBUG -Wall -Wextra -c vm_full_tail.c

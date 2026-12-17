@@ -14,7 +14,7 @@
 # GCC 13.3 -O3 -DNDEBUG, as milestone 4's vm/m4.sh build.
 # Prints no host name, address or absolute path.
 set -euo pipefail
-W=$(pwd); B=$W/../..; E10=$B/exp/10-generated-code
+W=$(pwd); B=$(cd "$W/../.." && pwd); E10=$B/exp/10-generated-code
 R=$W/repo; L=$R/lab/10-tail-full; L10=$R/lab/10-generated-code
 O=$W/out; mkdir -p "$O" "$W/bin"
 CPUS=${CPUS:?set CPUS to the cache complex}
@@ -66,7 +66,7 @@ agree)
 disasm)
   mkdir -p "$O/disasm"
   for c in $COLS; do
-    objdump -d --no-show-raw-insn "$W/bin/vm-$c.o" > "$O/disasm/$c.txt"
+    objdump -d --no-show-raw-insn "$W/bin/vm-$c.o" | redact > "$O/disasm/$c.txt"
     printf '%s: ' "$c"
     awk '/^[0-9a-f]+ <.*>:$/ {f=$2} /\tcall/ {c[f]++} /(\t|notrack )jmp +\*/ {j[f]++}
          END {for (k in j) printf "%s ijmp=%d calls=%d; ", k, j[k], c[k]+0; print ""}' "$O/disasm/$c.txt"
