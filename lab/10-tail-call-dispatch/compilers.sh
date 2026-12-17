@@ -79,12 +79,16 @@ while IFS='|' read -r cell cc flags kind role; do
   d="$OUT/disasm/$cell.txt"
   sc=$(count "$d" h_step "$call"); sj=$(count "$d" h_step "$ijmp")
   jc=$(count "$d" h_jump "$call"); jj=$(count "$d" h_jump "$ijmp")
+  for h in h_step h_jump; do  # a handler folded away cannot pass by having no call
+    grep -qE "<$h>:|\(func \\\$$h[ )]" "$d" || note="${note:+$note; }$h absent from the binary"
+  done
   t0=$(date +%s%N)
   if [ "$kind" = native ]; then
     ( ulimit -s 256; exec $T timeout 300 "./$cell.bin" ) > "$cell.run" 2>&1; r=$?
   else
     $T timeout 300 "$EMSDK_NODE" "$cell.js" > "$cell.run" 2>&1; r=$?
-    grep -q 'Maximum call stack size exceeded' "$cell.run" && note="RangeError: Maximum call stack size exceeded"
+    grep -q "Maximum call stack size exceeded" "$cell.run" && note="${note:+$note; }RangeError: Maximum call stack size exceeded"
+    grep -q "Stack overflow detected" "$cell.run" && note="${note:+$note; }emscripten stack overflow (linear-memory stack)"
   fi
   t1=$(date +%s%N)
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$cell" "$role" "${g:--}" "$b" \

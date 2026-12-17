@@ -1,3 +1,5 @@
 run	date	item	kind	attempts	note
 s1	2026-12-17	session stage 1	wall-clock	-	start 2026-12-17T09:06:17Z (cap 2 h, decision D)
 s1	2026-12-17	probe/probe.c	design	1	frozen sha256 1aea4fb5da3ee671c38fe864f1fd024204c850f77a39fd54332a22aa286df56c (tail.h fd308ef106164825aabeac0f0decf69cfd845a23e59837f215369d1c044803bf); local check before freezing: GCC 15.2 -O2 and -O0 exit 0 under ulimit -s 256, -O0 -DTAIL_PLAIN exit 139
+s1	2026-12-17	step 3, matrix run 1	compiler matrix	1	09:08:45-09:09:03Z on probe.c 1aea4fb5 (const table): native cells and controls as expected; emcc -O2 and its plain-return control both exit 0 with h_step and h_jump absent: LLVM devirtualised the const table and wasm-opt inlined into main, so the wasm control proved nothing (plan step 3: fix the test first)
+s1	2026-12-17	probe/probe.c	design	2	re-frozen before any proof: table no longer const; sha256 4e0efc10c4e6535aba0c03a052b0631e33c9d32f0ec7fc39bfe6eb8732206c31 (tail.h unchanged). Checked first on emcc -O2: plain return overflows (RangeError), -mtail-call passes with return_call_indirect

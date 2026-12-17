@@ -20,7 +20,11 @@ typedef unsigned handler(struct ctx *c, int pc, unsigned acc, int fuel);
 unsigned h_step(struct ctx *c, int pc, unsigned acc, int fuel);
 unsigned h_jump(struct ctx *c, int pc, unsigned acc, int fuel);
 
-handler *const handlers[2] = { h_step, h_jump };
+/* Not const: with a const table whose contents it knows, LLVM's -O2 for
+   wasm32 replaces handlers[op] with direct calls, turns h_step's self-call
+   into a loop, and wasm-opt then inlines both handlers into main, so the
+   stack-depth test no longer tests dispatch (step 3, first matrix run). */
+handler *handlers[2] = { h_step, h_jump };
 
 unsigned h_step(struct ctx *c, int pc, unsigned acc, int fuel)
 {
