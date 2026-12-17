@@ -1,0 +1,7 @@
+== negative control end (return start - pos;): verif_vm_tail.v status 1
+File "./verif_vm_tail.v", line 312, characters 9-96:
+Error:
+In environment
+Espec : OracleKind
+gv : globals
+negative control end fails as required

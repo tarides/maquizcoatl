@@ -1,0 +1,23 @@
+Unable to unify
+ "(0 <= Z.of_nat (Z.to_nat pos) - Z.of_nat ?p ->
+   exists f : nat,
+     vm f ?cs ?n ?s ?p =
+     Match (?p + Z.to_nat (Z.of_nat (Z.to_nat pos) - Z.of_nat ?p))
+       (region ?n [])) /\
+  (Z.of_nat (Z.to_nat pos) - Z.of_nat ?p = -1 ->
+   exists f : nat, vm f ?cs ?n ?s ?p = NoMatch) /\
+  (Z.of_nat (Z.to_nat pos) - Z.of_nat ?p = -17 ->
+   exists f : nat, (?L <= retries f ?cs ?s (init ?p))%nat) /\
+  (Z.of_nat (Z.to_nat pos) - Z.of_nat ?p = -15 ->
+   exists f : nat, (?K < maxdepth f ?cs ?s (init ?p))%nat) /\
+  (Z.of_nat (Z.to_nat pos) - Z.of_nat ?p = -1 \/
+   Z.of_nat (Z.to_nat pos) - Z.of_nat ?p = -15 \/
+   Z.of_nat (Z.to_nat pos) - Z.of_nat ?p = -17 \/
+   0 <= Z.of_nat (Z.to_nat pos) - Z.of_nat ?p)"
+with
+ "vm_post_slice (e_cs e) (Z.to_nat (e_nregs e)) (nat_of (e_subj e))
+    (Z.to_nat (e_start e)) (Z.to_nat (e_lim e)) (Z.to_nat (e_cap e))
+    (Z.of_nat (Z.to_nat pos) - Z.of_nat (Z.to_nat (e_start e))) /\
+  Vint (Int.repr (e_start e - pos)) =
+  Vint (Int.repr (Z.of_nat (Z.to_nat pos) - Z.of_nat (Z.to_nat (e_start e))))".
+

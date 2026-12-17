@@ -99,3 +99,9 @@ s2	vst-tail	2026-12-17T13:28:03Z	build_tail.sh (clean, 42f5d5e)	vst/verif_vm_tai
 s2	timing	2026-12-17T13:28:13Z	run_tail.py cata 10	(?:a|aa)+(?:b|c), cata.code pids 1 3 5	-	0	1,620 cells
 s2	vst-tail	2026-12-17T13:34:41Z	rocq compile -time (copy of the clean directory)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	per-lemma check times, lemma-times.txt
 s2	vst-tail	2026-12-17T13:37:19Z	build_tail.sh (clean, 2714876)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	273.1 s, six axioms; retry control fails at line 422, push control at line 535
+s2	agree	2026-12-17T13:58:10Z	slice.sh agree (5ff1a4e)	vm/vm_tail.c	9ee1adb54d04d226c2d7dd6038a6dfb139c453e24f2c8c2916160918f2288ebb	0	against vm.c built in the same run: equal; stored <fam>.vm equal
+s2	cells	2026-12-17T13:58:20Z	slice.sh cells (5ff1a4e)	vm/vm_tail.c	9ee1adb54d04d226c2d7dd6038a6dfb139c453e24f2c8c2916160918f2288ebb	0	h_fail checked too: h_fail_ijmp 1 in every passing cell
+s2	timing	2026-12-17T13:58:30Z	run_tail.py slicecheck	cata.code pids 1 3 5	-	0	opcodes 1 0 2 0 1 1 0 2 0 2 1 0 2 0 9, in the slice
+s2	vst-tail	2026-12-17T13:58:31Z	build_tail.sh (clean, 5ff1a4e)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	272.7 s, six axioms; retry 422, push 535, cap 509 fail
+s2	vst-tail	2026-12-17T14:09:51Z	build_tail.sh T46_NEG_ONLY=end (f05858d)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	pos - start + 1: fails at line 310, its overflow obligation
+s2	vst-tail	2026-12-17T14:10:53Z	build_tail.sh T46_NEG_ONLY=end (a39f3dc)	vst/verif_vm_tail.v	e63eb74897291a6b5a487d9693517752007ab8fce30f3b83237f020be7059590	0	start - pos: fails at line 312, the result obligation

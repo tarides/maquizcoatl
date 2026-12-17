@@ -1,0 +1,5 @@
+== negative control end (return pos - start + 1;): verif_vm_tail.v status 1
+File "./verif_vm_tail.v", line 310, characters 2-27:
+Error: No applicable tactic.
+
+negative control end fails as required

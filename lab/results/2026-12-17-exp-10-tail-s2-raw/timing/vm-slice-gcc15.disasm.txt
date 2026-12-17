@@ -1,0 +1,124 @@
+
+../out/s2/timing/bin/vm-vm-slice-gcc15.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <vm_match>:
+   0:	endbr64
+   4:	push   %r15
+   6:	mov    %esi,%r11d
+   9:	xor    %ecx,%ecx
+   b:	xor    %esi,%esi
+   d:	push   %r14
+   f:	push   %r13
+  11:	mov    %r9d,%r13d
+  14:	push   %r12
+  16:	push   %rbp
+  17:	push   %rbx
+  18:	mov    %rdi,%rbx
+  1b:	mov    0x38(%rsp),%edi
+  1f:	mov    0x60(%rsp),%r9d
+  24:	mov    %edi,%eax
+  26:	mov    %r8,-0x10(%rsp)
+  2b:	mov    0x50(%rsp),%r8
+  30:	mov    %rdx,-0x18(%rsp)
+  35:	xor    %edx,%edx
+  37:	nopw   0x0(%rax,%rax,1)
+  40:	cmp    %r11d,%ecx
+  43:	jge    a0 <vm_match+0xa0>
+  45:	movslq %ecx,%r10
+  48:	lea    (%r10,%r10,2),%r10
+  4c:	lea    (%rbx,%r10,4),%rbp
+  50:	mov    0x0(%rbp),%r10d
+  54:	cmp    $0x2,%r10d
+  58:	je     140 <vm_match+0x140>
+  5e:	jg     d0 <vm_match+0xd0>
+  60:	test   %r10d,%r10d
+  63:	je     e8 <vm_match+0xe8>
+  69:	cmp    $0x1,%r10d
+  6d:	jne    a0 <vm_match+0xa0>
+  6f:	cmp    0x58(%rsp),%edx
+  73:	jge    17f <vm_match+0x17f>
+  79:	movd   0x4(%rbp),%xmm0
+  7e:	movd   %eax,%xmm1
+  82:	movslq %edx,%r10
+  85:	add    $0x1,%ecx
+  88:	add    $0x1,%edx
+  8b:	punpckldq %xmm1,%xmm0
+  8f:	movq   %xmm0,(%r8,%r10,8)
+  95:	cmp    %r11d,%ecx
+  98:	jl     45 <vm_match+0x45>
+  9a:	nopw   0x0(%rax,%rax,1)
+  a0:	add    $0x1,%esi
+  a3:	cmp    %r9d,%esi
+  a6:	jge    150 <vm_match+0x150>
+  ac:	test   %edx,%edx
+  ae:	je     160 <vm_match+0x160>
+  b4:	sub    $0x1,%edx
+  b7:	movslq %edx,%rax
+  ba:	lea    (%r8,%rax,8),%rax
+  be:	mov    (%rax),%ecx
+  c0:	mov    0x4(%rax),%eax
+  c3:	jmp    40 <vm_match+0x40>
+  c8:	nopl   0x0(%rax,%rax,1)
+  d0:	cmp    $0x9,%r10d
+  d4:	jne    a0 <vm_match+0xa0>
+  d6:	sub    %edi,%eax
+  d8:	pop    %rbx
+  d9:	pop    %rbp
+  da:	pop    %r12
+  dc:	pop    %r13
+  de:	pop    %r14
+  e0:	pop    %r15
+  e2:	ret
+  e3:	nopl   0x0(%rax,%rax,1)
+  e8:	mov    %r13d,%r10d
+  eb:	mov    0x8(%rbp),%r14d
+  ef:	sub    %eax,%r10d
+  f2:	cmp    %r14d,%r10d
+  f5:	jl     a0 <vm_match+0xa0>
+  f7:	test   %r14d,%r14d
+  fa:	jle    174 <vm_match+0x174>
+  fc:	movslq 0x4(%rbp),%rbp
+ 100:	movslq %eax,%r12
+ 103:	mov    %eax,-0x4(%rsp)
+ 107:	movslq %r14d,%r15
+ 10a:	add    -0x10(%rsp),%r12
+ 10f:	add    -0x18(%rsp),%rbp
+ 114:	xor    %r10d,%r10d
+ 117:	jmp    129 <vm_match+0x129>
+ 119:	nopl   0x0(%rax)
+ 120:	add    $0x1,%r10
+ 124:	cmp    %r10,%r15
+ 127:	je     170 <vm_match+0x170>
+ 129:	movzbl 0x0(%rbp,%r10,1),%eax
+ 12f:	cmp    %al,(%r12,%r10,1)
+ 133:	je     120 <vm_match+0x120>
+ 135:	jmp    a0 <vm_match+0xa0>
+ 13a:	nopw   0x0(%rax,%rax,1)
+ 140:	mov    0x4(%rbp),%ecx
+ 143:	jmp    40 <vm_match+0x40>
+ 148:	nopl   0x0(%rax,%rax,1)
+ 150:	pop    %rbx
+ 151:	mov    $0xffffffef,%eax
+ 156:	pop    %rbp
+ 157:	pop    %r12
+ 159:	pop    %r13
+ 15b:	pop    %r14
+ 15d:	pop    %r15
+ 15f:	ret
+ 160:	pop    %rbx
+ 161:	mov    $0xffffffff,%eax
+ 166:	pop    %rbp
+ 167:	pop    %r12
+ 169:	pop    %r13
+ 16b:	pop    %r14
+ 16d:	pop    %r15
+ 16f:	ret
+ 170:	mov    -0x4(%rsp),%eax
+ 174:	add    %r14d,%eax
+ 177:	add    $0x1,%ecx
+ 17a:	jmp    40 <vm_match+0x40>
+ 17f:	mov    $0xfffffff1,%eax
+ 184:	jmp    d8 <vm_match+0xd8>

@@ -1,0 +1,3 @@
+jq pid=1 pattern=(?:a|aa)+(?:b|c) opcodes=1 0 2 0 1 1 0 2 0 2 1 0 2 0 9 in_slice=True
+php pid=3 pattern=(?:a|aa)+(?:b|c) opcodes=1 0 2 0 1 1 0 2 0 2 1 0 2 0 9 in_slice=True
+vscode pid=5 pattern=(?:a|aa)+(?:b|c) opcodes=1 0 2 0 1 1 0 2 0 2 1 0 2 0 9 in_slice=True
