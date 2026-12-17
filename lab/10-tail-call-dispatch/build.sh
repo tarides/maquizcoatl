@@ -42,11 +42,11 @@ red() { sed -e "s|$BENCH|<bench-workdir>|g" -e "s|$HOME|~|g"; }
 } 2>&1 | red | tee "$OUT/build.log"
 grep -q '^== verif_probe.v status 0' "$OUT/build.log" || { echo "proof failed" | tee -a "$OUT/build.log"; exit 1; }
 allowed='ClassicalDedekindReals.sig_not_dec|ClassicalDedekindReals.sig_forall_dec|prop_ext|functional_extensionality_dep|Classical_Prop.classic|Ensembles.Extensionality_Ensembles'
-if grep -E '^[A-Za-z_.]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | grep -vE "^($allowed) *:"; then
+if grep -E '^[^[:space:]:]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | grep -vE "^($allowed) *:"; then
   echo "an assumption beyond VST's axioms" | tee -a "$OUT/build.log"; exit 1
 fi
 echo "assumptions: VST's standard axioms only" | tee -a "$OUT/build.log"
-grep -E '^[A-Za-z_.]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | cut -d: -f1 | sed 's/ *$//' > "$OUT/axioms.txt"
+grep -E '^[^[:space:]:]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | cut -d: -f1 | sed 's/ *$//' > "$OUT/axioms.txt"
 
 # negative control
 N=$EXP/work/vst-negative; rm -rf "$N"; mkdir -p "$N"; cd "$N"
@@ -58,7 +58,7 @@ grep -c 'pc = pc + 2;' probe.c > /dev/null
   $X clightgen -normalize probe.c && $X rocq compile -R . S probe.v && $X rocq compile -R . S ProbeSpec.v
   $X rocq compile -R . S verif_probe.v > verif_probe.out 2>&1; st=$?
   echo "== negative control (STEP to pc + 2): verif_probe.v status $st"
-  grep -m1 -A3 'Error' verif_probe.out
+  grep -m1 -B1 -A3 'Error' verif_probe.out
 } 2>&1 | red | tee "$OUT/negative.log"
 grep -q 'status 0$' "$OUT/negative.log" && { echo "negative control passed: the proof does not discriminate" | tee -a "$OUT/negative.log"; exit 1; }
 echo "negative control fails as required" | tee -a "$OUT/negative.log"

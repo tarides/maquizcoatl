@@ -82,6 +82,10 @@ while IFS='|' read -r cell cc flags kind role; do
   for h in h_step h_jump; do  # a handler folded away cannot pass by having no call
     grep -qE "<$h>:|\(func \\\$$h[ )]" "$d" || note="${note:+$note; }$h absent from the binary"
   done
+  # a handler with no indirect jump of its own has no per-handler dispatch,
+  # and could reach a call through a shared stub
+  [ "$sj" -eq 0 ] && note="${note:+$note; }h_step has no indirect jump"
+  [ "$jj" -eq 0 ] && note="${note:+$note; }h_jump has no indirect jump"
   t0=$(date +%s%N)
   if [ "$kind" = native ]; then
     ( ulimit -s 256; exec $T timeout 300 "./$cell.bin" ) > "$cell.run" 2>&1; r=$?
