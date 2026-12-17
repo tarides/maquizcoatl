@@ -5,8 +5,9 @@
 #     vmcheck (experiment #10's driver/vmcheck.c, unedited) linked with
 #     vm_tail.c, built by GCC 13.3 and GCC 15.2 at -O3 -DNDEBUG as in
 #     milestone 2, on the pilot's inputs (<exp10>/out/m2/work/strict/<fam>.{work,code});
-#     each output is compared byte for byte with the pilot's vm.c output
-#     (<exp10>/out/m2/vmcheck/<fam>.vm) and with its Oniguruma reference
+#     each output is compared byte for byte with vm.c's, built and run by
+#     the same vmcheck in the same run (and the stored <exp10>/out/m2/
+#     vmcheck/<fam>.vm is compared with it), and with the Oniguruma reference
 #     (<fam>.ref, onig-threaded, restricted to the slice's calls listed in
 #     <fam>.cids, as milestone 2 compared).
 #   BENCH=... T46_CPUS=... slice.sh cells OUT
@@ -38,6 +39,8 @@ if [ "$CMD" = agree ]; then
     $T $cc -O3 -DNDEBUG -I"$UP" -I. -o "vmcheck-tail-$cc" "$L10/driver/vmcheck.c" vm_tail.c "$ONIG" \
       2>&1 | grep -v 'unused parameter\|^ *[0-9]* |\|^ *|\|In function' | red
   done
+  # vm.c in the same run, so that the comparison does not rest on a stored file
+  $T gcc -O3 -DNDEBUG -I"$UP" -I. -o vmcheck-vm "$L10/driver/vmcheck.c" vm.c "$ONIG" 2>&1 | red
   {
     for fam in jq php vscode longphp; do
       W=$E10/out/m2/work/strict
@@ -45,11 +48,13 @@ if [ "$CMD" = agree ]; then
       for cc in gcc gcc-15; do
         $T "./vmcheck-tail-$cc" "$W/$fam.work" "$W/$fam.code" > "$fam.$cc.out" 2> "$fam.$cc.log"
         n=$(wc -l < "$fam.$cc.out")
-        cmp -s "$fam.$cc.out" "$E10/out/m2/vmcheck/$fam.vm" && v=equal || v=DIFFERS
+        [ -f "$fam.vm.out" ] || $T ./vmcheck-vm "$W/$fam.work" "$W/$fam.code" > "$fam.vm.out" 2> /dev/null
+        cmp -s "$fam.$cc.out" "$fam.vm.out" && v=equal || v=DIFFERS
+        cmp -s "$fam.vm.out" "$E10/out/m2/vmcheck/$fam.vm" && sv="stored <fam>.vm equal" || sv="stored <fam>.vm DIFFERS"
         V=$E10/out/m2/vmcheck
         awk 'NR == FNR { c[$1]; next } ($1 in c)' "$V/$fam.cids" "$V/$fam.ref" > "$fam.ref.slice"
         cmp -s "$fam.$cc.out" "$fam.ref.slice" && o=equal || o=DIFFERS
-        echo "$fam $cc: calls=$n vs vm.c: $v; vs onig-threaded: $o; $(cat "$fam.$cc.log")"
+        echo "$fam $cc: calls=$n vs vm.c (built now): $v; vs onig-threaded: $o; $sv; $(cat "$fam.$cc.log")"
       done
     done
   } 2>&1 | red | tee "$OUT/agree.txt"
@@ -110,7 +115,7 @@ while IFS='|' read -r cell cc flags kind role; do
   for h in $H; do
     grep -q "<$h>:" "$OUT/disasm/$cell.txt" || note="${note:+$note; }$h absent"
     hc=$(count "$OUT/disasm/$cell.txt" $h "$call"); hj=$(count "$OUT/disasm/$cell.txt" $h "$ijmp")
-    [ "$h" != h_fail ] && [ "$hj" -eq 0 ] && note="${note:+$note; }$h has no indirect jump"
+    [ "$hj" -eq 0 ] && note="${note:+$note; }$h has no indirect jump"
     counts="$counts\t$hc\t$hj"
   done
   if [ "$kind" = native ]; then

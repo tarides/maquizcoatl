@@ -9,6 +9,7 @@ Stdlib only, run with -I.
     python3 -I run_tail.py build OUT        the four VM binaries
   ... run_tail.py cata OUT [RUNS]           the interleaved series (10 runs)
   ... run_tail.py summary OUT               Markdown tables
+  ... run_tail.py slicecheck OUT            the row's pids and their opcodes
 
 Changes from run10.py:
   - CATA_PATTERNS is the one pattern; CATA_FAMILIES and prepare's pid
@@ -195,6 +196,25 @@ def series(kind, runs, cells, fn, keys, extra_cols, prefilter=None):
     f.close()
 
 
+def slicecheck(d):
+    """Step 7's slice check: the opcodes of each of the row's pids in
+    cata.code; the row needs them all in 0, 1, 2, 3, 9."""
+    ops, k = {}, None
+    for line in open(os.path.join(CATA, "strict", "cata.code")):
+        f = line.split()
+        if f and f[0] == "K":
+            k = int(f[1]); ops[k] = []
+        elif f and f[0] == "O" and k is not None:
+            ops[k].append(int(f[1]))
+    out = []
+    for (fam, syn, opt, pat, pid) in cata_strict():
+        o = ops.get(pid, [])
+        ok = all(x in (0, 1, 2, 3, 9) for x in o)
+        out.append(f"{fam} pid={pid} pattern={pat} opcodes={' '.join(map(str, o))} in_slice={ok}")
+    open(os.path.join(d, "slicecheck.txt"), "w").write("\n".join(out) + "\n")
+    print("\n".join(out))
+
+
 def fmt(xs):
     if not xs:
         return "-"
@@ -269,6 +289,8 @@ def main():
                ["column", "family", "pattern", "len"], prefilter=pre)
     elif what == "summary":
         summary(OUT)
+    elif what == "slicecheck":
+        slicecheck(OUT)
     else:
         sys.exit("unknown command")
 

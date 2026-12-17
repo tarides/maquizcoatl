@@ -11,7 +11,8 @@
 # 3. clightgen -normalize vm_tail.c, then rocq compile of every file, timed;
 # 4. Print Assumptions of the six body lemmas: only VST's six axioms;
 # 5. negative controls: the same proof against two mutants of vm_tail.c
-#    must fail (h_fail tests retries > lim; h_push pushes pos + 1).
+#    must fail (h_fail tests retries > lim; h_push pushes pos + 1; h_push
+#    tests sp > cap).
 # Output in OUT, without absolute paths.
 set -euo pipefail
 : "${BENCH:?}" "${T46_CPUS:?}"
@@ -62,6 +63,8 @@ grep -E '^[^[:space:]:]+ *:' Axioms.out | grep -vE '^(Axioms|Warning):' | cut -d
 # negative controls: each mutant of vm_tail.c must fail the same proof
 #   retry: h_fail tests retries > lim instead of >=
 #   push:  h_push stores pos + 1 as the alternative's position
+#   cap:   h_push tests sp > cap, so it may push onto a full stack (the
+#          proof's obligation that the stack has room, body_h_push)
 negative() {  # name sed-expression grep-check
   N=$EXP/work/vst-tail-negative-$1; rm -rf "$N"; mkdir -p "$N"; cd "$N"
   cp "$D"/Syntax.v "$D"/Vm.v "$D"/Spec.v "$D"/VmFacts.v "$D"/vm.h "$D"/tail.h "$D"/verif_vm_tail.v .
@@ -81,3 +84,4 @@ negative() {  # name sed-expression grep-check
 : > "$OUT/negative.log"
 negative retry 's/  if (retries >= lim) {/  if (retries > lim) {/' 'if (retries > lim) {'
 negative push 's/  stack\[sp\].pos = pos;/  stack[sp].pos = pos + 1;/' 'stack\[sp\].pos = pos + 1;'
+negative cap 's/  if (sp >= cap) {/  if (sp > cap) {/' 'if (sp > cap) {'
