@@ -440,3 +440,18 @@ yet: it waits for the CPU set it may use on the bench host.
   process under the wrong name and waited on a marker without checking
   that the process was alive. Long checks now run in `tmux` with a
   watcher that reports liveness.
+
+## 2026-12-17: issue #48 merged (tail calls on the full VM, timing only)
+
+- **Why.** Issue #46 had timed tail calls only on the five-operation
+  slice, where GCC's `switch` is a branch tree. At the maintainer's
+  request, issue #48 timed experiment #10's full VM (one jump table)
+  against a tail-call rewrite whose handlers take `code` and `ncode` as
+  arguments. It used a light record: no plan file and no Fable reviews.
+  PR #49 (squash `feaaf4c`, branch kept).
+- **Result.** The four builds agree with `vm_full.c` and Oniguruma (72/72).
+  - On backtracking, tail calls are faster: ×1.07-1.26, which closes
+    15-35 % of the gap to Oniguruma's threaded build.
+  - On short subjects, they are mostly slower: ×0.84-0.99.
+  - The correction on issue #44 withdraws "slower where measured" and
+    keeps the recommendation of `switch`.
