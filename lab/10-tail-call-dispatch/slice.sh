@@ -7,7 +7,8 @@
 #     milestone 2, on the pilot's inputs (<exp10>/out/m2/work/strict/<fam>.{work,code});
 #     each output is compared byte for byte with the pilot's vm.c output
 #     (<exp10>/out/m2/vmcheck/<fam>.vm) and with its Oniguruma reference
-#     (<fam>.ref, onig-threaded restricted to the slice's calls).
+#     (<fam>.ref, onig-threaded, restricted to the slice's calls listed in
+#     <fam>.cids, as milestone 2 compared).
 #   BENCH=... T46_CPUS=... slice.sh cells OUT
 #     step 3's matrix on vm_tail.c: disassembly of the four dispatching
 #     handlers (calls; indirect jumps or wasm return_call*) and, for native
@@ -45,7 +46,9 @@ if [ "$CMD" = agree ]; then
         $T "./vmcheck-tail-$cc" "$W/$fam.work" "$W/$fam.code" > "$fam.$cc.out" 2> "$fam.$cc.log"
         n=$(wc -l < "$fam.$cc.out")
         cmp -s "$fam.$cc.out" "$E10/out/m2/vmcheck/$fam.vm" && v=equal || v=DIFFERS
-        cmp -s "$fam.$cc.out" "$E10/out/m2/vmcheck/$fam.ref" && o=equal || o=DIFFERS
+        V=$E10/out/m2/vmcheck
+        awk 'NR == FNR { c[$1]; next } ($1 in c)' "$V/$fam.cids" "$V/$fam.ref" > "$fam.ref.slice"
+        cmp -s "$fam.$cc.out" "$fam.ref.slice" && o=equal || o=DIFFERS
         echo "$fam $cc: calls=$n vs vm.c: $v; vs onig-threaded: $o; $(cat "$fam.$cc.log")"
       done
     done
