@@ -83,7 +83,7 @@ while IFS='|' read -r cell cc flags kind role; do
   if [ "$kind" = native ]; then
     ( ulimit -s 256; exec $T timeout 300 "./$cell.bin" ) > "$cell.run" 2>&1; r=$?
   else
-    $T timeout 300 node "$cell.js" > "$cell.run" 2>&1; r=$?
+    $T timeout 300 "$EMSDK_NODE" "$cell.js" > "$cell.run" 2>&1; r=$?
     grep -q 'Maximum call stack size exceeded' "$cell.run" && note="RangeError: Maximum call stack size exceeded"
   fi
   t1=$(date +%s%N)

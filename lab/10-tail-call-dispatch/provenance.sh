@@ -31,7 +31,7 @@ red() { sed -e "s|$BENCH|<bench-workdir>|g" -e "s|$HOME|~|g"; }
   ( . "$BENCH/cache/emsdk/emsdk_env.sh" > /dev/null 2>&1
     echo "emcc: $(emcc --version | head -1)"
     echo "emcc clang: $("$EMSDK/upstream/bin/clang" --version | head -1)"
-    echo "node: $(node --version)" )
+    echo "node (EMSDK_NODE): $("$EMSDK_NODE" --version)" )
   echo "cpus: $T46_CPUS"
   echo "loadavg: $(cat /proc/loadavg)"
   echo "disk free: $(df -h "$BENCH" | awk 'NR==2 {print $4}')"
