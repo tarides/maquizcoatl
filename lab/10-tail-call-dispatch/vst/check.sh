@@ -2,16 +2,16 @@
 # Issue #46: one development check of a proof file on the vst switch, logged
 # as an invocations.tsv row (run, pilot, time, command, input, sha256,
 # status, note) in <exp>/work/vst/invocations.part.
-#   BENCH=<bench-workdir> T46_CPUS=<cpus> check.sh RUN FILE.v [NOTE]
-# Works in <exp>/work/vst, where the proof files are copied; generates
-# probe.v from the frozen probe.c on first use.
+#   BENCH=<bench-workdir> T46_CPUS=<cpus> [T46_WORK=<dir>] check.sh RUN FILE.v [NOTE]
+# Works in <exp>/work/vst (or T46_WORK), where the proof files are copied;
+# generates probe.v from the frozen probe.c on first use, when present.
 set -uo pipefail
 : "${BENCH:?}" "${T46_CPUS:?}"
 RUN=${1:?run}; F=${2:?file}; NOTE=${3:-}
 . "$BENCH/cache/env.sh"
-W=$BENCH/exp/10-tail-call-dispatch/work/vst; cd "$W"
+W=${T46_WORK:-$BENCH/exp/10-tail-call-dispatch/work/vst}; cd "$W"
 X="taskset -c $T46_CPUS opam exec --switch vst --"
-if [ ! -f probe.vo ]; then
+if [ -f probe.c ] && [ ! -f probe.vo ]; then
   $X clightgen -normalize probe.c && $X rocq compile -R . S probe.v || exit 1
 fi
 t=$(date -u +%Y-%m-%dT%H:%M:%SZ); t0=$(date +%s)
