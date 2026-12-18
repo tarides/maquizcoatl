@@ -36,7 +36,12 @@ For its first release the OCaml library binds to the verified C core
 (decision D2, 2026-11-27). The ReDoS policy for the first release is
 fuel only: one backtracking engine whose retry and stack limits are
 proved and end in a defined error (2026-12-02; the other options are
-kept in issue #45). The first verified subset is S2 (experiment #1).
+kept in issue #45). The VM runs only on bytecode that meets its proved
+precondition. The verified compiler carries a lemma that its output
+does; until the whole compiler is proved, a proved checker run by
+`onig_new` and the other constructors rejects code that does not. The
+VM itself has no operand checks (2026-12-18, issue #43). The first
+verified subset is S2 (experiment #1).
 The other stacks (F\* + Pulse, Lean, Verus,
 Why3, Isabelle) are not pursued. Proficiency with a tool is not a constraint;
 the selection criterion is that the tool is actively maintained. Never
